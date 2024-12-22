@@ -1,0 +1,42 @@
+Analyzing the Bluetooth Low Energy (BLE) protocol between a mobile phone and a Nexxtender Home is possible with [https://www.wireshark.org/ Wireshark].
+Wireshark runs amongst others on a Microsoft Windows PC.
+Although Microsoft Windows PCs support Bluetooth, they in general do not support BLE.
+So the PC can not be used to catch the BLE protocol itself.
+One of the following solutions can be used.
+
+== Use a BLE Dongle ==
+
+The first option is to use a dedicated BLE sniffer like the [https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle Nordic Semiconductor nRF52840 USB dongle ("nRF52840 Dongle")].
+It allows to sniff the BLE traffic realtime.
+It uses Wireshark to analyze and display the data.
+See [https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-6-bluetooth-le-sniffer/topic/nrf-sniffer-for-bluetooth-le/ Setting up nRF Sniffer for Bluetooth LE].
+I tried this setup, but it was fairly cumbersome.
+It was very difficult to catch complete logs; most of the times I had missing or incorrect frames.
+
+Furthermore, there is additional complexity when the BLE traffic is encrypted,
+see [https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-6-bluetooth-le-sniffer/topic/blefund-lesson-6-exercise-3/ Follow and decrypt a paired connection] for a discussion.
+So I abandoned this.
+
+== Snif HCI traffic ==
+
+A second option is to snif the HCI traffic between the bluetooth hardware and host (CPU) of the mobile phone.
+That provides more stable traffic data.
+The drawback is that it is not real time.
+You must configure your mobile phone to take a log of some traffic and then you must transfer that log from your mobile phone and open it in Wireshark.
+Proceed as follows:
+
+* [https://developer.android.com/studio/debug/dev-options Enable Developer mode on Android](https://developer.android.com/studio/debug/dev-options).\   Instead of ''USB debugging'' you can also enable ''Wireless debugging'', see [https://developer.android.com/tools/adb Android Debug Bridge (adb)].
+* If <code>> adb devices</code> returns more then one device, then for adb commands that target a device, you must specify the device with -s, like in <code>> adb -s 192.168.0.196:37473 bugreport zipFileName</code>.
+* Capturing a BLE log and analyze it with WireShark:
+** On Android:
+*** goto Settings->Developer Options and enable *Enable Bluetooth HCI snoop log*
+*** Disable and enable bluetooth. If you forget this, then the BLE log will only contain truncated ATT messages.
+*** Run Gaai and perform some bluetooth actions.
+*** Close Gaai
+** On PC:
+*** run <code>> adb bugreport zipFileName</code>. This will download a <code>zipFileName.zip</code> in the current directory.
+*** Extract <code>FS\data\misc\bluetooth\logs\btsnoop_hci.log</code> from the zip file.
+*** Open <code>btsnoop_hci.log</code> in WireShark.
+
+
+
