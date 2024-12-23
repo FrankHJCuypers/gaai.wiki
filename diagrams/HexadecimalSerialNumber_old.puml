@@ -1,0 +1,15 @@
+@startuml
+rectangle ASCII  {
+ card "YY" as YY
+ card "MM" as MM
+ card "NNNNN" as NNNNN
+}
+rectangle Numbers {
+ card "YY'" as YYhex
+ card "MM'" as MMhex
+ card "NNNN'" as NNNNHex
+ YY --> YYhex : " toNum()"
+ MM --> MMhex : " toNum()"
+ NNNNN --> NNNNHex : " toNum()"
+}
+@enduml

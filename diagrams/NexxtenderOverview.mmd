@@ -1,0 +1,20 @@
+flowchart 
+    subgraph "`**Power**`"
+        direction TB;
+        Grid[fa:fa-bolt Power Grid] <-->|Pfa:fa-bolt|B(( ));
+        B -->|Pfa:fa-house| Home[fa:fa-house Home ];
+        Solar[fa:fa-solar-panel Solar Panels]-->|Pfa:fa-solar-panel| B;
+        B -->|Pfa:fa-charging-station| Charger[fa:fa-charging-station Nexxtender Home Charger];
+        Charger -->|Pfa:fa-car| Car[fa:fa-car EV];
+        Grid -.->| CT | Charger
+    end
+    subgraph "`**Control**`" 
+        direction TB
+        Charger<-.->|<i class="fa-brands fa-bluetooth"></i> BLE| Nexxtmove[fa:fa-mobile-screen Nexxtmove app]
+        Nexxtmove <-.->|fa:fa-globe Internet| Nexxtmove.me[fa:fa-globe www.Nexxtmove.me]
+        Charger o-.-o|<i class="fa-brands fa-nfc-symbol"></i> RF|Badge[fa:fa-credit-card Badge]
+    end
+    %% Force better placing with invisible link
+    Car ~~~ Nexxtmove
+    Car ~~~ Badge
+
