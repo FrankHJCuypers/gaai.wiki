@@ -1,0 +1,2525 @@
+<span id="introduction"></span>
+== <span id="anchor"></span>Introduction ==
+
+This document is an effort to describe the Nexxtender ecosystem. 
+
+* Section [[#anchor-1|Ecosystem Overview]] gives an high level overview of the ecosystem.
+* Section [[#anchor-2|BLE services overview]] details the BLE services provided by the Nexxtender Home Charger to the Nexxtmove app.
+
+<span id="acronyms-and-definitions"></span>
+=== <span id="anchor-3"></span>Acronyms and Definitions ===
+
+<span id="table-1"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Acronyms and Definitions
+|-
+! Term !! Definition
+|-
+| [https://bluetoothle.wiki/start BLE]
+| Bluetooth Low Energy
+|-
+| [https://en.wikipedia.org/wiki/Bluetooth_Low_Energy_beacon#:~:text=Bluetooth%20beacons%20are%20hardware%20transmitters,close%20proximity%20to%20a%20beacon. BLE beacon]
+| Dedicated class of BLE devices
+|-
+| CT
+| Nexxtender Current Transformer attached to the grid
+|-
+| [https://en.wikipedia.org/wiki/CBOR CBOR]
+| Concise Binary Object Representation. See also https://cbor.me/ for computations
+|-
+| CRC/MODBUS
+| 16 bit CRC, also known as [https://en.wikipedia.org/wiki/Cyclic_redundancy_check CRC-16-IBM] or [https://en.wikipedia.org/wiki/Modbus CRC-16-MODBUS]. See also [https://crccalc.com/?crc=123456789&method=CRC-16/MODBUS&datatype=ascii&outtype=hex CRC/MODBUS computations] 
+|-
+| CRC_8_CCITT
+| 8 bit CRC also know as [https://en.wikipedia.org/wiki/Cyclic_redundancy_check CRC-8-CCITT or CRC-8/SMBUS]. See also [https://crccalc.com/?crc=263b130bff13b97472d0143635984d0bb76c7bb6f45dfcc381&method=CRC-8/SMBUS&datatype=hex&outtype=hex CRC/SMBUS computations]
+|-
+| [https://www.mydiego.lu/en Diego]
+| Diego has taken over the nexxtmove.me web site and the Nexxtmove apps from Powerdale
+|-
+| [https://bluetoothle.wiki/gatt GATT]
+| Generic Attributes
+|-
+| [https://www.cebeo.be/catalog/nl-be/products/powerdale-laadpaal-nexxtender-home-1-4kw-22-kw-t2-cable-7m-rcm-bluetooth-6496973 HOME]
+| Nexxtender wall mountable charger
+|-
+| [https://punchthrough.com/lightblue/ LightBlue]®
+| With LightBlue®, you can scan, connect to and browse any nearby BLE device
+|-
+| [https://en.wikipedia.org/wiki/Endianness Little-endian]
+| A little-endian system stores the least significant byte of a word at the lowest memory address
+|-
+| Lsn
+| Least significant nibble
+|-
+| Msn
+| Most significant nibble
+|-
+| Nexxtender
+| Powerdale brand name for car chargers
+|-
+| [[%5Bhttps://play.google.com/store/apps/details%3Fid=com.powerdale.nexxtender&hl=nl|Nexxtmove]]
+| Android app to control the HOME, see [[#anchor-4|[4]]]
+|-
+| [https://play.google.com/store/apps/details?id=com.powerdale.homeinstaller&hl=nl%20Nexxtender%20Installer Nexxtender Installer]
+| Nexxtmove app for installers, see [[#anchor-5|[5]]]. Seems to be a super set of Nexxtmove
+|-
+| [https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp&hl=en nRF Connect for Mobile]
+| With nRF Connect, you can scan, connect to and browse any nearby BLE device. It also distinguishes beacons from other BLE devices.
+|-
+| [https://www.brusselstimes.com/935740/belgian-charging-station-giant-powerdales-bankruptcy-leaves-users-stranded%20Powerdale Powerdale]
+| Manufacturer of the Nexxtender products. Out of business. See [[#anchor-6|[1]]] (in Dutch).
+|-
+| [https://en.wikipedia.org/wiki/Unix_time Unix Time]
+| Number of seconds since 1/1/1970 00:00
+|-
+| [https://www.wireshark.org/ Wireshark]
+| The world's most popular network protocol analyzer
+|}
+
+<span id="references"></span>
+=== <span id="anchor-7"></span>References  ===
+
+<ol style="list-style-type: decimal;">
+<li><blockquote><p><span id="anchor-6"></span>''Faillissement van Powerdale: duizenden Belgen hebben problemen met hun laadpunt'', Test Aankoop, https://www.test-aankoop.be/mobiliteit/auto-s/nieuws/faillissement-powerdale-app-nexxtmove</p></blockquote></li>
+<li><blockquote><p><span id="anchor-gm"></span>https://github.com/geertmeersman/nexxtender, Geert Meersman</p></blockquote></li>
+<li><blockquote><p>https://github.com/toSvenson/nexxtender-ble, Svenson</p></blockquote></li>
+<li><blockquote><p><span id="anchor-4"></span>Nexxtmove app, https://play.google.com/store/apps/details?id=com.powerdale.nexxtender&hl=en </p></blockquote></li>
+<li><blockquote><p><span id="anchor-5"></span>Nexxtender Installer app, https://play.google.com/store/apps/details?id=com.powerdale.homeinstaller&hl=en</p></blockquote></li>
+<li><blockquote><p>''Powerdale EV chargers faillissement -&gt; mydiego.lu'', https://gathering.tweakers.net/forum/list_messages/2206384 </p></blockquote></li>
+<li><blockquote><p><span id="anchor-8"></span>''Nexxtender Home – PIN Information'', Frank HJ Cuypers, https://drive.google.com/file/d/1CkAY_esAXwUK8J0XjkDcBjAfK-ky6joN/view?usp=drive_link </p></blockquote></li>
+<li><blockquote><p><span id="anchor-9"></span>''Bluetooth Low Energy Fundamentals, Advertisement packet'', https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/advertisement-packet/ </p></blockquote></li>
+<li><blockquote><p><span id="anchor-10"></span>''Assigned Numbers'', Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/Assigned_Numbers.pdf?v=1728653222807 </p></blockquote></li>
+<li><blockquote><p><span id="anchor-11"></span>''iBeacon packets'', https://support.kontakt.io/hc/en-gb/articles/4413251561106-iBeacon-packets </p></blockquote></li>
+<li><blockquote><p>''Bluetooth Low Energy'', [https://bluetoothle.wiki/ https://bluetoothle.wiki] </p></blockquote></li>
+<li><blockquote><p>''Bluetooth GATT'', https://bluetoothle.wiki/gatt</p></blockquote></li>
+<li><blockquote><p>''Make IOT great again, our journey to save EV chargers from trash'', David Durvaux &amp; Marc Durvaux, https://archive.hack.lu/hack-lu-2024/talk/TFYNSZ/ </p></blockquote></li>
+<li><blockquote><p>NEXXTLOOK: regain control of your Nexxtender Home recharging point, https://www.lookwatt.be/drupal/web/nexxtlook </p></blockquote></li></ol>
+
+<span id="disclaimer"></span>
+=== <span id="anchor-12"></span>Disclaimer ===
+
+The authors of this document are not linked to Powerdale or any other company managing the Nexxtender ecosystem. The information in this document is based on the study of the external behavior of the product; it is at partial, incomplete and unverified. No guarantees on its correctness can be given by the authors, so use it at your own risk.
+
+<span id="ecosystem-overview"></span>
+== <span id="anchor-1"></span>Ecosystem Overview ==
+
+The following diagram gives an overview of the complete Nexxtender ecosystem. 
+
+[[diagrams/NexxtenderOverview.svg]]
+
+[[diagrams/NexxtenderOverview.svg|thumb|none|224x566px|alt=Illustration 1: Ecosystem overview|Illustration 1: Ecosystem overview]]
+
+The following elements play a role.
+
+* In the '''Power''' domain:
+** The '''Power Grid''' delivers the power P<sub>Grid </sub>to the House and the Nexxtender Home Charger. If the solar panels produce more power then the consumption of the home and the Nexxtender home charger, the power P<sub>Grid </sub>from the grid is negative and power is injected in the grid.
+** The optional '''Solar Panels '''delivers the power P<sub>Solar </sub>if the sun is shining.
+** The '''House''' consumes the power P<sub>House</sub> in function of the appliances that are using power.
+** The '''Nexxtender Home Charger''' consumes the power P<sub>Charger</sub> when the EV is charging.
+** The '''EV''' consumes P<sub>EV</sub> when it is charging. P<sub>EV</sub> equals P<sub>Charger </sub>minus the consumption of the Nexxtender Home charger itself.
+** P<sub>Grid</sub> = P<sub>House</sub> + P<sub>Charger</sub> - P<sub>Solar</sub>
+** The power can be 1 phase or 3 phases.
+* In the '''Control''' domain:
+** The '''Nexxtender Home Charger''' 
+*** Communicates over BLE with the Nexxtmove app.
+*** Communicates over ISO/IEC 14443-3 with a Badge.
+*** Measures P<sub>Grid </sub> with a CT to know how much P<sub>EV </sub>to deliver in ECO mode.
+** The '''Nexxtmove app''' 
+*** Communicates with the Nexxtender Home charger and the [http://www.Nexxtmove.me/ www.Nexxtmove.me] website.
+*** A [http://www.Nexxtmove.me/ www.Nexxtmove.me] account is required for the Nexxtmove app to work.
+*** Allows to control the Nexxtender Home charger. It is possible to configure the Nexxtender Home charger, add badges, start/stop a charging session etc.
+*** Synchronizes data, including data on charging sessions, to the [http://www.Nexxtmove.me/ www.Nexxtmove.me] website.
+*** An'' Nexxtmove Installer app'' exists that is used by the installer installing the Nexxtender Home charger. It has some more functionality then the regular Nexxtmove app that can be used to do the initial setup of the system. It is also the ''Nexxtmove Installer app ''that knows how to generate the BLE pairing PIN from the Nexxtender Home charger's PN and SN. The ''Nexxtmove Installer app'' requires a special Installer account.
+** The [http://www.NExxtmove.me/ '''www.Nexxtmove.me'''] website
+*** Requires an account
+*** Controls the Nexxtmove app which in turn controls the Nexxtender Home charger.
+*** Receives all information about charging events on the Nexxtender Home charger.
+*** If the Nexxtender Home charger is provided by an employer to an employee, [http://www.Nexttmove.me/ www.Nexxtmove.me] controls the refunding of the employee by the employer.
+*** Several providers of chargers rebrand this website. For instance if your employer provided you with a Nexxtender Home charger via Q8, the Q8 electric website is actually www.Nexxtmove.me
+** The '''Badge'''
+*** Needs to be programmed before it can be used. Programming involves the use of the Nexxtmove app and the Nexxtender Home charger.
+*** Starting a charging session on the Nexxtender Home charger with a badge is possible, even without a [http://www.Nexxtmove.me/ www.Nexxtmove.me] account, provided that the badge was already configured with an account.
+*** The badges that I have seen are simple MIFARE Classic badges. The outdated security of MIFARE Classic is not even used; only the ISO/IEC 14443-3 Unique ID of the badge is used to determine who pays.
+** The CT measures P<sub>Grid </sub>and provides the information to the Nexxtender Home charger.
+
+<span id="product-number-serial-number-pin-and-pairing"></span>
+== <span id="anchor-13"></span>Product Number, Serial number, PIN and pairing ==
+
+The Nexxtender Home has a sticker on the bottom, mentioning its product number (PN) and serial number (SN). This is the sole information needed by Nexxtmove app to pair with the correct device.
+
+The product number has the format ''AAAAA-RR ''with 
+
+* ''AAAAA'': a 5 digit decimal model number. This is the same number as returned by the “Model Number String” from table [[#table-9|GATT Device Information service characteristics Example values]].
+* ''RR'': a 2 digit hexadecimal hardware revision. This is the same number as returned by the “Model Number String” from table [[#table-9|GATT Device Information service characteristics Example values]].
+
+The serial number has the format ''YYMM-NNNNN-UU ''with 
+
+* ''YYMM'': a 4 digit decimal with the year and month of production. 
+* ''NNNNN'': a 5 digit decimal sequence number. This is the same number as returned by the “Serial Number String” from table [[#table-9|GATT Device Information service characteristics Example values]].
+* ''UU'': a 2-digit hexadecimal number
+
+Both Nexxtender Home and Nexxtender Installer app derive from these values an hexadecimal serial number and a 6 digit PIN. The Nexxtender Home advertises its hexadecimal serial number in the Service Data of the Advertisement packet, 
+see table [[#table-2|Advertisement]] and [[#table-3|Advertisement packet data structure decoding]], 
+with UUID fd47416a-95fb-4206-88b5-b4a8045f75'''c0.''' The Nexxtender Installer app connects with the BLE device that advertises the matching hexadecimal serial number. The derived PIN is used to complete the pairing/bonding. The Nexxtmove app uses the PIN computed by the Nexxtender Installer app.
+
+<span id="hexadecimal-serial-number-computation"></span>
+=== <span id="anchor-14"></span>Hexadecimal serial number computation ===
+
+The Hexadecimal serial number is obtained by converting the ASCII strings YY, MM and NNNNN (9 decimals characters in total) to the hexadecimal numbers YY', MM' and NNNN'. YY' and MM' are then each coded on 1 byte, and NNNN' is coded on 2 bytes in Big Endian. The result is a 4-byte serial number YY'MM'NNNN'. The result for an SN of 2304-00006-E3 is 0x17040006.
+
+[[File:../diagrams/HexadecimalSerialNumber.svg|thumb|none|274x289px|alt=hexserial|Illustration 2: Hexadecimal serial number computation]]
+
+The major and minor number in the Apple iBeacon advertisement packet (see table [[#table-3|Advertisement packet data structure decoding]]) are made up of respectively the 2 MSB or 2 LSB of the hexadecimal serial number.
+
+<span id="pin-calculation"></span>
+=== <span id="anchor-15"></span>PIN calculation ===
+
+See document [[#anchor-8|[7]]].
+
+<span id="advertisement-and-scanning"></span>
+== <span id="anchor-16"></span>Advertisement and scanning ==
+
+When not connected to a client, BLE devices periodically send advertisement packets containing some information on their functionality. The Nexxtender Home advertises sufficient information to identify it, including a dedicated Service Data UUID identifying it as a Nexxtender Home, with the hexadecimal serial number from section [[#anchor-14|Hexadecimal serial number computation]] as service data. 
+
+The Nexxtender Home advertises itself also as an Apple iBeacon<ref>Android does not include beacons when scanning for BLE devices, unless the app has the location permission.</ref>. The beacon information is coded within the 0xFF Type (Manufacturer Specific Data).
+
+So when searching for a Nexxtender Home with a specific SN, the BLE client can either
+
+* scan for the BLE device advertising the specific Nexxtender Home Service Data UUID with the specific hexadecimal serial number matching the device
+* scan for the BLE device advertising itself as a beacon with the specific proximity UUID and the Major and Minor number matching the device
+
+
+
+When the MAC of the device is already known (using a scanner like LightBlue or nRF Connect), the MAC can be used to directly connected with the device.
+
+
+
+Next table shows a raw advertisement packet as it can be seen using LightBlue.
+
+<span id="table-2"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Advertisement
+|-
+! Properties !! Values
+|-
+| Adv. Packet
+| 0x0201061AFF4C000215ECB0583AD71B43D2A4FDD5367063032D&lt;MMMM&gt;&lt;mmmm&gt;C80509484F4D451521C0755F04A8B4B5880642FB956A4147FD&lt;MMMM&gt;&lt;mmmm&gt;00000000
+|}
+
+
+The advertisement packet is a sequence of LTV (length, Type, Value) triplets, called Adn in [[#anchor-9|[8]]]. For a complete list of AD types, see section 2.3 ''Common Data Types'' in [[#anchor-10|[9]]]. For a description of the 0xFF type, see [[#anchor-11|[10]]].
+
+Splitting the advertisement packet in its components according to these documents results in table [[#table-3|Advertisement packet data structure decoding]].
+
+<span id="table-3"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Advertisement packet data structure decoding
+|-
+! Length 
+! Type 
+!colspan="2"| Value 
+! Description
+|-
+| 0x02
+|
+|colspan="2"|
+|
+|-
+|
+| 0x01
+|colspan="2"|
+| Flags
+|-
+|
+|
+| colspan="2"| 0x06 
+| 
+*0x04: BR/EDR not supported
+*0x02: LE General Discoverable Mode supported
+|-
+| 0x1A
+|
+| colspan="2"|
+|
+|-
+|
+| 0xFF
+| colspan="2"|
+| Manufacturer Specific data
+|-
+|
+|
+| colspan="2"| 0x4C00
+| Company identifier. 0x004C: Apple Inc (coded in little endian)
+|-
+|
+|
+|colspan="2"| 0x02
+| Subtype: 0x02 (Apple's iBeacon)
+|-
+|
+|
+|colspan="2"| 0x15
+| Subtype length (0x15)
+|-
+|
+|
+|
+| 0xECB0583AD71B43D2A4FDD5367063032D
+| Proximity UUID ecb0583a-d71b-43d2-a4fd-d5367063032d
+|-
+|
+|
+|
+| 0xMMMM
+| Major. The 2 MSB from the hexadecimal serial number are used, see section [[#anchor-14|Hexadecimal serial number computation]].
+|-
+|
+|
+|
+| 0xmmmm
+| Minor. The 2 MSB from the hexadecimal serial number are used, see section [[#anchor-14|Hexadecimal serial number computation]]
+|-
+|
+|
+|
+| 0xC8
+| Calibrated RSSI @ 1m
+|-
+| 0x05
+|
+|colspan="2"|
+|
+|-
+|
+| 0x09
+|colspan="2"|
+| Complete Local Name in ASCI
+|-
+|
+|
+|colspan="2"| 0x484F4D45
+| “HOME”
+|-
+| 0x15
+|
+|colspan="2"|
+|
+|-
+|
+| 0x21
+|colspan="2"|
+| Service Data - 128-bit UUID
+|-
+|
+|
+| colspan="2"|0xC0755F04A8B4B5880642FB956A4147FD
+| Service: fd47416a-95fb-4206-88b5-b4a8045f75'''c0''' coded in little endian
+|-
+|
+|
+|colspan="2"| 0xMMMMmmmm
+| Data. This is the serial number of the device, converted to hexadecimal, see section [[#anchor-14|Hexadecimal serial number computation]].
+|-
+| 0x00
+|
+|colspan="2"|
+|
+|-
+| 0x00
+|
+|colspan="2"|
+|
+|-
+| 0x00
+|
+|colspan="2"|
+|
+|-
+| 0x00
+|
+|colspan="2"|
+|
+|}
+
+
+The following UUID's are used in the advertisement packet.
+
+<span id="table-4"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ UUID's used in the advertisement package
+|-
+! UUID !! Name
+|-
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c0'''
+| Service Data in table [[#table-2|Advertisement]] and table [[#table-3|Advertisement packet data structure decoding]]. 
+Note that this UUID is the same as the ones in table [[#table-5GATT services used]], 
+except for the last byte that is 0xC0.
+|-
+| ecb0583a-d71b-43d2-a4fd-d5367063032d
+| Proximity UUID
+|}
+
+''Table : UUID's used in the advertisement package''
+
+<span id="ble-services-overview"></span>
+== <span id="anchor-2"></span>BLE services overview ==
+
+This section describes the BLE GATT Services and Characteristics supported by the Nexxtender Home. See [1] and [2] for more info on terminology. 
+
+* Section [[#anchor-17|General information]] provides some general information.
+* Section [[#anchor-18|Services]] gives an overview of the supported services.
+* Section [[#anchor-19|Generic Access characteristics]] discusses the characteristics supported by the ''Generic Access'' service.
+* Section [[#anchor-20|Generic Attribute characteristics]] discusses the characteristics supported by the ''Generic Attributes'' service.
+* Section [[#anchor-21|Device Information characteristics]] discusses the characteristics supported by the ''Device Information'' service.
+* Section [[#anchor-22|Generic characteristics]] discusses the characteristics supported by the ''Generic'' service.
+* Section [[#anchor-23|CDR characteristics]] discusses the characteristics supported by the ''CDR'' service.
+* Section [[#anchor-24|CCDT characteristics]] discusses the characteristics supported by the ''CCDT'' service.
+* Section [[#anchor-25|Firmware characteristics]] discusses the characteristics supported by the ''Firmware'' service.
+* Section [[#anchor-26|Charging characteristics]] discusses the characteristics supported by the ''Charging'' service.
+
+<span id="general-information"></span>
+=== <span id="anchor-17"></span>General information ===
+
+BLE GATT codes fields always in little-endian. So all integer value types wider than uint8 (uint16, uint32, …) always store the least significant byte (LSB) at the lowest address, then the next least significant byte, until the most significant byte (MSB) which is stored at the highest address. The only exception is the CBOR format which uses big-endian.
+
+BLE GATT services and characteristics are addressed using UUIDs. The server builds a GATT table with all UUIDs and assigns each entry a 16-bit handle. The first time that a GATT client connects to a GATT server, the client synchronizes with the GATT table so that it has a copy. From then on all GATT operations (read, write, notify, …) addresses a characteristic using its handle and not its UUID. Clients can cache this GATT table so that after a reconnect, no table synchronization is needed anymore. In the BLE protocol between client and server, only handles are visible. Protocol analyzers like Wireshark are normally able to map handles to UUIDs and show these in the GUI, but only if the GATT table synchronization between client and server was also part of the log; in most cases it is not because it was cached. The GATT table is static, unless the server firmware changes. In the tables below that define the characteristics of the Nexxtender Home, a column ''Handle'' is added with the handle values as observed on a firmware revision 2.53.2.
+
+<span id="services"></span>
+=== <span id="anchor-18"></span>Services ===
+
+The following GATT services are used.
+
+<span id="table-5"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT services used
+|-
+! UUID !! Name 
+|-
+| 0000'''1800'''-0000-1000-8000-00805f9b34fb
+| Generic Access
+|-
+| 0000'''1801'''-0000-1000-8000-00805f9b34fb
+| Generic Attribute
+|-
+| 0000'''180a'''-0000-1000-8000-00805f9b34fb
+| Device Information
+|-
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c0'''
+| Advertisement 
+|-
+|rowspan="2"| fd47416a-95fb-4206-88b5-b4a8045f75'''c1'''
+| Generic
+|-
+| CDR
+|-
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c5'''
+| CCDT
+|-
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c9'''
+| FIRMWARE
+|-
+| fd47416a-95fb-4206-88b5-b4a8045f75'''ce'''
+| CHARGING
+|}
+
+The following sections specify for each service which characteristics are defined.
+
+<span id="generic-access-characteristics"></span>
+=== <span id="anchor-19"></span>Generic Access characteristics ===
+
+The following Characteristics of the ''Generic Access'' service are used.
+
+<span id="table-6"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT Generic Access service characteristics used
+|-
+! Handle !! UUID !! Name !! R<ref>Readable</ref> !! W<ref>Writeable</ref> !! WWR<ref>Writable Without Response</ref> !! N<ref>Notify</ref> !! Coding 
+|-
+| 0x0007
+| 0000'''2a00-'''0000-1000-8000-00805f9b34fb
+| Device Name
+| √
+| √
+| √
+|
+| ASCII
+|-
+| 0x0009
+| 0000'''2a01-'''0000-1000-8000-00805f9b34fb
+| Appearance
+|
+| √
+| √
+|
+| HEX
+|-
+| 0x000c
+| 0000'''2a04-'''0000-1000-8000-00805f9b34fb
+| Peripheral Preferred Connection
+| √
+|
+|
+|
+| HEX
+|}
+
+
+<span id="device-name-characteristic"></span>
+==== <span id="anchor-27"></span>Device Name characteristic ====
+
+The Nexxtender Home returns the ASCII string “HOME2_”
+
+<span id="appearance-characteristic"></span>
+==== <span id="anchor-28"></span>Appearance characteristic ====
+
+The Nexxtender Home returns the HEX array “00 00”.
+
+<span id="peripheral-preferred-connection-parameters-characteristic"></span>
+==== <span id="anchor-29"></span>Peripheral Preferred Connection Parameters characteristic ====
+
+The Nexxtender Home returns the HEX array “FF FF FF FF 00 00 FF FF”.
+
+<span id="generic-attribute-characteristics"></span>
+=== <span id="anchor-20"></span>Generic Attribute characteristics ===
+
+The following Characteristics of the ''Generic Attribute'' service are used.
+
+<span id="table-7"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT Generic Attribute service characteristics used
+|-
+! UUID !! Name !! R !! W !! WWR !! N !! Coding 
+|-
+| 0000'''2a05-'''0000-1000-8000-00805f9b34fb
+| Service Changed
+|
+|
+|
+|
+|
+|}
+
+<span id="service-changed-characteristic"></span>
+==== <span id="anchor-30"></span>Service Changed characteristic ====
+
+Apparently not readable on the Nexxtender Home, only subscribable.
+
+<span id="device-information-characteristics"></span>
+=== <span id="anchor-21"></span>Device Information characteristics ===
+
+The following Characteristics of the ''Device Information ''service are used.
+
+<span id="table-8"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT Device Information service characteristics used
+|-
+! Handle !! UUID !! Name !! R !! W !! WWR !! N !! Coding 
+|-
+| 0x000e
+| 0000'''2a24-'''0000-1000-8000-00805f9b34fb
+| Model Number String
+| √
+| √
+|
+|
+| ASCII
+|-
+| 0x0010
+| 0000'''2a25-'''0000-1000-8000-00805f9b34fb
+| Serial Number String
+| √
+| √
+|
+|
+| ASCII
+|-
+| 0x0012
+| 0000'''2a26-'''0000-1000-8000-00805f9b34fb
+| Firmware Revision String
+| √
+| √
+|
+|
+| ASCII
+|-
+| 0x0014
+| 0000'''2a27-'''0000-1000-8000-00805f9b34fb
+| Hardware Revision String
+| √
+| √
+|
+|
+| ASCII
+|}
+
+Each string is 0x00-terminated and maximum 16 bytes in length. An example of the returned values is in the next table. 
+
+<span id="table-9"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT Device Information service characteristics Example values
+|-
+! Name !! HEX !! ASCII
+|-
+| Model Number String
+| 36 30 32 31 31 00 00 00 00 00 00 00 00 00 00 00
+| 60211
+|-
+| Serial Number String
+| 30 30 30 30 35 00 00 00 00 00 00 00 00 00 00 00
+| 00005
+|-
+| Firmware Revision String
+| 32 2E 35 33 2E 32 00 00 00 00 00 00 00 00 00 00
+| 2.53.2
+|-
+| Hardware Revision String
+| 41 32 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+| A2
+|}
+
+
+<span id="generic-characteristics"></span>
+=== <span id="anchor-22"></span>Generic characteristics ===
+
+The following Characteristics of the ''Generic'' service are used.
+
+<span id="table-10"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT Generic service characteristics use
+|-
+! Handle !! UUID !! Name !! R !! W !! WWR !! N !! Coding 
+|-
+| 0x003f
+| fd47416a-95fb-4206-88b5-b4a8045f75'''dd'''
+| GENERIC_COMMAND
+|
+| √
+|
+|
+|
+|-
+| 0x0041
+| fd47416a-95fb-4206-88b5-b4a8045f75'''de'''
+| GENERIC_STATUS
+| √
+|
+|
+| √
+|
+|-
+| 0x0044
+| fd47416a-95fb-4206-88b5-b4a8045f75'''df'''
+| GENERIC_DATA
+| √
+|
+|
+| √
+|
+|}
+
+
+
+GENERIC_COMMAND, GENERIC_STATUS and GENERIC_DATA work together to perform an operation. An operation can trigger some action, or reads or writes configuration data. Each operation is identified with a 2 bytes ''Operation''. Each ''Operation'' can be performed using these 3 registers, as is explained further and starts by writing an ''Operation” to GENERIC_COMMAND. The scenario is each time similar. 
+
+Are the following scenarios correct?
+
+Scenario for performing an ''Operation'' that does not read/write a value:
+
+
+
+# Client writes GENERIC_COMMAND(''Operation'')
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status.
+
+
+
+Scenario for performing an ''Operation'' that writes a value:
+
+
+
+# Client writes GENERIC_COMMAND(''Operation'')
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status, indicating if the target is ready to receive the data to be written.
+# The client writes a GENERIC_DATA with the actual data that must be written for ''Operation''.
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status, indicating if the data was successfully written.
+
+
+
+Scenario for performing an ''Operation'' that reads a value:
+
+
+
+# Client writes GENERIC_COMMAND(''Operation'')
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status, indicating if the target is ready to return the requested data.
+# The client reads GENERIC_DATA and gets the requested data.
+
+
+
+The two bytes ''Operation id'' is be made up of: 
+
+* MSB: an ''operation type''. An ''operation type'' groups operations that belong to the same functionality. Supported operation types are shown in the next table and detailed in the indicated sections.
+
+
+<span id="table-11"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT Generic characteristics service operation types
+|-
+! Operation Type !! Functionality
+|-
+| 0x00
+| [[#anchor-32|Loader operations]]
+|-
+| 0x10
+| [[#anchor-33|Event operations]]
+|-
+| 0x20
+| [[#anchor-34|Metric operations]]
+|-
+| 0x30
+| [[#anchor-35|Badge operations]]
+|-
+| 0x40
+| [[#anchor-36|Time operation]]
+|-
+| 0x50
+| [[#anchor-37|Config operations]]
+|}
+
+
+* LSB: an ''operation id'' within the ''operation type''.
+
+
+
+The two byte ''status'' returned by GENERIC_STATUS is also coded on 2 bytes: 
+
+* MSB: the same ''operation type'' as for ''Operation.''
+* LSB: an ''error id'' within the ''status.''
+
+
+
+<span id="loader-operations"></span>
+==== <span id="anchor-32"></span>Loader operations ====
+
+<span id="loader-operation-ids"></span>
+===== <span id="anchor-38"></span>Loader operation ids =====
+
+The next table list the ''Loader operation id''s.
+
+
+<span id="table-12"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Loader operation ids
+|-
+! Operation Id !! Description
+|-
+| 0x0001
+| Start charging with the default settings, as set by mode in table [[#table-29|Config_1_0 data format detail]]
+|-
+| 0x0002
+| Start charging Max
+|-
+| 0x0003
+| Start charging Auto<ref group="questions">What is this?</ref>. 
+
+|-
+| 0x0004
+| Start charging Eco
+|-
+| 0x0006
+| Stop charging
+|}
+
+
+These operations have no additional configuration data that is read or written. 
+
+<span id="loader-status"></span>
+===== <span id="anchor-39"></span>Loader status =====
+
+Possible ''Loader status'' values are in the next table.
+
+
+<span id="table-13"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Loader status codes
+|-
+! Status Code !! Description
+|-
+| 0x0001
+| UNLOCKED
+|-
+| 0x0002
+| UNLOCKED_FORCE_MAX
+|-
+| 0x0003
+| UNLOCKED_FORCE_ECO
+|-
+| Other
+| UNKNOWN
+|}
+
+
+<span id="event-operations"></span>
+==== <span id="anchor-33"></span>Event operations ====
+
+Does this deal with BLE events different from charging events from [[#anchor-23|CDR characteristics]]?
+<ref group="questions">What is this?</ref>
+
+<span id="event-operation-ids"></span>
+===== <span id="anchor-40"></span>Event operation ids =====
+
+The next table list the Event'' operation id''s.
+
+<span id="table-14"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Event operation ids
+|-
+! Operation Id !! Description
+|-
+| 0x1001
+| NEXT
+|-
+| 0x1002
+| UPDATE_STATUS
+|}
+
+
+These operations have no additional configuration data that is read or written. 
+
+<span id="event-status"></span>
+===== <span id="anchor-41"></span>Event status =====
+
+Possible Event'' status'' values are in the next table. 
+
+<span id="table-15"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Event status codes
+|-
+! Status Code !! Description
+|-
+| 0x10''nn''
+| ''nn'': the number of ''remaining events'' to read
+|}
+
+
+<span id="event-list-operation"></span>
+===== <span id="anchor-42"></span>Event list operation =====
+
+This operation starts the procedure for obtaining the event list. The procedure is as follows:
+
+# Client writes GENERIC_COMMAND(Event:NEXT).
+# Client reads GENERIC_STATUS when notified of a change, obtaining the ''remaining events''.
+# If the number of ''remaining events'' is 0, the procedure is complete. Client writes GENERIC_COMMAND(Event:UPDATE_STATUS).
+# If the number of ''remaining events'' is not 0, the client reads GENERIC_DATA and gets the data of the next event.
+# Repeat top level step 2.
+
+<ref group="questions">Can this be confirmed?</ref>
+
+
+<span id="metric-operations"></span>
+==== <span id="anchor-34"></span>Metric operations ====
+
+<ref group="questions">Which metrics?</ref>
+
+
+
+<span id="metrics-operation-ids"></span>
+===== <span id="anchor-43"></span>Metrics operation ids =====
+
+The next table list the Metrics'' operation id''s.
+
+<span id="table-16"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Metrics operation ids
+|-
+! Operation Id !! Description
+|-
+| 0x2001
+| NEXT
+|-
+| 0x2002
+| UPDATE_STATUS
+|}
+
+
+These operations have no additional configuration data that is read or written. 
+
+<span id="metrics-status"></span>
+===== <span id="anchor-44"></span>Metrics status =====
+
+Possible Metrics'' status'' values are in the next table. 
+
+<span id="table-17"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Metrics status codes
+|-
+! Status code !! Description
+|-
+| 0x10''nn''
+| ''nn'': the number of ''remaining metrics'' to read
+|}
+
+
+<span id="metrics-list-operation"></span>
+===== <span id="anchor-45"></span>Metrics list operation =====
+
+This operation starts the procedure for obtaining the metrics list; it is similar to the one in [[#anchor-42|Event list operation]]. The procedure is as follows:
+
+
+
+# Client writes GENERIC_COMMAND(Metrics:NEXT).
+# Client reads GENERIC_STATUS when notified of a change, obtaining the ''remaining metrics''.
+# If the number of ''remaining metrics'' is 0, the procedure is complete. Client writes GENERIC_COMMAND(Metrics:UPDATE_STATUS).
+# If the number of ''remaining metrics'' is not 0, the client reads GENERIC_DATA and gets the data of the next meytrics.
+# Repeat top level step 2.
+
+<ref group="questions">Can this be confirmed?</ref>
+
+
+<span id="badge-operations"></span>
+==== <span id="anchor-35"></span>Badge operations ====
+<ref group="questions">To be confirmed</ref>
+
+<span id="badge-operations-ids"></span>
+===== <span id="anchor-46"></span>Badge operations ids =====
+
+The next table list the Badge'' operation id''s.
+
+<span id="table-18"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Badge operation ids
+|-
+! Operation id !! Description
+|-
+| 0x3001
+| Add badge in default charging mode
+|-
+| 0x3002
+| Add badge in MAX charging mode
+|-
+| 0x3004
+| Delete badge
+|-
+| 0x3005
+| Badge list start
+|-
+| 0x3006
+| Badge list next
+|}
+
+
+<span id="badge-status"></span>
+===== <span id="anchor-47"></span>Badge status =====
+
+Possible Badge'' status'' values are in the next table. 
+
+<span id="table-19"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Badge status codes
+|-
+! Status code !! Description
+|-
+| 0x3001
+| WAIT_ADD
+|-
+| 0x3002
+| WAIT_ADD
+|-
+| 0x3004
+| WAIT_DELETE
+|-
+| 0x3005
+| NEXT
+|-
+| 0x3007
+| FINISCH
+|-
+| 0x3008
+| ADDED
+|-
+| 0x3009
+| EXISTS
+|-
+| Other
+| UNKNOWN
+|}
+
+
+<span id="add-badge-in-default-charging-mode-operation"></span>
+===== <span id="anchor-48"></span>Add badge in default charging mode operation =====
+
+This operation starts the procedure for adding a badge to the whitelist of the Nexxtender Home. The new badge will always load in the default charging mode. The whitelist is the list of badges allowed in Private mode.
+
+The procedure is as follows:
+
+# Client writes GENERIC_COMMAND(Badge:Add badge in default charging mode)
+# Client reads GENERIC_STATUS when notified of a change, obtains the status. If the status code is Badge:WAIT_ADD, it indicates that the Nexxtender Home is waiting for the new badge to be presented by the user.
+# Client reads GENERIC_STATUS when notified of a change, obtains one of the following
+
+* Badge:ADDED , indicating that the new badge is presented and successfully added.
+* Badge:EXISTS, indicating that the presented badge already existed in the Nexxtender Home. Nothing is changed.
+* other, unknown error.
+
+# In case of Badge:ADDED, the client reads GENERIC_DATA and gets the data of the new badge.
+
+The ISO/IEC 14443-3 UID of the added badge is returned, preceded with 1 byte indicating its length. As shown in next tables.
+
+<span id="table-20"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ 4-byte UID return value
+|-
+! 0 !! 1 !! 2 !! 3 !! 4
+|-
+| 4
+| UID0
+| UID1
+| UID2
+| UID3
+|}
+
+
+<span id="table-21"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ 7-byte UID return value
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7
+|-
+| 7
+| UID0
+| UID1
+| UID2
+| UID3
+| UID4
+| UID5
+| UID6
+|}
+
+
+<span id="table-22"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ 10-byte UID return value
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10
+|-
+| 10
+| UID0
+| UID1
+| UID2
+| UID3
+| UID4
+| UID5
+| UID6
+| UID7
+| UID8
+| UID9
+|}
+
+
+The 7-byte version is in use on my Nexxtender Home. I don’t know if the 4-byte or 10-byte format is accepted.
+
+<span id="add-badge-in-max-charging-mode-operation"></span>
+===== <span id="anchor-49"></span>Add badge in MAX charging mode operation =====
+
+This operation starts the procedure for adding a badge to the Nexxtender Home. The new badge will always load in the MAX charging mode, independently of the default charging mode.
+
+The procedure is exactly the same as for [[#anchor-48|Add badge in default charging mode operation]], except that command Badge:''Add badge in default charging mode'' is replaced with Badge:''Add badge in MAX charging mode''. Also the status code Badge:WAIT_ADD (0x3001) is expected to be changed into Badge:WAIT_ADD (0x3002).
+
+<span id="delete-badge-operation"></span>
+===== <span id="anchor-50"></span>Delete Badge operation =====
+
+This operation starts the procedure for deleting a badge from the badge whitelist of the Nexxtender Home.
+
+The procedure is as follows:
+
+# Client writes GENERIC_COMMAND(Delete badge)
+# Client reads GENERIC_STATUS when notified of a change, and obtains the status code Badge:WAIT_DELETE
+# The client writes a GENERIC_DATA with the identification of the badge that must be deleted. The format of the identification equals the one described in [[#anchor-48|Add badge in default charging mode operation]].
+# <ref group="questions">Do we need to wait for a notification on GENERIC_STATUS with a status code?</ref>
+
+
+<span id="badge-list-operation"></span>
+===== <span id="anchor-51"></span>Badge list operation =====
+
+This operation starts the procedure for obtaining the badge whitelist of the Nexxtender Home. 
+
+The procedure is as follows:
+
+# Client writes GENERIC_COMMAND(Badge:Badge list start)
+# Client reads GENERIC_STATUS when notified of a change,and obtains the following status codes:
+## Badge:FINISH: indicating that the end of the list was reached. No data to be read from GENERIC_DATA.
+## Badge:NEXT: indicating that one more badge is available
+### The client reads GENERIC_DATA and gets the data of the badge. The returned format equals the one described in [[#anchor-48|Add badge in default charging mode operation]]. The context (Default or MAX charging mode) is apparently not returned.
+### Client writes GENERIC_COMMAND(Badge:Badge list next)
+### Repeat top level step 2.
+
+<span id="time-operation"></span>
+==== <span id="anchor-36"></span>Time operation ====
+
+<span id="time-operations-ids"></span>
+===== <span id="anchor-52"></span>Time operations ids =====
+
+The next table list the Time'' operation id''s.
+
+<span id="table-23"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Time operation ids
+|-
+! Operation Id !! Description
+|-
+| 0x4001
+| Time Set
+|-
+| 0x4002
+| Time Get
+|}
+
+
+<span id="time-status"></span>
+===== <span id="anchor-53"></span>Time status =====
+
+Possible Time'' status'' values are in the next table. 
+
+<span id="table-24"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Time status codes
+|-
+! Status code !! Description
+|-
+| 0x4001
+| READY
+|-
+| 0x4002
+| SUCCESS
+|-
+| 0x4003
+| POPPED
+|-
+| Other
+| UNKNOWN
+|}
+
+
+<span id="time-set-operation"></span>
+===== <span id="anchor-54"></span>Time Set operation =====
+
+This is an operation that writes the time.
+
+# Client writes GENERIC_COMMAND(Time:Time Set)
+# Client reads GENERIC_STATUS when notified of a change, and obtains the status code Time:READY , indicating that the generic data is ready to be written.
+# The client writes a GENERIC_DATA with the time to set.
+# Client reads GENERIC_STATUS when notified of a change, and obtains the status code Time:SUCCESS, indicating that the time was successfully written. But in practice it seems that the Nexxtender Home never sends this Time:SUCCESS.
+
+The data format for the GENERIC_DATA is as follows.
+
+<span id="table-25"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Time Set data format overview
+|-
+! 0 !! 1 !! 2 !! 3
+|-
+|colspan="4"|timestamp
+|}
+
+
+<span id="table-26"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Time Set data format detail
+|-
+! Field !! Bytes !! Description
+|-
+| timestamp
+| 0:3
+| Current time in UTC [https://en.wikipedia.org/wiki/Unix_time Unix Time]. 4 byte unsigned integer in [https://en.wikipedia.org/wiki/Endianness Little-endian]
+|}
+
+
+<span id="time-get-operation"></span>
+===== <span id="anchor-55"></span>Time Get operation =====
+
+This is an operation that reads the time.
+
+# Client writes GENERIC_COMMAND(Time:Time Get)
+# Client reads GENERIC_STATUS when notified of a change, and obtains the status code Time:POPPED, indicating that the generic data is ready to be read.
+# The client reads GENERIC_DATA and gets the requested time.
+
+The data format for the GENERIC_DATA is as in section [[#anchor-54|Time Set operation]].
+
+<span id="config-operations"></span>
+==== <span id="anchor-37"></span>Config operations ====
+
+These operations allow to get and set the Nexxtender Home's configurable parameters. 3 different formats exist to represent the configuration data. Which one to use depends on the Nexxtender Home charger's Firmware Revision String (according to table [[#table-8|GATT Device Information service characteristics used]]):
+
+
+<span id="table-27"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Configuration data format to use
+|-
+! Firmware Revision !! Configuration data format
+|-
+|  Firmware Revision &lt; 1.1.0
+| Config_1_0
+|-
+| 1.1.0 ≤ Firmware Revision &lt; 3.50
+| Config_1_1
+|-
+| Firmware Revision ≥ 3.50
+| Config_CBOR
+|}
+
+
+<span id="config_1_0-format"></span>
+===== <span id="anchor-56"></span>Config_1_0 format =====
+
+In Config_1_0, 13 configuration bytes are exchanged.
+
+
+<span id="table-28"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Config_1_0 format overview
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12
+|-
+| maxGrid
+| mode
+| safe
+|colspan="2"| touWeekStart
+|colspan="2"| touWeekEnd
+|colspan="2"| touWeekendStart
+|colspan="2"| touWeekendEnd
+|colspan="2"| crc16
+|}
+
+<span id="table-29"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+  Config _1_0 data format detail
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 1
+| maxGrid
+| uint8
+| Maximum allowed grid consumption limit in A. Set this to a lower value if you have a peak tariff contract
+|-
+| 1
+| 1
+| mode
+| uint8
+| The default charging mode. Codes ECO_PRIVATE, MAX_PRIVATE, ECO_OPEN, MAX_OPEN according to table [[#table-30|mode coding]]
+|-
+| 2
+| 1
+| safe
+| uint8
+| Minimum charging speed in A for the device. Certified chargers are required to provide a minimum of 6A.
+|-
+| 3
+| 2
+| touWeekStart
+| int16
+| Off peak charging start time of each weekday. Coded in minutes since midnight.Off peak charging end time of each weekday. Coded in minutes since midnight.
+|-
+| 5
+| 2
+| touWeekEnd
+| int16
+| Off peak charging end time of each weekday. Coded in minutes since midnight.
+|-
+| 7
+| 2
+| touWeekendStart
+| int16
+| Off peak charging start time of each weekend day. Coded in minutes since midnight.
+|-
+| 9
+| 2
+| touWeekendEnd
+| int16
+| Off peak charging end time of each weekend day. Coded in minutes since midnight.
+|-
+| 11
+| 2
+| crc16
+| uint16
+| CRC-16/MODBUS over previous 11 bytes
+|}
+
+
+The following table shows the coding for the ''mode'' field. b0 codes if charging is in ECO or MAX, b2 codes if charging is PRIVATE or OPEN.
+
+
+<span id="table-30"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ mode coding
+|-
+! b7 !! b6 !! b5 !! b4 !! b3 !! b2 !! b1 !! b0 !! Value !! Name !! Description
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| ECO_PRIVATE
+| ECO mode charging with a whitelisted badge
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 1
+| MAX_PRIVATE
+| MAX mode charging with a whitelisted badge
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 0
+| 4
+| ECO_OPEN
+| ECO mode charging with any badge
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 1
+| 5
+| MAX_OPEN
+| MAX mode charging with any badge
+|-
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| RFU
+| Any other value: RFU
+|}
+
+
+<span id="config_1_1-format"></span>
+===== <span id="anchor-57"></span>Config_1_1 format =====
+
+In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and networkType are new compared to the Config_1_0 format.
+
+
+<span id="table-31"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Config_1_1 format overview
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14
+|-
+| maxGrid
+| maxDevice
+| mode
+| safe
+| networkType
+|colspan="2"| touWeekStart
+|colspan="2"| touWeekEnd
+|colspan="2"| touWeekendStart
+|colspan="2"| touWeekendEnd
+|colspan="2"| crc16
+|}
+
+
+<span id="table-32"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+  Config _1_1 data format detail
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 1
+| maxGrid
+| uint8
+| See [[#anchor-56|Config_1_0 format]]
+|-
+| 1
+| 1
+| maxDevice
+| uint8
+| Maximum allowed charging speed in A for the device.
+|-
+| 2
+| 1
+| mode
+| uint8
+| See [[#anchor-56|Config_1_0 format]]
+|-
+| 3
+| 1
+| safe
+| uint8
+| See [[#anchor-56|Config_1_0 format]]
+|-
+| 4
+| 1
+| networkType
+| uint8
+| Codes the network type according to table [[#table-33|networkType coding]]
+|-
+| 5
+| 2
+| touWeekStart
+| int16
+| See 
+|-
+| 7
+| 2
+| touWeekEnd
+| int16
+| See [[#anchor-56|Config_1_0 format]]
+|-
+| 9
+| 2
+| touWeekendStart
+| int16
+| See [[#anchor-56|Config_1_0 format]]
+|-
+| 11
+| 2
+| touWeekendEnd
+| int16
+| See [[#anchor-56|Config_1_0 format]]
+|-
+| 13
+| 2
+| crc16
+| uint16
+| CRC-16/MODBUS over previous 13 bytes
+|}
+
+
+The following table shows the coding for the ''networkType'' field. b0 codes the connection type.
+
+
+<span id="table-33"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ networkType coding
+|-
+! b7 !! b6 !! b5 !! b4 !! b3 !! b2 !! b1 !! b0 !! Value !! Name !! Description
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| Mono/Tri+N
+| Single-phase or Three-phase with neutral
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 2
+| Tri
+| Three-phase without neutral
+|-
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| RFU
+| Any other value: RFU
+|}
+
+
+<span id="config_cbor-format"></span>
+===== <span id="anchor-58"></span>Config_CBOR format =====
+
+In Config_CBOR, a CBOR coding is used. The top level is a CBOR Map containing 2 ''Key''/''Value'' pairs:
+
+* Pair 1 (Not sure what this pair is used for)
+** ''Key'': CBOR Integer 0 
+** ''Value'': CBOR Map containing 2 ''Key''/''Value'' pairs
+*** Pair 1 (What is this?)
+**** ''Key'': CBOR Integer 1
+**** ''Value'': CBOR Integer 1
+*** Pair 2 (What is this?)
+**** ''Key'': CBOR Integer 2
+**** ''Value'': CBOR Integer 1
+* Pair 2 
+** ''Key'': CBOR Integer 1 
+** ''Value'': CBOR Map containing the Nexxtender configuration values. Each pair represents a configuration value. All ''Keys'' and ''Values'' in this map are CBOR Integers. The possible ''Key'' values are shown in table [[#table-34|Config CBOR Map format]].
+
+
+
+In addition, a CRC-16/MODBUS crc is computed over the complete CBOR coded message and appended to it.
+
+The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
+
+
+<span id="table-34"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Config CBOR Map format
+|-
+!colspan="2"|Key
+! Value/Value name
+! Description
+|-
+| 0
+|
+|
+| Map
+|-
+|
+| 1
+| 1
+| ?
+|-
+|
+| 2
+| 1
+| ?
+|-
+| 1
+|
+|
+| Map<ref>The possible key values shown in the next rows for this map are ordered in increasing integer value. That is not a requirement. Actually the Nexxtmove app creates CBOR messages in which the pairs are not sorted according to key value.</ref>
+|-
+|
+| 1
+| chargeMode
+| See ''mode'' in [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 2
+| modbusSlaveAddress
+| Not used
+|-
+|
+| 3
+| cycleRate
+| Not used
+|-
+|
+| 4
+| iMax
+| See ''maxGrid'' in [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 5
+| iEvseMax
+| See ''maxDevice ''in [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 6
+| iEvseMin
+| minDevice<ref group="questions">Nexxtender home stores it in Config_CBOR.minDevice, but does not use it. It is also unclear what the difference with iLevel1 would be.</ref>
+|-
+|
+| 7
+| iLevel1
+| See ''safe ''in [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 8
+| solarMode
+| Not used
+|-
+|
+| 9
+| phaseSeq
+| Only b1 is used as b0 in ''networkType'', see [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 10
+| chargingPhases
+| Not used
+|-
+|
+| 11
+| blePin
+| Not used
+|-
+|
+| 12
+| touWeekStart
+| See ''touWeekStart'' in [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 13
+| touWeekStop
+| See ''touWeekEnd'' in [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 14
+| touWeekendStart
+| See ''touWeekendStart'' in [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 15
+| touWeekendStop
+| See ''touWeekendEnd'' in [[#anchor-57|Config_1_1 format]]
+|-
+|
+| 16
+| timezone
+| Not used
+|-
+|
+| 17
+| relayOffPeriod
+| Not used
+|-
+|
+| 18
+| externalRegulation
+| Not used
+|-
+|
+| 19
+| iCapacity
+| Peak grid consumption limit<ref group="questions">What is this? Is it the maximum value of Igrid? During what; the latest charging session?</ref>
+|}
+
+
+
+<span id="config-operations-ids"></span>
+===== <span id="anchor-59"></span>Config operations ids =====
+
+The next table list the Config ''operation id''s. The Config Set and Config Get operations are used to exchange the [[#anchor-56|Config_1_0 format]] and [[#anchor-57|Config_1_1 format]]. The Config CBOR Set and Config CBOR Get operations are used to exchange the [[#anchor-58|Config_CBOR format]].
+
+<span id="table-35"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Config operation ids
+|-
+! Operation id !! Description
+|-
+| 0x5001
+| Config Set
+|-
+| 0x5002
+| Config Get
+|-
+| 0x5003
+| Config CBOR Set
+|-
+| 0x5004
+| Config CBOR Get
+|}
+
+
+<span id="config-status"></span>
+===== <span id="anchor-60"></span>Config status =====
+
+Possible Config ''status'' values are in the next table. 
+
+<span id="table-36"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Config status codes
+|-
+! Config status !! Description
+|-
+| 0x5001
+| READY (after a Config Set)
+|-
+| 0x5002
+| SUCCESS (after a Config Set)
+|-
+| 0x5003
+| POPPED (after a Config Get)
+|-
+| 0x5004
+| READY (after a Config CBOR Set)
+|-
+| 0x5005
+| SUCCESS (after a Config CBOR Set)
+|-
+| 0x5006
+| POPPED (after a Config CBOR Get)
+|-
+| Other
+| UNKNOWN
+|}
+
+
+<span id="config-set-operation"></span>
+===== <span id="anchor-61"></span>Config Set operation =====
+
+This is an operation that writes several configuration values.
+
+# Client writes GENERIC_COMMAND(Config:Config Set)
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:READY, indicating that the generic data is ready to be written.
+# The client writes a GENERIC_DATA with the actual data that must be written for Config:Config Set. This is either the [[#anchor-56|Config_1_0 format]] or [[#anchor-57|Config_1_1 format]].
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status code SUCCESS (0x5002), indicating that the data was successfully written.
+
+<span id="config-cbor-set-operation"></span>
+===== <span id="anchor-62"></span>Config CBOR Set operation  =====
+
+This is an operation that writes several configuration values. It is similar to [[#anchor-61|Config Set operation]], but the input is in CBOR format. It is only available on Nexxtender Home chargers with a Firmware Revision String of at least 3.50.
+
+
+
+# Client writes GENERIC_COMMAND(Config CBOR Set(0x5003))
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status code READY (0x5004), indicating that the generic data is ready to be written.
+# The client writes a GENERIC_DATA with the actual data that must be written for Config Set. This is the [[#anchor-58|Config_CBOR format]].
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status code SUCCESS (0x5005), indicating that the data was successfully written.
+
+<span id="config-get-operation"></span>
+===== <span id="anchor-63"></span>Config Get Operation =====
+
+This is an operation that reads several configuration values. The expected success scenario is as follows:
+
+# Client writes GENERIC_COMMAND(Config:Config Get(0x5002))
+# Client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:POPPED (0x5003), indicating that the generic data is ready to be read.
+# The client reads GENERIC_DATA and gets the requested data. This is either the [[#anchor-56|Config_1_0 format]] or [[#anchor-57|Config_1_1 format]].
+
+<span id="config-cbor-get-operation"></span>
+===== <span id="anchor-64"></span>Config CBOR Get operation  =====
+
+This is an operation that reads several configuration values. The expected success scenario is as follows:
+
+# The client writes GENERIC_COMMAND(Config:Config CBOR Get(0x5004))
+# The client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:POPPED (0x5006), indicating that the generic data is ready to be read.
+# The client reads GENERIC_DATA and gets the requested data. This is the [[#anchor-58|Config_CBOR format]].
+
+<span id="cdr-characteristics"></span>
+=== <span id="anchor-23"></span>CDR characteristics ===
+
+The following Characteristics of the ''CDR'' service (also known as ''Transaction Service'') are used.
+
+'''Note''': If the BLE Gatt device is considered as ''generic''<ref group="questions">When is a device generic? And what is the difference since both Generic and CDR use the same GATT characteristic?</ref>
+, these characteristics are send under the Generic (C1) service instead of the CDR (C1) service. 
+
+<span id="table-37"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT CDR service characteristics used
+|-
+! Handle !! UUID !! Name !! R !! W !! WWR !! N !! Coding
+|-
+| 0x001b
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c2'''
+| CDR_COMMAND
+|
+| √
+| √
+|
+|
+|-
+| 0x001c
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c3'''
+| CDR_STATUS
+| √
+|
+|
+| √
+| HEX
+|-
+| 0x0020
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c4'''
+| CDR_RECORD
+| √
+|
+|
+|
+| HEX
+|}
+
+
+
+CDR_COMMAND, CDR_STATUS and CDR_DATA work together to load transaction records from the device. For each record to read, the client writes a CDR_COMMAND to read the next, waits for the correct CDR_STATUS and then reads the next record using CDR_DATA.
+
+TBD
+
+<span id="ccdt-characteristics"></span>
+=== <span id="anchor-24"></span>CCDT characteristics ===
+
+The following Characteristics of the ''CCDT ''service are used.
+
+'''Note''': If the BLEGatt device is considered as ''generic'',<ref group="questions">When is a device generic?</ref>
+ these characteristics are send under the Generic (C1) service instead of the CCDT (C5) service. 
+
+<span id="table-38"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT CCDT service characteristics used
+|-
+! Handle !! UUID !! Name !! R !! W !! WWR !! N !! Coding|-
+| 0x0022
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c6'''
+| CCDT_COMMAND
+|
+| √
+|
+|
+|
+|-
+| 0x0024
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c7'''
+| CCDT_STATUS
+| √
+|
+|
+| √
+| HEX
+|-
+| 0x0027
+| fd47416a-95fb-4206-88b5-b4a8045f75'''c8'''
+| CCDT_RECORD
+| √
+|
+|
+|
+| HEX
+|}
+
+
+CCDT_COMMAND, CCDT_STATUS and CCDT_DATA work together to load XXX records from the device. For each record to read, the client writes a CCDT_COMMAND to read the next, waits for the correct CCDT_STATUS and then reads the next record using CCDT_DATA.
+
+TBD
+
+<span id="firmware-characteristics"></span>
+=== <span id="anchor-25"></span>Firmware characteristics ===
+
+The following Characteristics of the ''Firmware'' service are used.
+
+'''Note''': If the BLE Gatt device is considered as ''generic'',<ref group="questions">When is a device generic?</ref>
+ these characteristics are send under the Generic (C1) service instead of the Firmware (C9) service. 
+
+<span id="table-39"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ GATT Firmware service characteristics used
+|-
+! Handle !! UUID !! Name !! R !! W !! WWR !! N !! Coding
+|-
+| 0x0029
+| fd47416a-95fb-4206-88b5-b4a8045f75'''ca'''
+| FIRMWARE_COMMAND
+|
+| √
+|
+|
+|
+|-
+| 0x002b
+| fd47416a-95fb-4206-88b5-b4a8045f75'''cb'''
+| FIRMWARE_STATUS
+| √
+|
+|
+| √
+| HEX
+|-
+| 0x002e
+| fd47416a-95fb-4206-88b5-b4a8045f75'''cc'''
+| FIRMWARE_WANTED_CHUNK
+| √
+|
+|
+| √
+| HEX
+|-
+| 0x0031
+| fd47416a-95fb-4206-88b5-b4a8045f75'''cd'''
+| FIRMWARE_DATA_CHUNK
+|
+| √
+|
+|
+| HEX
+|}
+
+TBD
+
+<span id="charging-characteristics"></span>
+=== <span id="anchor-26"></span>Charging characteristics ===
+
+The following Characteristics of the ''Charging ''service are used.
+
+'''Note''': If the BLE Gatt device is considered as ''generic'',<ref group="questions">When is a device generic?</ref>
+ these characteristics are send under the Generic (C1) service instead of the Charging (CE) service. 
+
+
+<span id="table-40"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Charging service characteristics used
+|-
+! Handle !! UUID !! Name !! R !! W !! WWR !! N !! Coding
+|-
+| 0x0033
+| fd47416a-95fb-4206-88b5-b4a8045f75'''cf'''
+| CHARGING_BASIC_DATA
+| √
+|
+|
+| √
+| HEX
+|-
+| 0x0036
+| fd47416a-95fb-4206-88b5-b4a8045f75'''d0'''
+| CHARGING_GRID_DATA
+| √
+|
+|
+| √
+| HEX
+|-
+| 0x0039
+| fd47416a-95fb-4206-88b5-b4a8045f75'''da'''
+| CHARGING_CAR_DATA
+| √
+|
+|
+| √
+| HEX
+|-
+| 0x003f
+| fd47416a-95fb-4206-88b5-b4a8045f75'''db'''
+| CHARGING_ADVANCED_DATA
+| √
+|
+|
+| √
+| HEX
+|}
+
+
+<span id="charging_basic_data-0xcf"></span>
+==== <span id="anchor-65"></span>CHARGING_BASIC_DATA (0xCF) ====
+
+Returns 14 bytes, structured as follows.
+
+
+<span id="table-41"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ CHARGING_BASIC_DATA data format overview
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13
+|-
+|colspan="2"| seconds
+| discriminator
+| status
+|colspan="4"| RFU
+|colspan="4"| energy
+| RFU
+|colspan="2"| phaseCount
+|}
+
+
+<span id="table-42"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ CHARGING_BASIC_DATA data format detail
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 2
+| seconds
+| int16
+| number of seconds since start of charging<ref group="questions">What is exact definition?</ref>
+|-
+| 2
+| 1
+| discriminator
+| uint8
+| Discriminator state according to table [[#table-43|discriminator coding]]
+|-
+| 3
+| 1
+| status
+| uint8
+| Status according to table [[#table-44|status coding]]
+|-
+| 4
+| 4
+| RFU
+| uint32
+| RFU
+|-
+| 8
+| 4
+| energy
+| uint32
+| Total energy in Wh charged during this session?
+|-
+| 12
+| 1
+| RFU
+| uint8
+| RFU
+|-
+| 13
+| 1
+| phaseCount
+| uint8
+| Charging Phase Count
+|}
+
+
+The following table shows the coding for the ''discriminator'' field. 
+
+
+<span id="table-43"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ Discriminator coding
+|-
+! b7 !! b6 !! b5 !! b4 !! b3 !! b2 !! b1 !! b0 !! Value !! Name !! Description
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 1
+| Started
+|
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 2
+| Charging
+|
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 1
+| 3
+| Stopped
+|
+|-
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| RFU
+| Any other value: RFU
+|}
+
+
+The following table shows the coding for the ''status'' field. 
+
+
+<span id="table-44"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ status coding
+|-
+! Value !! ASCII !! Name !! Description
+|-
+| 0x42
+| B
+| PLUGGED
+|
+|-
+| 0x43
+| C
+| CHARGING
+|
+|-
+| 0x44
+| D
+| CHARGING
+|
+|-
+| 0x45
+| E
+| FAULT
+|
+|-
+| 0x46
+| F
+| FAULT
+|
+|-
+| x
+| x
+| UNKNOWN
+|
+|}
+
+
+<span id="charging_grid_data-0xd0"></span>
+==== <span id="anchor-66"></span>CHARGING_GRID_DATA (0xD0) ====
+
+Returns 16 bytes related to the current electrical current on the grid. This is the current as measured by the 3 Current Transformers (CT). The 16 bytes are structured as follows.
+
+
+<span id="table-45"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ CHARGING_GRID_DATA data format overview
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15
+|-
+|colspan="4"| timestamp
+|colspan="2"| L1
+|colspan="2"| L2
+|colspan="2"| L3
+|colspan="2"| consumed
+|colspan="2"| interval
+|colspan="2"| crc16
+|}
+
+
+<span id="table-46"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ CHARGING_GRID_DATA data format detail
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 4
+| timestamp
+| uint32
+| Current time in UTC Unix Time
+|-
+| 4
+| 2
+| L1
+| int16
+| Grid phase L1 current in dA<ref name="negativeL">A negative value indicates that a power surplus is delivered to the Grid. That can only happen in case there are solar panels and solar power is more than what is consumed by the house and the EV.</ref>
+|-
+| 6
+| 2
+| L2
+| int16
+| Grid phase L2 current in dA<ref name="negativeL" />
+|-
+| 8
+| 2
+| L3
+| int16
+| Grid phase L3 current in dA<ref name="negativeL" />
+|-
+| 10
+| 2
+| consumed
+| int16
+| Total grid power consumption in Watt<ref name="negativeL" />
+|-
+| 12
+| 2
+| interval
+| uint16
+| Unclear what it is. According to [[#anchor-gm|[2]]] it is a counter that goes from 0 to 900 (15 minutes)
+|-
+| 14
+| 2
+| crc16
+| uint16
+| CRC-16/MODBUS over previous 14 bytes
+|}
+
+
+<span id="charging_car_data-0xda"></span>
+==== <span id="anchor-67"></span>CHARGING_CAR_DATA (0xDA) ====
+
+Returns 18 bytes related to the current electrical current towards the car. This is the current as provided by the charger to the car. The 18 bytes are structured as follows.
+
+
+<span id="table-47"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ CHARGING_CAR_DATA data format overview
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17
+|-
+|colspan="4"| timestamp
+|colspan="4"| L1
+|colspan="4"| L2
+|colspan="4"| L3
+|colspan="4"| P1
+|colspan="4"| P2
+|colspan="4"| P3
+|colspan="4"| crc16
+|}
+
+<span id="table-48"></span>
+
+{| class="wikitable" style="margin:auto"
+|-
+|+ CHARGING_CAR_DATA data format detail
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 4
+| timestamp
+| uint32
+
+| Current time in UTC Unix Time
+|-
+| 4
+| 2
+| L1
+| int16
+| Car phase L1 current in dA
+|-
+| 6
+| 2
+| L2
+| int16
+| Car phase L2 current in dA
+|-
+| 8
+| 2
+| L3
+| int16
+| Car phase L3 current in dA
+|-
+| 10
+| 2
+| P1
+| int16
+| Car phase L1 power consumption in Watt
+|-
+| 12
+| 2
+| P2
+| int16
+| Car phase L2 power consumption in Watt
+|-
+| 14
+| 2
+| P3
+| int16
+| Car phase L2 power consumption in Watt
+|-
+| 16
+| 2
+| crc16
+| uint16
+| CRC-16/MODBUS over previous 16 bytes
+|}
+
+
+<span id="charging_advanced_data-0xdb"></span>
+==== <span id="anchor-68"></span>CHARGING_ADVANCED_DATA (0xDB) ====
+
+Returns 18 bytes related to the advanced charging data. The 18 bytes are structured as follows.
+
+<span id="table-49"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ CHARGING_ADVANCED_DATA data format overview
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17
+
+|-
+|colspan="4"| timestamp
+|colspan="2"| iAvailable
+|colspan="4"| gridPower
+|colspan="4"| carPower
+| authorizationStatus
+| errorCode
+|colspan="2"| crc16
+|}
+
+
+<span id="table-50"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ CHARGING_ADVANCED_DATA data format detail
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 4
+| timestamp
+| uint32
+| Current time in UTC Unix Time
+|-
+| 4
+| 2
+| iAvailable
+| int16
+| Available capacity in A
+|-
+| 6
+| 4
+| gridPower
+| int32
+| Total power consumption from the grid in Watt<ref>A negative value indicates that a power surplus is delivered to the Grid. That can only happen in case there are solar panels and solar power is more than what is consumed by the house and the EV.</ref>. 
+<ref group="question">What is the difference with comsumed in CHARGING_GRID_DATA?</ref>
+Equals P<sub>grid</sub> in section [[#anchor-1|Ecosystem Overview]].
+|-
+| 10
+| 4
+| carPower
+| int32
+| Total power consumption from the car in Watt. 
+<ref group="question">Is this the sum of Car P1, P2 and P3 in CHARGING_CAR_DATA?</ref>
+Equals P<sub>EV</sub> in section [[#anchor-1|Ecosystem Overview]].
+|-
+| 14
+| 1
+| authorizationStatus
+| uint8
+| Authorization status according to table [[#table-52|authorizationStatus values]]
+|-
+| 15
+| 1
+| errorCode
+| uint8
+| Error code returned by the Nexxtender Home. Values unknown.
+|-
+| 16
+| 2
+| crc16
+| uint16
+| CRC-16/MODBUS over previous 16 bytes
+|}
+
+
+The following tables show the coding for the ''authorizationStatus bit'' field and some special combinations. 
+
+
+<span id="table-51"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ authorizationStatus coding
+|-
+! b7 !! b6 !! b5 !! b4 !! b3 !! b2 !! b1 !! b0 !! Value !! Name !! Description
+|-
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| 1
+| 0x01
+| Unauthorized
+|
+|-
+| x
+| x
+| x
+| x
+| x
+| x
+| 1
+| x
+| 0x02
+| Authorized default
+|
+|-
+| x
+| x
+| x
+| x
+| x
+| 1
+| x
+| x
+| 0x04
+| Charge stopped in app
+|
+|-
+| x
+| x
+| x
+| x
+| 1
+| x
+| x
+| x
+| 0x08
+| RFU1
+|
+|-
+| x
+| x
+| x
+| 1
+| x
+| x
+| x
+| x
+| 0x10
+| Charge paused
+|
+|-
+| x
+| x
+| 1
+| x
+| x
+| x
+| x
+| x
+| 0x20
+| MAX
+|
+|-
+| x
+| 1
+| x
+| x
+| x
+| x
+| x
+| x
+| 0x40
+| ECO
+|
+|-
+| 1
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| 0x80
+| RFU2
+|
+|}
+
+
+<span id="table-52"></span>
+{| class="wikitable" style="margin:auto"
+|-
+|+ authorizationStatus values
+|-
+! b7 !! b6 !! b5 !! b4 !! b3 !! b2 !! b1 !! b0 !! Value !! Name !! Description
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0x01
+| Unauthorized
+|
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 0x02
+| Authorized default
+|
+|-
+| 0
+| 0
+| 1
+| 0
+| 0
+| 0
+| 1
+| 0
+| 0x22
+| Authorized MAX
+|
+|-
+| 0
+| 1
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 0x42
+| Authorized ECO
+|
+|}
+
+== Questions ==
+<references group="questions"/>
+
+== Notes ==
+<references />
