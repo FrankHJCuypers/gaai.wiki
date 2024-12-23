@@ -108,8 +108,6 @@ The following diagram gives an overview of the complete Nexxtender ecosystem.
 
 [[diagrams/NexxtenderOverview.svg]]
 
-[[diagrams/NexxtenderOverview.svg|thumb|none|224x566px|alt=Illustration 1: Ecosystem overview|Illustration 1: Ecosystem overview]]
-
 The following elements play a role.
 
 * In the '''Power''' domain:
