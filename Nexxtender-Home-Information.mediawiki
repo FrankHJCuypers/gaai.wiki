@@ -3,14 +3,8 @@
 
 This document is an effort to describe the Nexxtender ecosystem. 
 
-[[Nexxtender-Home-Information#ecosystem-overview|Ecosystem Overview 2]] 
-[[Nexxtender Home Information#ecosystem-overview|Ecosystem Overview 2]] 
-
-[[Nexxtender Home Information#ecosystem-overview]]
-
-
-* Section [[Nexxtender Home Information#anchor-1|Ecosystem Overview]] gives an high level overview of the ecosystem.
-* Section [[Nexxtender Home Information#anchor-2|BLE services overview]] details the BLE services provided by the Nexxtender Home Charger to the Nexxtmove app.
+* Section [[Nexxtender Home Information#ecosystem-overview|Ecosystem Overview]] gives an high level overview of the ecosystem.
+* Section [[Nexxtender Home Information#ble-services-overview|BLE services overview]] details the BLE services provided by the Nexxtender Home Charger to the Nexxtmove app.
 
 <span id="acronyms-and-definitions"></span>
 === <span id="anchor-3"></span>Acronyms and Definitions ===
