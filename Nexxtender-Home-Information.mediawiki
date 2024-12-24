@@ -90,7 +90,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 <li><blockquote><p><span id="anchor-6"></span>''Faillissement van Powerdale: duizenden Belgen hebben problemen met hun laadpunt'', Test Aankoop, https://www.test-aankoop.be/mobiliteit/auto-s/nieuws/faillissement-powerdale-app-nexxtmove</p></blockquote></li>
 <li><blockquote><p><span id="anchor-gm"></span>https://github.com/geertmeersman/nexxtender, Geert Meersman</p></blockquote></li>
 <li><blockquote><p>https://github.com/toSvenson/nexxtender-ble, Svenson</p></blockquote></li>
-<li><blockquote><p><span id="anchor-4"></span>Nexxtmove app, https://play.google.com/store/apps/details?id=com.powerdale.nexxtender&hl=en </p></blockquote></li>
+<li><blockquote><p><span id="anchor-4"></span>Nexxtmove app, https://play.google.com/store/apps/details?id=com.powerdale.nexxtender&hl=en</p></blockquote></li>
 <li><blockquote><p><span id="anchor-5"></span>Nexxtender Installer app, https://play.google.com/store/apps/details?id=com.powerdale.homeinstaller&hl=en</p></blockquote></li>
 <li><blockquote><p>''Powerdale EV chargers faillissement -&gt; mydiego.lu'', https://gathering.tweakers.net/forum/list_messages/2206384 </p></blockquote></li>
 <li><blockquote><p><span id="anchor-8"></span>''Nexxtender Home – PIN Information'', Frank HJ Cuypers, https://drive.google.com/file/d/1CkAY_esAXwUK8J0XjkDcBjAfK-ky6joN/view?usp=drive_link </p></blockquote></li>
