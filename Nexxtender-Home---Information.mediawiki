@@ -4,7 +4,9 @@
 This document is an effort to describe the Nexxtender ecosystem. 
 
 [[#ecosystem-overview|Ecosystem Overview 2]] 
+
 [[#ecosystem-overview] 
+
 * Section [[#anchor-1|Ecosystem Overview]] gives an high level overview of the ecosystem.
 * Section [[#anchor-2|BLE services overview]] details the BLE services provided by the Nexxtender Home Charger to the Nexxtmove app.
 
@@ -103,7 +105,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 
 The authors of this document are not linked to Powerdale or any other company managing the Nexxtender ecosystem. The information in this document is based on the study of the external behavior of the product; it is at partial, incomplete and unverified. No guarantees on its correctness can be given by the authors, so use it at your own risk.
 
-<span id="ecosystem-overview"></span>
+
 == <span id="anchor-1"></span>Ecosystem Overview ==
 
 The following diagram gives an overview of the complete Nexxtender ecosystem. 
