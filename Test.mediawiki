@@ -1,0 +1,13 @@
+== Section One ==
+
+Normal mediawiki link to section does not work [[#subsection-two]].
+
+Mediawiki link with explicit reference to the current file works  [[Test#subsection-two]].
+
+
+== Section Two ==
+
+=== Subsection one ===
+
+=== Subsection Two ===
+
