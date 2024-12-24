@@ -10,7 +10,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 === <span id="anchor-3"></span>Acronyms and Definitions ===
 
 <span id="table-1"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Acronyms and Definitions
 |-
@@ -107,7 +107,7 @@ The authors of this document are not linked to Powerdale or any other company ma
 The following diagram gives an overview of the complete Nexxtender ecosystem. 
 
 <span id="illustration-1"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Ecosystem overview
 |-
@@ -173,7 +173,7 @@ with UUID fd47416a-95fb-4206-88b5-b4a8045f75'''c0.''' The Nexxtender Installer a
 The Hexadecimal serial number is obtained by converting the ASCII strings YY, MM and NNNNN (9 decimals characters in total) to the hexadecimal numbers YY', MM' and NNNN'. YY' and MM' are then each coded on 1 byte, and NNNN' is coded on 2 bytes in Big Endian. The result is a 4-byte serial number YY'MM'NNNN'. The result for an SN of 2304-00006-E3 is 0x17040006.
 
 <span id="illustration-2"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Hexadecimal serial number computation
 |-
@@ -208,7 +208,7 @@ When the MAC of the device is already known (using a scanner like LightBlue or n
 Next table shows a raw advertisement packet as it can be seen using LightBlue.
 
 <span id="table-2"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Advertisement
 |-
@@ -224,7 +224,7 @@ The advertisement packet is a sequence of LTV (length, Type, Value) triplets, ca
 Splitting the advertisement packet in its components according to these documents results in table [[#table-3|Advertisement packet data structure decoding]].
 
 <span id="table-3"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Advertisement packet data structure decoding
 |-
@@ -359,7 +359,7 @@ Splitting the advertisement packet in its components according to these document
 The following UUID's are used in the advertisement packet.
 
 <span id="table-4"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ UUID's used in the advertisement package
 |-
@@ -405,7 +405,7 @@ BLE GATT services and characteristics are addressed using UUIDs. The server buil
 The following GATT services are used.
 
 <span id="table-5"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT services used
 |-
@@ -446,7 +446,7 @@ The following sections specify for each service which characteristics are define
 The following Characteristics of the ''Generic Access'' service are used.
 
 <span id="table-6"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT Generic Access service characteristics used
 |-
@@ -502,7 +502,7 @@ The Nexxtender Home returns the HEX array “FF FF FF FF 00 00 FF FF”.
 The following Characteristics of the ''Generic Attribute'' service are used.
 
 <span id="table-7"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT Generic Attribute service characteristics used
 |-
@@ -528,7 +528,7 @@ Apparently not readable on the Nexxtender Home, only subscribable.
 The following Characteristics of the ''Device Information ''service are used.
 
 <span id="table-8"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT Device Information service characteristics used
 |-
@@ -574,7 +574,7 @@ The following Characteristics of the ''Device Information ''service are used.
 Each string is 0x00-terminated and maximum 16 bytes in length. An example of the returned values is in the next table. 
 
 <span id="table-9"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT Device Information service characteristics Example values
 |-
@@ -604,7 +604,7 @@ Each string is 0x00-terminated and maximum 16 bytes in length. An example of the
 The following Characteristics of the ''Generic'' service are used.
 
 <span id="table-10"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT Generic service characteristics use
 |-
@@ -680,7 +680,7 @@ The two bytes ''Operation id'' is be made up of:
 
 
 <span id="table-11"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT Generic characteristics service operation types
 |-
@@ -727,7 +727,7 @@ The next table list the ''Loader operation id''s.
 
 
 <span id="table-12"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Loader operation ids
 |-
@@ -760,7 +760,7 @@ Possible ''Loader status'' values are in the next table.
 
 
 <span id="table-13"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Loader status codes
 |-
@@ -792,7 +792,7 @@ Does this deal with BLE events different from charging events from [[#anchor-23|
 The next table list the Event'' operation id''s.
 
 <span id="table-14"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Event operation ids
 |-
@@ -814,7 +814,7 @@ These operations have no additional configuration data that is read or written.
 Possible Event'' status'' values are in the next table. 
 
 <span id="table-15"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Event status codes
 |-
@@ -852,7 +852,7 @@ This operation starts the procedure for obtaining the event list. The procedure 
 The next table list the Metrics'' operation id''s.
 
 <span id="table-16"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Metrics operation ids
 |-
@@ -874,7 +874,7 @@ These operations have no additional configuration data that is read or written.
 Possible Metrics'' status'' values are in the next table. 
 
 <span id="table-17"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Metrics status codes
 |-
@@ -911,7 +911,7 @@ This operation starts the procedure for obtaining the metrics list; it is simila
 The next table list the Badge'' operation id''s.
 
 <span id="table-18"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Badge operation ids
 |-
@@ -940,7 +940,7 @@ The next table list the Badge'' operation id''s.
 Possible Badge'' status'' values are in the next table. 
 
 <span id="table-19"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Badge status codes
 |-
@@ -992,7 +992,7 @@ The procedure is as follows:
 The ISO/IEC 14443-3 UID of the added badge is returned, preceded with 1 byte indicating its length. As shown in next tables.
 
 <span id="table-20"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ 4-byte UID return value
 |-
@@ -1007,7 +1007,7 @@ The ISO/IEC 14443-3 UID of the added badge is returned, preceded with 1 byte ind
 
 
 <span id="table-21"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ 7-byte UID return value
 |-
@@ -1025,7 +1025,7 @@ The ISO/IEC 14443-3 UID of the added badge is returned, preceded with 1 byte ind
 
 
 <span id="table-22"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ 10-byte UID return value
 |-
@@ -1091,7 +1091,7 @@ The procedure is as follows:
 The next table list the Time'' operation id''s.
 
 <span id="table-23"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Time operation ids
 |-
@@ -1111,7 +1111,7 @@ The next table list the Time'' operation id''s.
 Possible Time'' status'' values are in the next table. 
 
 <span id="table-24"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Time status codes
 |-
@@ -1144,7 +1144,7 @@ This is an operation that writes the time.
 The data format for the GENERIC_DATA is as follows.
 
 <span id="table-25"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Time Set data format overview
 |-
@@ -1155,7 +1155,7 @@ The data format for the GENERIC_DATA is as follows.
 
 
 <span id="table-26"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Time Set data format detail
 |-
@@ -1185,7 +1185,7 @@ These operations allow to get and set the Nexxtender Home's configurable paramet
 
 
 <span id="table-27"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Configuration data format to use
 |-
@@ -1209,7 +1209,7 @@ In Config_1_0, 13 configuration bytes are exchanged.
 
 
 <span id="table-28"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Config_1_0 format overview
 |-
@@ -1226,7 +1226,7 @@ In Config_1_0, 13 configuration bytes are exchanged.
 |}
 
 <span id="table-29"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+  Config _1_0 data format detail
 |-
@@ -1286,7 +1286,7 @@ The following table shows the coding for the ''mode'' field. b0 codes if chargin
 
 
 <span id="table-30"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ mode coding
 |-
@@ -1361,7 +1361,7 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 
 
 <span id="table-31"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Config_1_1 format overview
 |-
@@ -1381,7 +1381,7 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 
 
 <span id="table-32"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+  Config _1_1 data format detail
 |-
@@ -1453,7 +1453,7 @@ The following table shows the coding for the ''networkType'' field. b0 codes the
 
 
 <span id="table-33"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ networkType coding
 |-
@@ -1523,7 +1523,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 
 
 <span id="table-34"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Config CBOR Map format
 |-
@@ -1655,7 +1655,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 The next table list the Config ''operation id''s. The Config Set and Config Get operations are used to exchange the [[#anchor-56|Config_1_0 format]] and [[#anchor-57|Config_1_1 format]]. The Config CBOR Set and Config CBOR Get operations are used to exchange the [[#anchor-58|Config_CBOR format]].
 
 <span id="table-35"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Config operation ids
 |-
@@ -1681,7 +1681,7 @@ The next table list the Config ''operation id''s. The Config Set and Config Get 
 Possible Config ''status'' values are in the next table. 
 
 <span id="table-36"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Config status codes
 |-
@@ -1759,7 +1759,7 @@ The following Characteristics of the ''CDR'' service (also known as ''Transactio
 , these characteristics are send under the Generic (C1) service instead of the CDR (C1) service. 
 
 <span id="table-37"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT CDR service characteristics used
 |-
@@ -1808,7 +1808,7 @@ The following Characteristics of the ''CCDT ''service are used.
  these characteristics are send under the Generic (C1) service instead of the CCDT (C5) service. 
 
 <span id="table-38"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT CCDT service characteristics used
 |-
@@ -1855,7 +1855,7 @@ The following Characteristics of the ''Firmware'' service are used.
  these characteristics are send under the Generic (C1) service instead of the Firmware (C9) service. 
 
 <span id="table-39"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ GATT Firmware service characteristics used
 |-
@@ -1910,7 +1910,7 @@ The following Characteristics of the ''Charging ''service are used.
 
 
 <span id="table-40"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Charging service characteristics used
 |-
@@ -1961,7 +1961,7 @@ Returns 14 bytes, structured as follows.
 
 
 <span id="table-41"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ CHARGING_BASIC_DATA data format overview
 |-
@@ -1978,7 +1978,7 @@ Returns 14 bytes, structured as follows.
 
 
 <span id="table-42"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ CHARGING_BASIC_DATA data format detail
 |-
@@ -2032,7 +2032,7 @@ The following table shows the coding for the ''discriminator'' field.
 
 
 <span id="table-43"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ Discriminator coding
 |-
@@ -2092,7 +2092,7 @@ The following table shows the coding for the ''status'' field.
 
 
 <span id="table-44"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ status coding
 |-
@@ -2137,7 +2137,7 @@ Returns 16 bytes related to the current electrical current on the grid. This is 
 
 
 <span id="table-45"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ CHARGING_GRID_DATA data format overview
 |-
@@ -2154,7 +2154,7 @@ Returns 16 bytes related to the current electrical current on the grid. This is 
 
 
 <span id="table-46"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ CHARGING_GRID_DATA data format detail
 |-
@@ -2211,7 +2211,7 @@ Returns 18 bytes related to the current electrical current towards the car. This
 
 
 <span id="table-47"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ CHARGING_CAR_DATA data format overview
 |-
@@ -2229,7 +2229,7 @@ Returns 18 bytes related to the current electrical current towards the car. This
 
 <span id="table-48"></span>
 
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ CHARGING_CAR_DATA data format detail
 |-
@@ -2292,7 +2292,7 @@ Returns 18 bytes related to the current electrical current towards the car. This
 Returns 18 bytes related to the advanced charging data. The 18 bytes are structured as follows.
 
 <span id="table-49"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ CHARGING_ADVANCED_DATA data format overview
 |-
@@ -2310,7 +2310,7 @@ Returns 18 bytes related to the advanced charging data. The 18 bytes are structu
 
 
 <span id="table-50"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ CHARGING_ADVANCED_DATA data format detail
 |-
@@ -2368,7 +2368,7 @@ The following tables show the coding for the ''authorizationStatus bit'' field a
 
 
 <span id="table-51"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ authorizationStatus coding
 |-
@@ -2473,7 +2473,7 @@ The following tables show the coding for the ''authorizationStatus bit'' field a
 
 
 <span id="table-52"></span>
-{| class="wikitable" style="margin:auto"
+{| class="wikitable" style="margin:auto" align="center"
 |-
 |+ authorizationStatus values
 |-
