@@ -1,10 +1,10 @@
 == Section One ==
 
-Link to [[#subsection-two]].
+Normal mediawiki link to section does not work [[#subsection-two]].
 
-Link to [[Mediawiki Support#subsection-two]].
+Mediawiki link with explicit reference to the current file works, but does not copy the section title as link text:  [[Mediawiki Support#subsection-two]].
 
-Link to [[Mediawiki Support#subsection-two|Subsection Two]].
+When both adding the name of the current file and a text label, it seems to be OK: [[Mediawiki Support#subsection-two|Subsection Two]].
 
 == Section Two ==
 
