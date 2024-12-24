@@ -1,13 +1,11 @@
-<span id="introduction"></span>
-== <span id="anchor"></span>Introduction ==
+== Introduction ==
 
 This document is an effort to describe the Nexxtender ecosystem. 
 
 * Section [[Nexxtender Home Information#ecosystem-overview|Ecosystem Overview]] gives an high level overview of the ecosystem.
 * Section [[Nexxtender Home Information#ble-services-overview|BLE services overview]] details the BLE services provided by the Nexxtender Home Charger to the Nexxtmove app.
 
-<span id="acronyms-and-definitions"></span>
-=== <span id="anchor-3"></span>Acronyms and Definitions ===
+=== Acronyms and Definitions ===
 
 <span id="table-1"></span>
 {| class="wikitable" style="margin:auto" align="center"
@@ -77,8 +75,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 | The world's most popular network protocol analyzer
 |}
 
-<span id="references"></span>
-=== <span id="anchor-7"></span>References  ===
+=== References  ===
 
 <ol style="list-style-type: decimal;">
 <li><blockquote><p><span id="anchor-6"></span>''Faillissement van Powerdale: duizenden Belgen hebben problemen met hun laadpunt'', Test Aankoop, https://www.test-aankoop.be/mobiliteit/auto-s/nieuws/faillissement-powerdale-app-nexxtmove</p></blockquote></li>
@@ -96,8 +93,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 <li><blockquote><p>''Make IOT great again, our journey to save EV chargers from trash'', David Durvaux &amp; Marc Durvaux, https://archive.hack.lu/hack-lu-2024/talk/TFYNSZ/ </p></blockquote></li>
 <li><blockquote><p>NEXXTLOOK: regain control of your Nexxtender Home recharging point, https://www.lookwatt.be/drupal/web/nexxtlook </p></blockquote></li></ol>
 
-<span id="disclaimer"></span>
-=== <span id="anchor-12"></span>Disclaimer ===
+=== Disclaimer ===
 
 The authors of this document are not linked to Powerdale or any other company managing the Nexxtender ecosystem. The information in this document is based on the study of the external behavior of the product; it is at partial, incomplete and unverified. No guarantees on its correctness can be given by the authors, so use it at your own risk.
 
@@ -147,8 +143,7 @@ The following elements play a role.
 *** The badges that I have seen are simple MIFARE Classic badges. The outdated security of MIFARE Classic is not even used; only the ISO/IEC 14443-3 Unique ID of the badge is used to determine who pays.
 ** The CT measures P<sub>Grid </sub>and provides the information to the Nexxtender Home charger.
 
-<span id="product-number-serial-number-pin-and-pairing"></span>
-== <span id="anchor-13"></span>Product Number, Serial number, PIN and pairing ==
+== Product Number, Serial number, PIN and pairing ==
 
 The Nexxtender Home has a sticker on the bottom, mentioning its product number (PN) and serial number (SN). This is the sole information needed by Nexxtmove app to pair with the correct device.
 
@@ -167,8 +162,7 @@ Both Nexxtender Home and Nexxtender Installer app derive from these values an he
 see table [[Nexxtender Home Information#table-2|Advertisement]] and [[Nexxtender Home Information#table-3|Advertisement packet data structure decoding]], 
 with UUID fd47416a-95fb-4206-88b5-b4a8045f75'''c0.''' The Nexxtender Installer app connects with the BLE device that advertises the matching hexadecimal serial number. The derived PIN is used to complete the pairing/bonding. The Nexxtmove app uses the PIN computed by the Nexxtender Installer app.
 
-<span id="hexadecimal-serial-number-computation"></span>
-=== <span id="anchor-14"></span>Hexadecimal serial number computation ===
+=== Hexadecimal serial number computation ===
 
 The Hexadecimal serial number is obtained by converting the ASCII strings YY, MM and NNNNN (9 decimals characters in total) to the hexadecimal numbers YY', MM' and NNNN'. YY' and MM' are then each coded on 1 byte, and NNNN' is coded on 2 bytes in Big Endian. The result is a 4-byte serial number YY'MM'NNNN'. The result for an SN of 2304-00006-E3 is 0x17040006.
 
@@ -182,15 +176,13 @@ The Hexadecimal serial number is obtained by converting the ASCII strings YY, MM
 
 The major and minor number in the Apple iBeacon advertisement packet (see table [[Nexxtender Home Information#table-3|Advertisement packet data structure decoding]]) are made up of respectively the 2 MSB or 2 LSB of the hexadecimal serial number.
 
-<span id="pin-calculation"></span>
-=== <span id="anchor-15"></span>PIN calculation ===
+=== PIN calculation ===
 
 See document [[Nexxtender Home Information#anchor-8|[7]]].
 
-<span id="advertisement-and-scanning"></span>
-== <span id="anchor-16"></span>Advertisement and scanning ==
+== Advertisement and scanning ==
 
-When not connected to a client, BLE devices periodically send advertisement packets containing some information on their functionality. The Nexxtender Home advertises sufficient information to identify it, including a dedicated Service Data UUID identifying it as a Nexxtender Home, with the hexadecimal serial number from section [[Nexxtender Home Information#anchor-14|Hexadecimal serial number computation]] as service data. 
+When not connected to a client, BLE devices periodically send advertisement packets containing some information on their functionality. The Nexxtender Home advertises sufficient information to identify it, including a dedicated Service Data UUID identifying it as a Nexxtender Home, with the hexadecimal serial number from section [[Nexxtender Home Information#hexadecimal-serial-number-computation|Hexadecimal serial number computation]] as service data. 
 
 The Nexxtender Home advertises itself also as an Apple iBeacon<ref>Android does not include beacons when scanning for BLE devices, unless the app has the location permission.</ref>. The beacon information is coded within the 0xFF Type (Manufacturer Specific Data).
 
@@ -285,13 +277,13 @@ Splitting the advertisement packet in its components according to these document
 |
 |
 | 0xMMMM
-| Major. The 2 MSB from the hexadecimal serial number are used, see section [[Nexxtender Home Information#anchor-14|Hexadecimal serial number computation]].
+| Major. The 2 MSB from the hexadecimal serial number are used, see section [[Nexxtender Home Information#hexadecimal-serial-number-computation|Hexadecimal serial number computation]].
 |-
 |
 |
 |
 | 0xmmmm
-| Minor. The 2 MSB from the hexadecimal serial number are used, see section [[Nexxtender Home Information#anchor-14|Hexadecimal serial number computation]]
+| Minor. The 2 MSB from the hexadecimal serial number are used, see section [[Nexxtender Home Information#hexadecimal-serial-number-computation|Hexadecimal serial number computation]]
 |-
 |
 |
@@ -332,7 +324,7 @@ Splitting the advertisement packet in its components according to these document
 |
 |
 |colspan="2"| 0xMMMMmmmm
-| Data. This is the serial number of the device, converted to hexadecimal, see section [[Nexxtender Home Information#anchor-14|Hexadecimal serial number computation]].
+| Data. This is the serial number of the device, converted to hexadecimal, see section [[Nexxtender Home Information#hexadecimal-serial-number-computation|Hexadecimal serial number computation]].
 |-
 | 0x00
 |
@@ -376,31 +368,28 @@ except for the last byte that is 0xC0.
 
 ''Table : UUID's used in the advertisement package''
 
-<span id="ble-services-overview"></span>
-== <span id="anchor-2"></span>BLE services overview ==
+== BLE services overview ==
 
 This section describes the BLE GATT Services and Characteristics supported by the Nexxtender Home. See [1] and [2] for more info on terminology. 
 
-* Section [[Nexxtender Home Information#anchor-17|General information]] provides some general information.
-* Section [[Nexxtender Home Information#anchor-18|Services]] gives an overview of the supported services.
-* Section [[Nexxtender Home Information#anchor-19|Generic Access characteristics]] discusses the characteristics supported by the ''Generic Access'' service.
-* Section [[Nexxtender Home Information#anchor-20|Generic Attribute characteristics]] discusses the characteristics supported by the ''Generic Attributes'' service.
-* Section [[Nexxtender Home Information#anchor-21|Device Information characteristics]] discusses the characteristics supported by the ''Device Information'' service.
-* Section [[Nexxtender Home Information#anchor-22|Generic characteristics]] discusses the characteristics supported by the ''Generic'' service.
-* Section [[Nexxtender Home Information#anchor-23|CDR characteristics]] discusses the characteristics supported by the ''CDR'' service.
-* Section [[Nexxtender Home Information#anchor-24|CCDT characteristics]] discusses the characteristics supported by the ''CCDT'' service.
-* Section [[Nexxtender Home Information#anchor-25|Firmware characteristics]] discusses the characteristics supported by the ''Firmware'' service.
-* Section [[Nexxtender Home Information#anchor-26|Charging characteristics]] discusses the characteristics supported by the ''Charging'' service.
+* Section [[Nexxtender Home Information#general-information|General information]] provides some general information.
+* Section [[Nexxtender Home Information#services|Services]] gives an overview of the supported services.
+* Section [[Nexxtender Home Information#generic-access-characteristics|Generic Access characteristics]] discusses the characteristics supported by the ''Generic Access'' service.
+* Section [[Nexxtender Home Information#generic-attribute-characteristics|Generic Attribute characteristics]] discusses the characteristics supported by the ''Generic Attributes'' service.
+* Section [[Nexxtender Home Information#device-information-characteristics|Device Information characteristics]] discusses the characteristics supported by the ''Device Information'' service.
+* Section [[Nexxtender Home Information#generic-characteristics|Generic characteristics]] discusses the characteristics supported by the ''Generic'' service.
+* Section [[Nexxtender Home Information#cdr-characteristics|CDR characteristics]] discusses the characteristics supported by the ''CDR'' service.
+* Section [[Nexxtender Home Information#ccdt-characteristics|CCDT characteristics]] discusses the characteristics supported by the ''CCDT'' service.
+* Section [[Nexxtender Home Information#firmware-characteristics|Firmware characteristics]] discusses the characteristics supported by the ''Firmware'' service.
+* Section [[Nexxtender Home Information#charging-characteristics|Charging characteristics]] discusses the characteristics supported by the ''Charging'' service.
 
-<span id="general-information"></span>
-=== <span id="anchor-17"></span>General information ===
+=== General information ===
 
 BLE GATT codes fields always in little-endian. So all integer value types wider than uint8 (uint16, uint32, …) always store the least significant byte (LSB) at the lowest address, then the next least significant byte, until the most significant byte (MSB) which is stored at the highest address. The only exception is the CBOR format which uses big-endian.
 
 BLE GATT services and characteristics are addressed using UUIDs. The server builds a GATT table with all UUIDs and assigns each entry a 16-bit handle. The first time that a GATT client connects to a GATT server, the client synchronizes with the GATT table so that it has a copy. From then on all GATT operations (read, write, notify, …) addresses a characteristic using its handle and not its UUID. Clients can cache this GATT table so that after a reconnect, no table synchronization is needed anymore. In the BLE protocol between client and server, only handles are visible. Protocol analyzers like Wireshark are normally able to map handles to UUIDs and show these in the GUI, but only if the GATT table synchronization between client and server was also part of the log; in most cases it is not because it was cached. The GATT table is static, unless the server firmware changes. In the tables below that define the characteristics of the Nexxtender Home, a column ''Handle'' is added with the handle values as observed on a firmware revision 2.53.2.
 
-<span id="services"></span>
-=== <span id="anchor-18"></span>Services ===
+=== Services ===
 
 The following GATT services are used.
 
@@ -440,8 +429,7 @@ The following GATT services are used.
 
 The following sections specify for each service which characteristics are defined.
 
-<span id="generic-access-characteristics"></span>
-=== <span id="anchor-19"></span>Generic Access characteristics ===
+=== Generic Access characteristics ===
 
 The following Characteristics of the ''Generic Access'' service are used.
 
@@ -481,23 +469,19 @@ The following Characteristics of the ''Generic Access'' service are used.
 |}
 
 
-<span id="device-name-characteristic"></span>
-==== <span id="anchor-27"></span>Device Name characteristic ====
+==== Device Name characteristic ====
 
 The Nexxtender Home returns the ASCII string “HOME2_”
 
-<span id="appearance-characteristic"></span>
-==== <span id="anchor-28"></span>Appearance characteristic ====
+==== Appearance characteristic ====
 
 The Nexxtender Home returns the HEX array “00 00”.
 
-<span id="peripheral-preferred-connection-parameters-characteristic"></span>
-==== <span id="anchor-29"></span>Peripheral Preferred Connection Parameters characteristic ====
+==== Peripheral Preferred Connection Parameters characteristic ====
 
 The Nexxtender Home returns the HEX array “FF FF FF FF 00 00 FF FF”.
 
-<span id="generic-attribute-characteristics"></span>
-=== <span id="anchor-20"></span>Generic Attribute characteristics ===
+=== Generic Attribute characteristics ===
 
 The following Characteristics of the ''Generic Attribute'' service are used.
 
@@ -517,13 +501,11 @@ The following Characteristics of the ''Generic Attribute'' service are used.
 |
 |}
 
-<span id="service-changed-characteristic"></span>
-==== <span id="anchor-30"></span>Service Changed characteristic ====
+==== Service Changed characteristic ====
 
 Apparently not readable on the Nexxtender Home, only subscribable.
 
-<span id="device-information-characteristics"></span>
-=== <span id="anchor-21"></span>Device Information characteristics ===
+=== Device Information characteristics ===
 
 The following Characteristics of the ''Device Information ''service are used.
 
@@ -598,8 +580,7 @@ Each string is 0x00-terminated and maximum 16 bytes in length. An example of the
 |}
 
 
-<span id="generic-characteristics"></span>
-=== <span id="anchor-22"></span>Generic characteristics ===
+=== Generic characteristics ===
 
 The following Characteristics of the ''Generic'' service are used.
 
@@ -687,22 +668,22 @@ The two bytes ''Operation id'' is be made up of:
 ! Operation Type !! Functionality
 |-
 | 0x00
-| [[Nexxtender Home Information#anchor-32|Loader operations]]
+| [[Nexxtender Home Information#loader-operations|Loader operations]]
 |-
 | 0x10
-| [[Nexxtender Home Information#anchor-33|Event operations]]
+| [[Nexxtender Home Information#event-operations|Event operations]]
 |-
 | 0x20
-| [[Nexxtender Home Information#anchor-34|Metric operations]]
+| [[Nexxtender Home Information#metric-operations|Metric operations]]
 |-
 | 0x30
-| [[Nexxtender Home Information#anchor-35|Badge operations]]
+| [[Nexxtender Home Information#badge-operations|Badge operations]]
 |-
 | 0x40
-| [[Nexxtender Home Information#anchor-36|Time operation]]
+| [[Nexxtender Home Information#time-operation|Time operation]]
 |-
 | 0x50
-| [[Nexxtender Home Information#anchor-37|Config operations]]
+| [[Nexxtender Home Information#config-operations|Config operations]]
 |}
 
 
@@ -717,11 +698,9 @@ The two byte ''status'' returned by GENERIC_STATUS is also coded on 2 bytes:
 
 
 
-<span id="loader-operations"></span>
-==== <span id="anchor-32"></span>Loader operations ====
+==== Loader operations ====
 
-<span id="loader-operation-ids"></span>
-===== <span id="anchor-38"></span>Loader operation ids =====
+===== Loader operation ids =====
 
 The next table list the ''Loader operation id''s.
 
@@ -753,8 +732,7 @@ The next table list the ''Loader operation id''s.
 
 These operations have no additional configuration data that is read or written. 
 
-<span id="loader-status"></span>
-===== <span id="anchor-39"></span>Loader status =====
+===== Loader status =====
 
 Possible ''Loader status'' values are in the next table.
 
@@ -780,14 +758,12 @@ Possible ''Loader status'' values are in the next table.
 |}
 
 
-<span id="event-operations"></span>
-==== <span id="anchor-33"></span>Event operations ====
+==== Event operations ====
 
-Does this deal with BLE events different from charging events from [[Nexxtender Home Information#anchor-23|CDR characteristics]]?
+Does this deal with BLE events different from charging events from [[Nexxtender Home Information#cdr-characteristics|CDR characteristics]]?
 <ref group="questions">What is this?</ref>
 
-<span id="event-operation-ids"></span>
-===== <span id="anchor-40"></span>Event operation ids =====
+===== Event operation ids =====
 
 The next table list the Event'' operation id''s.
 
@@ -808,8 +784,7 @@ The next table list the Event'' operation id''s.
 
 These operations have no additional configuration data that is read or written. 
 
-<span id="event-status"></span>
-===== <span id="anchor-41"></span>Event status =====
+===== Event status =====
 
 Possible Event'' status'' values are in the next table. 
 
@@ -825,8 +800,7 @@ Possible Event'' status'' values are in the next table.
 |}
 
 
-<span id="event-list-operation"></span>
-===== <span id="anchor-42"></span>Event list operation =====
+===== Event list operation =====
 
 This operation starts the procedure for obtaining the event list. The procedure is as follows:
 
@@ -839,15 +813,13 @@ This operation starts the procedure for obtaining the event list. The procedure 
 <ref group="questions">Can this be confirmed?</ref>
 
 
-<span id="metric-operations"></span>
-==== <span id="anchor-34"></span>Metric operations ====
+==== Metric operations ====
 
 <ref group="questions">Which metrics?</ref>
 
 
 
-<span id="metrics-operation-ids"></span>
-===== <span id="anchor-43"></span>Metrics operation ids =====
+===== Metrics operation ids =====
 
 The next table list the Metrics'' operation id''s.
 
@@ -868,8 +840,7 @@ The next table list the Metrics'' operation id''s.
 
 These operations have no additional configuration data that is read or written. 
 
-<span id="metrics-status"></span>
-===== <span id="anchor-44"></span>Metrics status =====
+===== Metrics status =====
 
 Possible Metrics'' status'' values are in the next table. 
 
@@ -885,10 +856,9 @@ Possible Metrics'' status'' values are in the next table.
 |}
 
 
-<span id="metrics-list-operation"></span>
-===== <span id="anchor-45"></span>Metrics list operation =====
+===== Metrics list operation =====
 
-This operation starts the procedure for obtaining the metrics list; it is similar to the one in [[Nexxtender Home Information#anchor-42|Event list operation]]. The procedure is as follows:
+This operation starts the procedure for obtaining the metrics list; it is similar to the one in [[Nexxtender Home Information#event-list-operation|Event list operation]]. The procedure is as follows:
 
 
 
@@ -901,12 +871,10 @@ This operation starts the procedure for obtaining the metrics list; it is simila
 <ref group="questions">Can this be confirmed?</ref>
 
 
-<span id="badge-operations"></span>
-==== <span id="anchor-35"></span>Badge operations ====
+==== Badge operations ====
 <ref group="questions">To be confirmed</ref>
 
-<span id="badge-operations-ids"></span>
-===== <span id="anchor-46"></span>Badge operations ids =====
+===== Badge operations ids =====
 
 The next table list the Badge'' operation id''s.
 
@@ -934,8 +902,7 @@ The next table list the Badge'' operation id''s.
 |}
 
 
-<span id="badge-status"></span>
-===== <span id="anchor-47"></span>Badge status =====
+===== Badge status =====
 
 Possible Badge'' status'' values are in the next table. 
 
@@ -972,8 +939,7 @@ Possible Badge'' status'' values are in the next table.
 |}
 
 
-<span id="add-badge-in-default-charging-mode-operation"></span>
-===== <span id="anchor-48"></span>Add badge in default charging mode operation =====
+===== Add badge in default charging mode operation =====
 
 This operation starts the procedure for adding a badge to the whitelist of the Nexxtender Home. The new badge will always load in the default charging mode. The whitelist is the list of badges allowed in Private mode.
 
@@ -1047,15 +1013,13 @@ The ISO/IEC 14443-3 UID of the added badge is returned, preceded with 1 byte ind
 
 The 7-byte version is in use on my Nexxtender Home. I don’t know if the 4-byte or 10-byte format is accepted.
 
-<span id="add-badge-in-max-charging-mode-operation"></span>
-===== <span id="anchor-49"></span>Add badge in MAX charging mode operation =====
+===== Add badge in MAX charging mode operation =====
 
 This operation starts the procedure for adding a badge to the Nexxtender Home. The new badge will always load in the MAX charging mode, independently of the default charging mode.
 
-The procedure is exactly the same as for [[Nexxtender Home Information#anchor-48|Add badge in default charging mode operation]], except that command Badge:''Add badge in default charging mode'' is replaced with Badge:''Add badge in MAX charging mode''. Also the status code Badge:WAIT_ADD (0x3001) is expected to be changed into Badge:WAIT_ADD (0x3002).
+The procedure is exactly the same as for [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]], except that command Badge:''Add badge in default charging mode'' is replaced with Badge:''Add badge in MAX charging mode''. Also the status code Badge:WAIT_ADD (0x3001) is expected to be changed into Badge:WAIT_ADD (0x3002).
 
-<span id="delete-badge-operation"></span>
-===== <span id="anchor-50"></span>Delete Badge operation =====
+===== Delete Badge operation =====
 
 This operation starts the procedure for deleting a badge from the badge whitelist of the Nexxtender Home.
 
@@ -1063,12 +1027,11 @@ The procedure is as follows:
 
 # Client writes GENERIC_COMMAND(Delete badge)
 # Client reads GENERIC_STATUS when notified of a change, and obtains the status code Badge:WAIT_DELETE
-# The client writes a GENERIC_DATA with the identification of the badge that must be deleted. The format of the identification equals the one described in [[Nexxtender Home Information#anchor-48|Add badge in default charging mode operation]].
+# The client writes a GENERIC_DATA with the identification of the badge that must be deleted. The format of the identification equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]].
 # <ref group="questions">Do we need to wait for a notification on GENERIC_STATUS with a status code?</ref>
 
 
-<span id="badge-list-operation"></span>
-===== <span id="anchor-51"></span>Badge list operation =====
+===== Badge list operation =====
 
 This operation starts the procedure for obtaining the badge whitelist of the Nexxtender Home. 
 
@@ -1078,15 +1041,13 @@ The procedure is as follows:
 # Client reads GENERIC_STATUS when notified of a change,and obtains the following status codes:
 ## Badge:FINISH: indicating that the end of the list was reached. No data to be read from GENERIC_DATA.
 ## Badge:NEXT: indicating that one more badge is available
-### The client reads GENERIC_DATA and gets the data of the badge. The returned format equals the one described in [[Nexxtender Home Information#anchor-48|Add badge in default charging mode operation]]. The context (Default or MAX charging mode) is apparently not returned.
+### The client reads GENERIC_DATA and gets the data of the badge. The returned format equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]]. The context (Default or MAX charging mode) is apparently not returned.
 ### Client writes GENERIC_COMMAND(Badge:Badge list next)
 ### Repeat top level step 2.
 
-<span id="time-operation"></span>
-==== <span id="anchor-36"></span>Time operation ====
+==== Time operation ====
 
-<span id="time-operations-ids"></span>
-===== <span id="anchor-52"></span>Time operations ids =====
+===== Time operations ids =====
 
 The next table list the Time'' operation id''s.
 
@@ -1105,8 +1066,7 @@ The next table list the Time'' operation id''s.
 |}
 
 
-<span id="time-status"></span>
-===== <span id="anchor-53"></span>Time status =====
+===== Time status =====
 
 Possible Time'' status'' values are in the next table. 
 
@@ -1131,8 +1091,7 @@ Possible Time'' status'' values are in the next table.
 |}
 
 
-<span id="time-set-operation"></span>
-===== <span id="anchor-54"></span>Time Set operation =====
+===== Time Set operation =====
 
 This is an operation that writes the time.
 
@@ -1167,8 +1126,7 @@ The data format for the GENERIC_DATA is as follows.
 |}
 
 
-<span id="time-get-operation"></span>
-===== <span id="anchor-55"></span>Time Get operation =====
+===== Time Get operation =====
 
 This is an operation that reads the time.
 
@@ -1176,10 +1134,9 @@ This is an operation that reads the time.
 # Client reads GENERIC_STATUS when notified of a change, and obtains the status code Time:POPPED, indicating that the generic data is ready to be read.
 # The client reads GENERIC_DATA and gets the requested time.
 
-The data format for the GENERIC_DATA is as in section [[Nexxtender Home Information#anchor-54|Time Set operation]].
+The data format for the GENERIC_DATA is as in section [[Nexxtender Home Information#time-set-operation|Time Set operation]].
 
-<span id="config-operations"></span>
-==== <span id="anchor-37"></span>Config operations ====
+==== Config operations ====
 
 These operations allow to get and set the Nexxtender Home's configurable parameters. 3 different formats exist to represent the configuration data. Which one to use depends on the Nexxtender Home charger's Firmware Revision String (according to table [[Nexxtender Home Information#table-8|GATT Device Information service characteristics used]]):
 
@@ -1202,8 +1159,7 @@ These operations allow to get and set the Nexxtender Home's configurable paramet
 |}
 
 
-<span id="config_1_0-format"></span>
-===== <span id="anchor-56"></span>Config_1_0 format =====
+===== Config_1_0 format =====
 
 In Config_1_0, 13 configuration bytes are exchanged.
 
@@ -1354,8 +1310,7 @@ The following table shows the coding for the ''mode'' field. b0 codes if chargin
 |}
 
 
-<span id="config_1_1-format"></span>
-===== <span id="anchor-57"></span>Config_1_1 format =====
+===== Config_1_1 format =====
 
 In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and networkType are new compared to the Config_1_0 format.
 
@@ -1391,7 +1346,7 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 | 1
 | maxGrid
 | uint8
-| See [[Nexxtender Home Information#anchor-56|Config_1_0 format]]
+| See [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]]
 |-
 | 1
 | 1
@@ -1403,13 +1358,13 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 | 1
 | mode
 | uint8
-| See [[Nexxtender Home Information#anchor-56|Config_1_0 format]]
+| See [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]]
 |-
 | 3
 | 1
 | safe
 | uint8
-| See [[Nexxtender Home Information#anchor-56|Config_1_0 format]]
+| See [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]]
 |-
 | 4
 | 1
@@ -1427,19 +1382,19 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 | 2
 | touWeekEnd
 | int16
-| See [[Nexxtender Home Information#anchor-56|Config_1_0 format]]
+| See [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]]
 |-
 | 9
 | 2
 | touWeekendStart
 | int16
-| See [[Nexxtender Home Information#anchor-56|Config_1_0 format]]
+| See [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]]
 |-
 | 11
 | 2
 | touWeekendEnd
 | int16
-| See [[Nexxtender Home Information#anchor-56|Config_1_0 format]]
+| See [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]]
 |-
 | 13
 | 2
@@ -1497,8 +1452,7 @@ The following table shows the coding for the ''networkType'' field. b0 codes the
 |}
 
 
-<span id="config_cbor-format"></span>
-===== <span id="anchor-58"></span>Config_CBOR format =====
+===== Config_CBOR format =====
 
 In Config_CBOR, a CBOR coding is used. The top level is a CBOR Map containing 2 ''Key''/''Value'' pairs:
 
@@ -1554,7 +1508,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 1
 | chargeMode
-| See ''mode'' in [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| See ''mode'' in [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 2
@@ -1569,12 +1523,12 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 4
 | iMax
-| See ''maxGrid'' in [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| See ''maxGrid'' in [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 5
 | iEvseMax
-| See ''maxDevice ''in [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| See ''maxDevice ''in [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 6
@@ -1584,7 +1538,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 7
 | iLevel1
-| See ''safe ''in [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| See ''safe ''in [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 8
@@ -1594,7 +1548,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 9
 | phaseSeq
-| Only b1 is used as b0 in ''networkType'', see [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| Only b1 is used as b0 in ''networkType'', see [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 10
@@ -1609,22 +1563,22 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 12
 | touWeekStart
-| See ''touWeekStart'' in [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| See ''touWeekStart'' in [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 13
 | touWeekStop
-| See ''touWeekEnd'' in [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| See ''touWeekEnd'' in [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 14
 | touWeekendStart
-| See ''touWeekendStart'' in [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| See ''touWeekendStart'' in [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 15
 | touWeekendStop
-| See ''touWeekendEnd'' in [[Nexxtender Home Information#anchor-57|Config_1_1 format]]
+| See ''touWeekendEnd'' in [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 16
@@ -1649,10 +1603,9 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 
 
 
-<span id="config-operations-ids"></span>
-===== <span id="anchor-59"></span>Config operations ids =====
+===== Config operations ids =====
 
-The next table list the Config ''operation id''s. The Config Set and Config Get operations are used to exchange the [[Nexxtender Home Information#anchor-56|Config_1_0 format]] and [[Nexxtender Home Information#anchor-57|Config_1_1 format]]. The Config CBOR Set and Config CBOR Get operations are used to exchange the [[Nexxtender Home Information#anchor-58|Config_CBOR format]].
+The next table list the Config ''operation id''s. The Config Set and Config Get operations are used to exchange the [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] and [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]. The Config CBOR Set and Config CBOR Get operations are used to exchange the [[Nexxtender Home Information#config_cbor-format|Config_CBOR format]].
 
 <span id="table-35"></span>
 {| class="wikitable" style="margin:auto" align="center"
@@ -1675,8 +1628,7 @@ The next table list the Config ''operation id''s. The Config Set and Config Get 
 |}
 
 
-<span id="config-status"></span>
-===== <span id="anchor-60"></span>Config status =====
+===== Config status =====
 
 Possible Config ''status'' values are in the next table. 
 
@@ -1710,48 +1662,43 @@ Possible Config ''status'' values are in the next table.
 |}
 
 
-<span id="config-set-operation"></span>
-===== <span id="anchor-61"></span>Config Set operation =====
+===== Config Set operation =====
 
 This is an operation that writes several configuration values.
 
 # Client writes GENERIC_COMMAND(Config:Config Set)
 # Client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:READY, indicating that the generic data is ready to be written.
-# The client writes a GENERIC_DATA with the actual data that must be written for Config:Config Set. This is either the [[Nexxtender Home Information#anchor-56|Config_1_0 format]] or [[Nexxtender Home Information#anchor-57|Config_1_1 format]].
+# The client writes a GENERIC_DATA with the actual data that must be written for Config:Config Set. This is either the [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] or [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]].
 # Client reads GENERIC_STATUS when notified of a change, obtaining the status code SUCCESS (0x5002), indicating that the data was successfully written.
 
-<span id="config-cbor-set-operation"></span>
-===== <span id="anchor-62"></span>Config CBOR Set operation  =====
+===== Config CBOR Set operation  =====
 
-This is an operation that writes several configuration values. It is similar to [[Nexxtender Home Information#anchor-61|Config Set operation]], but the input is in CBOR format. It is only available on Nexxtender Home chargers with a Firmware Revision String of at least 3.50.
+This is an operation that writes several configuration values. It is similar to [[Nexxtender Home Information#config-set-operation|Config Set operation]], but the input is in CBOR format. It is only available on Nexxtender Home chargers with a Firmware Revision String of at least 3.50.
 
 
 
 # Client writes GENERIC_COMMAND(Config CBOR Set(0x5003))
 # Client reads GENERIC_STATUS when notified of a change, obtaining the status code READY (0x5004), indicating that the generic data is ready to be written.
-# The client writes a GENERIC_DATA with the actual data that must be written for Config Set. This is the [[Nexxtender Home Information#anchor-58|Config_CBOR format]].
+# The client writes a GENERIC_DATA with the actual data that must be written for Config Set. This is the [[Nexxtender Home Information#config_cbor-format|Config_CBOR format]].
 # Client reads GENERIC_STATUS when notified of a change, obtaining the status code SUCCESS (0x5005), indicating that the data was successfully written.
 
-<span id="config-get-operation"></span>
-===== <span id="anchor-63"></span>Config Get Operation =====
+===== Config Get Operation =====
 
 This is an operation that reads several configuration values. The expected success scenario is as follows:
 
 # Client writes GENERIC_COMMAND(Config:Config Get(0x5002))
 # Client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:POPPED (0x5003), indicating that the generic data is ready to be read.
-# The client reads GENERIC_DATA and gets the requested data. This is either the [[Nexxtender Home Information#anchor-56|Config_1_0 format]] or [[Nexxtender Home Information#anchor-57|Config_1_1 format]].
+# The client reads GENERIC_DATA and gets the requested data. This is either the [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] or [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]].
 
-<span id="config-cbor-get-operation"></span>
-===== <span id="anchor-64"></span>Config CBOR Get operation  =====
+===== Config CBOR Get operation  =====
 
 This is an operation that reads several configuration values. The expected success scenario is as follows:
 
 # The client writes GENERIC_COMMAND(Config:Config CBOR Get(0x5004))
 # The client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:POPPED (0x5006), indicating that the generic data is ready to be read.
-# The client reads GENERIC_DATA and gets the requested data. This is the [[Nexxtender Home Information#anchor-58|Config_CBOR format]].
+# The client reads GENERIC_DATA and gets the requested data. This is the [[Nexxtender Home Information#config_cbor-format|Config_CBOR format]].
 
-<span id="cdr-characteristics"></span>
-=== <span id="anchor-23"></span>CDR characteristics ===
+=== CDR characteristics ===
 
 The following Characteristics of the ''CDR'' service (also known as ''Transaction Service'') are used.
 
@@ -1799,8 +1746,7 @@ CDR_COMMAND, CDR_STATUS and CDR_DATA work together to load transaction records f
 
 TBD
 
-<span id="ccdt-characteristics"></span>
-=== <span id="anchor-24"></span>CCDT characteristics ===
+=== CCDT characteristics ===
 
 The following Characteristics of the ''CCDT ''service are used.
 
@@ -1846,8 +1792,7 @@ CCDT_COMMAND, CCDT_STATUS and CCDT_DATA work together to load XXX records from t
 
 TBD
 
-<span id="firmware-characteristics"></span>
-=== <span id="anchor-25"></span>Firmware characteristics ===
+=== Firmware characteristics ===
 
 The following Characteristics of the ''Firmware'' service are used.
 
@@ -1900,8 +1845,7 @@ The following Characteristics of the ''Firmware'' service are used.
 
 TBD
 
-<span id="charging-characteristics"></span>
-=== <span id="anchor-26"></span>Charging characteristics ===
+=== Charging characteristics ===
 
 The following Characteristics of the ''Charging ''service are used.
 
@@ -1954,8 +1898,7 @@ The following Characteristics of the ''Charging ''service are used.
 |}
 
 
-<span id="charging_basic_data-0xcf"></span>
-==== <span id="anchor-65"></span>CHARGING_BASIC_DATA (0xCF) ====
+==== CHARGING_BASIC_DATA (0xCF) ====
 
 Returns 14 bytes, structured as follows.
 
@@ -2130,8 +2073,7 @@ The following table shows the coding for the ''status'' field.
 |}
 
 
-<span id="charging_grid_data-0xd0"></span>
-==== <span id="anchor-66"></span>CHARGING_GRID_DATA (0xD0) ====
+==== CHARGING_GRID_DATA (0xD0) ====
 
 Returns 16 bytes related to the current electrical current on the grid. This is the current as measured by the 3 Current Transformers (CT). The 16 bytes are structured as follows.
 
@@ -2204,8 +2146,7 @@ Returns 16 bytes related to the current electrical current on the grid. This is 
 |}
 
 
-<span id="charging_car_data-0xda"></span>
-==== <span id="anchor-67"></span>CHARGING_CAR_DATA (0xDA) ====
+==== CHARGING_CAR_DATA (0xDA) ====
 
 Returns 18 bytes related to the current electrical current towards the car. This is the current as provided by the charger to the car. The 18 bytes are structured as follows.
 
@@ -2286,8 +2227,7 @@ Returns 18 bytes related to the current electrical current towards the car. This
 |}
 
 
-<span id="charging_advanced_data-0xdb"></span>
-==== <span id="anchor-68"></span>CHARGING_ADVANCED_DATA (0xDB) ====
+==== CHARGING_ADVANCED_DATA (0xDB) ====
 
 Returns 18 bytes related to the advanced charging data. The 18 bytes are structured as follows.
 
