@@ -1,7 +1,10 @@
 == Section One ==
 
 Link to [[#subsection-two]].
+
 Link to [[Mediawiki Support#subsection-two]].
+
+Link to [[Mediawiki Support#subsection-two|Subsection Two]].
 
 == Section Two ==
 
