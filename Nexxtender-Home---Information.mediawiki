@@ -106,7 +106,7 @@ The authors of this document are not linked to Powerdale or any other company ma
 
 The following diagram gives an overview of the complete Nexxtender ecosystem. 
 
-[[diagrams/NexxtenderOverview.svg]]
+[[images/NexxtenderOverview.svg]]
 
 The following elements play a role.
 
@@ -166,7 +166,7 @@ with UUID fd47416a-95fb-4206-88b5-b4a8045f75'''c0.''' The Nexxtender Installer a
 
 The Hexadecimal serial number is obtained by converting the ASCII strings YY, MM and NNNNN (9 decimals characters in total) to the hexadecimal numbers YY', MM' and NNNN'. YY' and MM' are then each coded on 1 byte, and NNNN' is coded on 2 bytes in Big Endian. The result is a 4-byte serial number YY'MM'NNNN'. The result for an SN of 2304-00006-E3 is 0x17040006.
 
-[[File:../diagrams/HexadecimalSerialNumber.svg|thumb|none|274x289px|alt=hexserial|Illustration 2: Hexadecimal serial number computation]]
+[[File:../images/HexadecimalSerialNumber.svg|thumb|none|274x289px|alt=hexserial|Illustration 2: Hexadecimal serial number computation]]
 
 The major and minor number in the Apple iBeacon advertisement packet (see table [[#table-3|Advertisement packet data structure decoding]]) are made up of respectively the 2 MSB or 2 LSB of the hexadecimal serial number.
 
