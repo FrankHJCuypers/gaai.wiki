@@ -7,6 +7,8 @@ This document is an effort to describe the Nexxtender ecosystem.
 
 [[#ecosystem-overview]]
 
+<a href="#ecosystem-overview">ecosystem-overview</a>
+
 * Section [[#anchor-1|Ecosystem Overview]] gives an high level overview of the ecosystem.
 * Section [[#anchor-2|BLE services overview]] details the BLE services provided by the Nexxtender Home Charger to the Nexxtmove app.
 
