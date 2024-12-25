@@ -1530,7 +1530,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 6
 | iEvseMin
-| minDevice<sup><a name="cite_ref-13-0>"</a>[<a href="#cite_question-6">6</a>]</sup>
+| minDevice<sup><a name="cite_ref-13-0"></a>[<a href="#cite_question-6">6</a>]</sup>
 |-
 |
 | 7
@@ -1748,7 +1748,7 @@ TBD
 The following Characteristics of the ''CCDT ''service are used.
 
 '''Note''': If the BLEGatt device is considered as ''generic'',<sup><a name="cite_ref-16-0"></a>[<a href="#cite_question-9">9</a>]</sup>
- these characteristics are send under the Generic (C1) service instead of the CCDT (C5) service. 
+these characteristics are send under the Generic (C1) service instead of the CCDT (C5) service. 
 
 <a name="table-38"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -1794,7 +1794,7 @@ TBD
 The following Characteristics of the ''Firmware'' service are used.
 
 '''Note''': If the BLE Gatt device is considered as ''generic'',<sup><a name="cite_ref-17-0"></a>[<a href="#cite_question-9">9</a>]</sup>
- these characteristics are send under the Generic (C1) service instead of the Firmware (C9) service. 
+these characteristics are send under the Generic (C1) service instead of the Firmware (C9) service. 
 
 <a name="table-39"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -1847,7 +1847,7 @@ TBD
 The following Characteristics of the ''Charging ''service are used.
 
 '''Note''': If the BLE Gatt device is considered as ''generic'',<sup><a name="cite_ref-18-0"></a>[<a href="#cite_question-9">9</a>]</sup>
- these characteristics are send under the Generic (C1) service instead of the Charging (CE) service. 
+these characteristics are send under the Generic (C1) service instead of the Charging (CE) service. 
 
 
 <a name="table-40"></a>
@@ -2128,7 +2128,6 @@ Returns 16 bytes related to the current electrical current on the grid. This is 
 | consumed
 | int16
 | Total grid power consumption in Watt<sup><a name="cite_ref-23-0"></a>[<a href="#cite_note-7">7</a>]</sup>
- />
 |-
 | 12
 | 2
@@ -2476,7 +2475,7 @@ The following tables show the coding for the ''authorizationStatus bit'' field a
 <li><b><a name="cite_question-6"></a><a href="#cite_ref-13-0">^</a> </b> Nexxtender home stores it in Config_CBOR.minDevice, but does not use it. It is also unclear what the difference with iLevel1 would be.</li>
 <li><b><a name="cite_question-7"></a><a href="#cite_ref-14-0">^</a> </b> What is this? Is it the maximum value of Igrid? During what; the latest charging session?</li>
 <li><b><a name="cite_question-8"></a><a href="#cite_ref-15-0">^</a> </b> When is a device generic? And what is the difference since both Generic and CDR use the same GATT characteristic?>/li>
-<li><b><a name="cite_question-9"></a><a href="#cite_ref-16-0">a</a> <a href="#cite_ref-17-0">b</a></b> <a href="#cite_ref-18-0">b</a></b> When is a device generic?</li>
+<li><b><a name="cite_question-9"></a><a href="#cite_ref-16-0">a</a> <a href="#cite_ref-17-0">b</a> <a href="#cite_ref-18-0">b</a></b> When is a device generic?</li>
 <li><b><a name="cite_question-10"></a><a href="#cite_ref-19-0">^</a> </b> What is exact definition?</li>
 <li><b><a name="cite_question-11"></a><a href="#cite_ref-25-0">^</a> </b> What is the difference with comsumed in CHARGING_GRID_DATA?</li>
 <li><b><a name="cite_question-12"></a><a href="#cite_ref-26-0">^</a> </b> Is this the sum of Car P1, P2 and P3 in CHARGING_CAR_DATA?</li>
