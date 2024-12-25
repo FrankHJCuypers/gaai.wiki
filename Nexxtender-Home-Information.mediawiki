@@ -79,19 +79,19 @@ This document is an effort to describe the Nexxtender ecosystem.
 
 <ol style="list-style-type: decimal;">
 <li><a name="anchor-6"></a>''Faillissement van Powerdale: duizenden Belgen hebben problemen met hun laadpunt'', Test Aankoop, https://www.test-aankoop.be/mobiliteit/auto-s/nieuws/faillissement-powerdale-app-nexxtmove</li>
-<li><blockquote><p><a name="anchor-gm"></a>https://github.com/geertmeersman/nexxtender, Geert Meersman</p></blockquote></li>
-<li><blockquote><p>https://github.com/toSvenson/nexxtender-ble, Svenson</p></blockquote></li>
-<li><blockquote><p><a name="anchor-4"></a>Nexxtmove app, https://play.google.com/store/apps/details?id=com.powerdale.nexxtender&hl=en</p></blockquote></li>
-<li><blockquote><p><a name="anchor-5"></a>Nexxtender Installer app, https://play.google.com/store/apps/details?id=com.powerdale.homeinstaller&hl=en</p></blockquote></li>
-<li><blockquote><p>''Powerdale EV chargers faillissement -&gt; mydiego.lu'', https://gathering.tweakers.net/forum/list_messages/2206384 </p></blockquote></li>
-<li><blockquote><p><a name="anchor-8"></a>''Nexxtender Home – PIN Information'', Frank HJ Cuypers, https://drive.google.com/file/d/1CkAY_esAXwUK8J0XjkDcBjAfK-ky6joN/view?usp=drive_link </p></blockquote></li>
-<li><blockquote><p><a name="anchor-9"></a>''Bluetooth Low Energy Fundamentals, Advertisement packet'', https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/advertisement-packet/ </p></blockquote></li>
-<li><blockquote><p><a name="anchor-10"></a>''Assigned Numbers'', Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/Assigned_Numbers.pdf?v=1728653222807 </p></blockquote></li>
-<li><blockquote><p><a name="anchor-11"></a>''iBeacon packets'', https://support.kontakt.io/hc/en-gb/articles/4413251561106-iBeacon-packets </p></blockquote></li>
-<li><blockquote><p>''Bluetooth Low Energy'', [https://bluetoothle.wiki/ https://bluetoothle.wiki] </p></blockquote></li>
-<li><blockquote><p>''Bluetooth GATT'', https://bluetoothle.wiki/gatt</p></blockquote></li>
-<li><blockquote><p>''Make IOT great again, our journey to save EV chargers from trash'', David Durvaux &amp; Marc Durvaux, https://archive.hack.lu/hack-lu-2024/talk/TFYNSZ/ </p></blockquote></li>
-<li><blockquote><p>NEXXTLOOK: regain control of your Nexxtender Home recharging point, https://www.lookwatt.be/drupal/web/nexxtlook </p></blockquote></li></ol>
+<li><a name="anchor-gm"></a>https://github.com/geertmeersman/nexxtender, Geert Meersman</li>
+<li>https://github.com/toSvenson/nexxtender-ble, Svenson</li>
+<li><a name="anchor-4"></a>Nexxtmove app, https://play.google.com/store/apps/details?id=com.powerdale.nexxtender&hl=en</li>
+<li><a name="anchor-5"></a>Nexxtender Installer app, https://play.google.com/store/apps/details?id=com.powerdale.homeinstaller&hl=en</li>
+<li>''Powerdale EV chargers faillissement -&gt; mydiego.lu'', https://gathering.tweakers.net/forum/list_messages/2206384 </li>
+<li><a name="anchor-8"></a>''Nexxtender Home – PIN Information'', Frank HJ Cuypers, https://drive.google.com/file/d/1CkAY_esAXwUK8J0XjkDcBjAfK-ky6joN/view?usp=drive_link </li>
+<li><a name="anchor-9"></a>''Bluetooth Low Energy Fundamentals, Advertisement packet'', https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/advertisement-packet/ </li>
+<li><a name="anchor-10"></a>''Assigned Numbers'', Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/Assigned_Numbers.pdf?v=1728653222807 </li>
+<li><a name="anchor-11"></a>''iBeacon packets'', https://support.kontakt.io/hc/en-gb/articles/4413251561106-iBeacon-packets </li>
+<li>''Bluetooth Low Energy'', [https://bluetoothle.wiki/ https://bluetoothle.wiki] </li>
+<li>''Bluetooth GATT'', https://bluetoothle.wiki/gatt</li>
+<li>''Make IOT great again, our journey to save EV chargers from trash'', David Durvaux &amp; Marc Durvaux, https://archive.hack.lu/hack-lu-2024/talk/TFYNSZ/ </li>
+<li>NEXXTLOOK: regain control of your Nexxtender Home recharging point, https://www.lookwatt.be/drupal/web/nexxtlook </li></ol>
 
 === Disclaimer ===
 
