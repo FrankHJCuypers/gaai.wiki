@@ -18,7 +18,6 @@ It seems that GitHub eats the ids.
 === Linking to a html anchor ===
 
 Linking to a html anchor works: [[Mediawiki Support#anchor4|Subsection Two]].
-Linking to a html anchor works: [[#anchor4|Subsection Two]].
 
 === Linking to subsections ===
 
