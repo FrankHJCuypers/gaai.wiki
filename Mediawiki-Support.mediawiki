@@ -23,6 +23,8 @@ Mediawiki link with explicit reference to the current file works, but does not c
 
 When both adding the name of the current file and a text label, it seems to be OK: [[Mediawiki Support#subsection-two|Subsection Two]].
 
+Using Markdown style link also does not work:  [Subsection Two](#subsection-two)
+
 == Section Two ==
 
 === Subsection one ===
