@@ -1928,7 +1928,7 @@ Returns 14 bytes, structured as follows.
 | 2
 | seconds
 | int16
-| number of seconds since start of charging<sup><a name="cite_ref-19-0"></a>[<a href="#cite_question-10">10></a>]</sup>
+| number of seconds since start of charging<sup><a name="cite_ref-19-0"></a>[<a href="#cite_question-10">10</a>]</sup>
 |-
 | 2
 | 1
@@ -2269,7 +2269,7 @@ Returns 18 bytes related to the advanced charging data. The 18 bytes are structu
 | 4
 | gridPower
 | int32
-| Total power consumption from the grid in Watt<a name="cite_ref-24-0"></a>[<a href="#cite_note-7">7</a>]</sup>. 
+| Total power consumption from the grid in Watt<sup><a name="cite_ref-24-0"></a>[<a href="#cite_note-7">7</a>]</sup>. 
 <sup><a name="cite_ref-25-0"></a>[<a href="#cite_question-11">11</a>]</sup>
 Equals P<sub>grid</sub> in section [[Nexxtender Home Information#anchor-1|Ecosystem Overview]].
 |-
@@ -2278,7 +2278,7 @@ Equals P<sub>grid</sub> in section [[Nexxtender Home Information#anchor-1|Ecosys
 | carPower
 | int32
 | Total power consumption from the car in Watt. 
-<sup><a name="cite_ref-26-0"></a>[<a href="#cite_question-12">11</a>]</sup>
+<sup><a name="cite_ref-26-0"></a>[<a href="#cite_question-12">12</a>]</sup>
 Equals P<sub>EV</sub> in section [[Nexxtender Home Information#anchor-1|Ecosystem Overview]].
 |-
 | 14
@@ -2474,7 +2474,7 @@ The following tables show the coding for the ''authorizationStatus bit'' field a
 <li><b><a name="cite_question-5"></a><a href="#cite_ref-11-0">^</a> </b> Do we need to wait for a notification on GENERIC_STATUS with a status code?</li>
 <li><b><a name="cite_question-6"></a><a href="#cite_ref-13-0">^</a> </b> Nexxtender home stores it in Config_CBOR.minDevice, but does not use it. It is also unclear what the difference with iLevel1 would be.</li>
 <li><b><a name="cite_question-7"></a><a href="#cite_ref-14-0">^</a> </b> What is this? Is it the maximum value of Igrid? During what; the latest charging session?</li>
-<li><b><a name="cite_question-8"></a><a href="#cite_ref-15-0">^</a> </b> When is a device generic? And what is the difference since both Generic and CDR use the same GATT characteristic?>/li>
+<li><b><a name="cite_question-8"></a><a href="#cite_ref-15-0">^</a> </b> When is a device generic? And what is the difference since both Generic and CDR use the same GATT characteristic?</li>
 <li><b><a name="cite_question-9"></a><a href="#cite_ref-16-0">a</a> <a href="#cite_ref-17-0">b</a> <a href="#cite_ref-18-0">b</a></b> When is a device generic?</li>
 <li><b><a name="cite_question-10"></a><a href="#cite_ref-19-0">^</a> </b> What is exact definition?</li>
 <li><b><a name="cite_question-11"></a><a href="#cite_ref-25-0">^</a> </b> What is the difference with comsumed in CHARGING_GRID_DATA?</li>
