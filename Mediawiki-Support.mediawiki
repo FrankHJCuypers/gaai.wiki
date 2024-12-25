@@ -2,7 +2,18 @@
 
 === Linking to span ===
 
-Linking to a span does not work: [[Mediawiki Support#anchor1|Subsection Two]]
+Linking to a span does not work: [[Mediawiki Support#anchor1|Subsection Two]].
+It seems that GitHub eats the ids.
+
+=== Linking to span in title ===
+
+Linking to a span in a title does not work: [[Mediawiki Support#anchor4|Subsection Two]].
+It seems that GitHub eats the ids.
+
+=== Linking to div ===
+
+Linking to a divdoes not work: [[Mediawiki Support#anchor2|Subsection Two]].
+It seems that GitHub eats the ids.
 
 === Linking to subsections ===
 
@@ -17,5 +28,6 @@ When both adding the name of the current file and a text label, it seems to be O
 === Subsection one ===
 
 <span id="anchor1"></span>
-=== Subsection Two ===
+<div id="anchor2"></div>
+=== <span id="anchor3"></span>Subsection Two ===
 
