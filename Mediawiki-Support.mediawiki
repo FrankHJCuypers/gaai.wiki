@@ -29,6 +29,9 @@ When both adding the name of the current file and a text label, it seems to be O
 
 Using Markdown style link also does not work:  [Subsection Two](#subsection-two)
 
+=== Citations ===
+
+Test for a citation<ref>First citation</ref>
 == Section Two ==
 
 === Subsection one ===
@@ -37,4 +40,7 @@ Using Markdown style link also does not work:  [Subsection Two](#subsection-two)
 <div id="anchor2"></div>
 <a name="anchor4"></a>
 === <span id="anchor3"></span>Subsection Two ===
+
+==Notes==
+<references />
 
