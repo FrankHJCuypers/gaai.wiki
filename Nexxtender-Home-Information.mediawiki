@@ -10,7 +10,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 <a name="table-1"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ Acronyms and Definitions
+|+ align="bottom" | '''Acronyms and Definitions'''
 |-
 ! Term !! Definition
 |-
@@ -184,7 +184,7 @@ See document [[Nexxtender Home Information#anchor-8|[7]]].
 
 When not connected to a client, BLE devices periodically send advertisement packets containing some information on their functionality. The Nexxtender Home advertises sufficient information to identify it, including a dedicated Service Data UUID identifying it as a Nexxtender Home, with the hexadecimal serial number from section [[Nexxtender Home Information#hexadecimal-serial-number-computation|Hexadecimal serial number computation]] as service data. 
 
-The Nexxtender Home advertises itself also as an Apple iBeacon<a name="cite_ref-1-0"></a>[<a href="#cite_note-1">1</a>]</sup>. The beacon information is coded within the 0xFF Type (Manufacturer Specific Data).
+The Nexxtender Home advertises itself also as an Apple iBeacon<sup><a name="cite_ref-1-0"></a>[<a href="#cite_note-1">1</a>]</sup>. The beacon information is coded within the 0xFF Type (Manufacturer Specific Data).
 
 So when searching for a Nexxtender Home with a specific SN, the BLE client can either
 
