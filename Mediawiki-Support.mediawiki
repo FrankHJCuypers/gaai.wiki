@@ -7,12 +7,17 @@ It seems that GitHub eats the ids.
 
 === Linking to span in title ===
 
-Linking to a span in a title does not work: [[Mediawiki Support#anchor4|Subsection Two]].
+Linking to a span in a title does not work: [[Mediawiki Support#anchor3|Subsection Two]].
 It seems that GitHub eats the ids.
 
 === Linking to div ===
 
-Linking to a divdoes not work: [[Mediawiki Support#anchor2|Subsection Two]].
+Linking to a div does not work: [[Mediawiki Support#anchor2|Subsection Two]].
+It seems that GitHub eats the ids.
+
+=== Linking to a html anchor ===
+
+Linking to a html anchor does not work: [[Mediawiki Support#anchor4|Subsection Two]].
 It seems that GitHub eats the ids.
 
 === Linking to subsections ===
@@ -31,5 +36,6 @@ Using Markdown style link also does not work:  [Subsection Two](#subsection-two)
 
 <span id="anchor1"></span>
 <div id="anchor2"></div>
+<a name="anchor4"></a>
 === <span id="anchor3"></span>Subsection Two ===
 
