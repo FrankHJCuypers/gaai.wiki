@@ -56,10 +56,10 @@ This document is an effort to describe the Nexxtender ecosystem.
 | Nexxtender
 | Powerdale brand name for car chargers
 |-
-| [[%5Bhttps://play.google.com/store/apps/details%3Fid=com.powerdale.nexxtender&hl=nl|Nexxtmove]]
+| [[https://play.google.com/store/apps/details?id=com.powerdale.nexxtender&hl=en|Nexxtmove]]
 | Android app to control the HOME, see [[Nexxtender Home Information#anchor-4|[4]]]
 |-
-| [https://play.google.com/store/apps/details?id=com.powerdale.homeinstaller&hl=nl%20Nexxtender%20Installer Nexxtender Installer]
+| [[https://play.google.com/store/apps/details?id=com.powerdale.homeinstaller&hl=en|Nexxtender Installer]]
 | Nexxtmove app for installers, see [[Nexxtender Home Information#anchor-5|[5]]]. Seems to be a super set of Nexxtmove
 |-
 | [https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp&hl=en nRF Connect for Mobile]
