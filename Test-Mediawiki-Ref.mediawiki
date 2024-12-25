@@ -1,0 +1,15 @@
+== Reference test == 
+This text has a reference<ref>and this is the reference</ref>
+
+== Reference test == 
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec non elementum nunc, eu gravida ligula. In blandit est in nulla condimentum varius. Cras nec turpis nisl. Sed id urna sollicitudin, hendrerit sapien a, luctus ex. Mauris ultrices quam dolor. Vivamus id urna rutrum, porta tellus sit amet, convallis augue. Nam viverra, nisl ut convallis feugiat, dolor magna semper sapien, sed imperdiet urna felis eu ligula. Ut sagittis semper enim id porttitor.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec non elementum nunc, eu gravida ligula. In blandit est in nulla condimentum varius. Cras nec turpis nisl. Sed id urna sollicitudin, hendrerit sapien a, luctus ex. Mauris ultrices quam dolor. Vivamus id urna rutrum, porta tellus sit amet, convallis augue. Nam viverra, nisl ut convallis feugiat, dolor magna semper sapien, sed imperdiet urna felis eu ligula. Ut sagittis semper enim id porttitor.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec non elementum nunc, eu gravida ligula. In blandit est in nulla condimentum varius. Cras nec turpis nisl. Sed id urna sollicitudin, hendrerit sapien a, luctus ex. Mauris ultrices quam dolor. Vivamus id urna rutrum, porta tellus sit amet, convallis augue. Nam viverra, nisl ut convallis feugiat, dolor magna semper sapien, sed imperdiet urna felis eu ligula. Ut sagittis semper enim id porttitor.
+
+
+
+== Notes ==
+<references/>
