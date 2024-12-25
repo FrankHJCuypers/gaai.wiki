@@ -32,6 +32,7 @@ Using Markdown style link also does not work:  [Subsection Two](#subsection-two)
 === Citations ===
 
 Test for a citation<ref>First citation</ref>
+
 == Section Two ==
 
 === Subsection one ===
@@ -42,5 +43,6 @@ Test for a citation<ref>First citation</ref>
 === <span id="anchor3"></span>Subsection Two ===
 
 ==Notes==
+
 <references />
 
