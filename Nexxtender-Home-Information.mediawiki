@@ -78,7 +78,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 === References  ===
 
 <ol style="list-style-type: decimal;">
-<li><blockquote><p><a name="anchor-6"></a>''Faillissement van Powerdale: duizenden Belgen hebben problemen met hun laadpunt'', Test Aankoop, https://www.test-aankoop.be/mobiliteit/auto-s/nieuws/faillissement-powerdale-app-nexxtmove</p></blockquote></li>
+<li><p><a name="anchor-6"></a>''Faillissement van Powerdale: duizenden Belgen hebben problemen met hun laadpunt'', Test Aankoop, https://www.test-aankoop.be/mobiliteit/auto-s/nieuws/faillissement-powerdale-app-nexxtmove</p></li>
 <li><blockquote><p><a name="anchor-gm"></a>https://github.com/geertmeersman/nexxtender, Geert Meersman</p></blockquote></li>
 <li><blockquote><p>https://github.com/toSvenson/nexxtender-ble, Svenson</p></blockquote></li>
 <li><blockquote><p><a name="anchor-4"></a>Nexxtmove app, https://play.google.com/store/apps/details?id=com.powerdale.nexxtender&hl=en</p></blockquote></li>
