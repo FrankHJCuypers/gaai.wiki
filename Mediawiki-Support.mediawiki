@@ -1,5 +1,11 @@
 == Section One ==
 
+=== Linking to span ===
+
+Linking to a span does not work: [[Mediawiki Support#anchor1|Subsection Two]]
+
+=== Linking to subsections ===
+
 Normal mediawiki link to section does not work [[#subsection-two]].
 
 Mediawiki link with explicit reference to the current file works, but does not copy the section title as link text:  [[Mediawiki Support#subsection-two]].
@@ -10,5 +16,6 @@ When both adding the name of the current file and a text label, it seems to be O
 
 === Subsection one ===
 
+<span id="anchor1"></span>
 === Subsection Two ===
 
