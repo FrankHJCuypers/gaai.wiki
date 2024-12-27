@@ -1,3 +1,27 @@
+== Mermaid ==
+
+{{#mermaid:flowchart 
+    subgraph "`**Power**`"
+        direction TB;
+        Grid[fa:fa-bolt Power Grid] <-->|P<sub>Grid</sub>|B[Fuse box];
+        B -->|P<sub>House</sub>| House[fa:fa-house House ];
+        Solar[fa:fa-solar-panel Solar Panels]-->|P<sub>Solar</sub>| B;
+        B -->|P<sub>Charger</sub>| Charger[fa:fa-charging-station Nexxtender Home Charger];
+        Charger -->|P<sub>EV</sub>| Car[fa:fa-car EV];
+        Grid -.->| CT | Charger
+    end
+    subgraph "`**Control**`" 
+        direction TB
+        Charger<-.->|<i class="fa-brands fa-bluetooth"></i> BLE| Nexxtmove[fa:fa-mobile-screen Nexxtmove app]
+        Nexxtmove <-.->|fa:fa-globe Internet| Nexxtmove.me(fa:fa-globe nexxtmove.me)
+        Charger o-.-o|<i class="fa-brands fa-nfc-symbol"></i> RF|Badge[fa:fa-credit-card Badge]
+    end
+   
+    %% Force better placing with invisible link
+    Car ~~~ Nexxtmove
+    Car ~~~ Badge
+}}
+
 == Section One ==
 
 === Linking to span ===
