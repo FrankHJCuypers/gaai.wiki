@@ -12,6 +12,7 @@ participant Bob
     John->Bob: How about you?
     Bob-->John: Jolly good!
 }}
+
 {{#mermaid:sequenceDiagram
 participant Alice
 participant Bob
