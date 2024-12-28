@@ -153,4 +153,8 @@ It is possible that the mapping is different for other versions of ''Gaai'' or N
 |}
 
 
+== Interesting links ==
+
+* [https://novelbits.io/nordic-ble-sniffer-guide-using-nrf52840-wireshark/ Master BLE Sniffing: nRF52840 USB Dongle & Wireshark Guide]
+
 
