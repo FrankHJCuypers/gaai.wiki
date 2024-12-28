@@ -157,5 +157,6 @@ It is possible that the mapping is different for other versions of ''Gaai'' or N
 
 * [https://novelbits.io/nordic-ble-sniffer-guide-using-nrf52840-wireshark/ Master BLE Sniffing: nRF52840 USB Dongle & Wireshark Guide]
 * [https://www.wireshark.org/docs/dfref/b/btgatt.html Wireshark Display Filter Reference: Bluetooth GATT Attribute Protocol]
+* [https://learn.adafruit.com/introducing-the-adafruit-bluefruit-le-sniffer?view=all Introducing the Adafruit Bluefruit LE Sniffer]
 
 
