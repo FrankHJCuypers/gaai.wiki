@@ -2148,6 +2148,17 @@ The following table shows the coding for the ''status'' field.
 |
 |}
 
+If CHARGING_BASIC_DATA is set up to notify the client of changes, the scenario is as follows:
+
+<a name="illustration-12"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CHARGING_BASIC_DATA notification'''
+|-
+| [[images/ChargingBasicDataNotify.svg]]
+|}
+
+Experience shows that there is a notification approximatly every 5 seconds.
 
 ==== CHARGING_GRID_DATA (0xD0) ====
 
@@ -2221,6 +2232,17 @@ Returns 16 bytes related to the current electrical current on the grid. This is 
 | CRC-16/MODBUS over previous 14 bytes
 |}
 
+If CHARGING_GRID_DATA is set up to notify the client of changes, the scenario is as follows:
+
+<a name="illustration-13"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CHARGING_GRID_DATA notification'''
+|-
+| [[images/ChargingGridDataNotify.svg]]
+|}
+
+Experience shows that there is a notification approximatly every 5 seconds.
 
 ==== CHARGING_CAR_DATA (0xDA) ====
 
@@ -2302,6 +2324,17 @@ Returns 18 bytes related to the current electrical current towards the car. This
 | CRC-16/MODBUS over previous 16 bytes
 |}
 
+If CHARGING_CAR_DATA is set up to notify the client of changes, the scenario is as follows:
+
+<a name="illustration-14"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CHARGING_CAR_DATA notification'''
+|-
+| [[images/ChargingCarDataNotify.svg]]
+|}
+
+Experience shows that there is a notification approximatly every 5 seconds.
 
 ==== CHARGING_ADVANCED_DATA (0xDB) ====
 
@@ -2543,6 +2576,18 @@ The following tables show the coding for the ''authorizationStatus bit'' field a
 | Authorized ECO
 |
 |}
+
+If CHARGING_ADVANCED_DATA is set up to notify the client of changes, the scenario is as follows:
+
+<a name="illustration-15"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CHARGING_ADVANCED_DATA notification'''
+|-
+| [[images/ChargingAdvancedDataNotify.svg]]
+|}
+
+Experience shows that there is a notification approximatly every 5 seconds.
 
 == Questions ==
 <ol>
