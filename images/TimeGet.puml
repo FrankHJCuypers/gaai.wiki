@@ -1,0 +1,22 @@
+@startuml
+skinparam defaultTextAlignment center
+
+
+!include <tupadr3/common>
+!include <tupadr3/font-awesome/mobile>
+!include <tupadr3/font-awesome-5/charging_station>
+
+participant "<$mobile>\nClient" as GSM
+participant "<$charging_station>\nServer" as Charger
+autonumber
+GSM -> Charger: Write GENERIC_COMMAND(Time Get (0x4002))
+autonumber stop
+return error code
+...Wait until the charger is ready to get the time...
+autonumber resume
+GSM <<- Charger: Notify GENERIC_STATUS(POPPED(0x4003))
+GSM -> Charger: Read the time from GENERIC_DATA
+autonumber stop
+return The time
+
+@enduml

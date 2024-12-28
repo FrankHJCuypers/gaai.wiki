@@ -1122,6 +1122,15 @@ Possible Time'' status'' values are in the next table.
 
 This is an operation that writes the time.
 
+<a name="illustration-9"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Time Set Operation'''
+|-
+| [[images/TimeSet.svg]]
+|}
+
+
 # Client writes GENERIC_COMMAND(Time:Time Set)
 # Client is notified of a GENERIC_STATUS change, containing the new status code Time:READY, indicating that the generic data is ready to be written.
 # The client writes a GENERIC_DATA with the time to set.
@@ -1156,6 +1165,14 @@ The data format for the GENERIC_DATA is as follows.
 ===== Time Get operation =====
 
 This is an operation that reads the time.
+
+<a name="illustration-10"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Time Get Operation'''
+|-
+| [[images/TimeGet.svg]]
+|}
 
 # Client writes GENERIC_COMMAND(Time:Time Get)
 # Client is notified of a GENERIC_STATUS change, containing the new status Time:POPPED, indicating that the generic data is ready to be read.
