@@ -1662,6 +1662,15 @@ Possible Config ''status'' values are in the next table.
 ===== Config Set operation =====
 
 This is an operation that writes several configuration values.
+The expected success scenario is as follows:
+
+<a name="illustration-4"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Config Set Operation'''
+|-
+| [[images/SetConfigSuccess.svg]]
+|}
 
 # Client writes GENERIC_COMMAND(Config:Config Set)
 # Client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:READY, indicating that the generic data is ready to be written.
@@ -1671,8 +1680,15 @@ This is an operation that writes several configuration values.
 ===== Config CBOR Set operation  =====
 
 This is an operation that writes several configuration values. It is similar to [[Nexxtender Home Information#config-set-operation|Config Set operation]], but the input is in CBOR format. It is only available on Nexxtender Home chargers with a Firmware Revision String of at least 3.50.
+The expected success scenario is as follows:
 
-
+<a name="illustration-5"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Config CBOR Set Operation'''
+|-
+| [[images/SetConfigCBORSuccess.svg]]
+|}
 
 # Client writes GENERIC_COMMAND(Config CBOR Set(0x5003))
 # Client reads GENERIC_STATUS when notified of a change, obtaining the status code READY (0x5004), indicating that the generic data is ready to be written.
@@ -1683,7 +1699,7 @@ This is an operation that writes several configuration values. It is similar to 
 
 This is an operation that reads several configuration values. The expected success scenario is as follows:
 
-<a name="illustration-2"></a>
+<a name="illustration-3"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
 |+ align="bottom" | '''Config Get Operation'''
@@ -1698,6 +1714,14 @@ This is an operation that reads several configuration values. The expected succe
 ===== Config CBOR Get operation  =====
 
 This is an operation that reads several configuration values. The expected success scenario is as follows:
+
+<a name="illustration-6"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Config CBOR Get Operation'''
+|-
+| [[images/GetConfigCBORSuccess.svg]]
+|}
 
 # The client writes GENERIC_COMMAND(Config:Config CBOR Get(0x5004))
 # The client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:POPPED (0x5006), indicating that the generic data is ready to be read.
