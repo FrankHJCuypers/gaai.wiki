@@ -429,6 +429,17 @@ The following GATT services are used.
 
 The following sections specify for each service which characteristics are defined.
 
+=== Characteristics ===
+
+The following operations can be performed by a client on a server characteristic:
+* '''Read''' (R): the server returns the value of the characteristic.
+* '''Write''' (W): the server changes the value of the characteristic to the one given by the client and returns an error/success code'
+* '''Write Without Response''' (WWR): like Write, but without response.
+* '''Notify''' (R): server sends the new characteristic value to the client as soon as it changes. Also supports '''Indicate''' which requires an acknowledgment by the client of the reception of the indication. Notifications must be enabled explicitly per characterisic.
+
+Not all operations can be performed on each characteristic.
+The tables in the following section indicate which are allowed.
+
 === Generic Access characteristics ===
 
 The following Characteristics of the ''Generic Access'' service are used.
