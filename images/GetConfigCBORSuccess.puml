@@ -6,8 +6,8 @@ skinparam defaultTextAlignment center
 !include <tupadr3/font-awesome/mobile>
 !include <tupadr3/font-awesome-5/charging_station>
 
-participant "<$mobile>" as GSM
-participant "<$charging_station>" as Charger
+participant "<$mobile>\nClient" as GSM
+participant "<$charging_station>\nServer" as Charger
 
 GSM -> Charger: Write GENERIC_COMMAND(Config_CBOR_Get(0x5004))
 return error code
