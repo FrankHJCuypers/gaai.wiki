@@ -731,6 +731,21 @@ The two byte ''status'' returned by GENERIC_STATUS is also coded on 2 bytes:
 
 ==== Loader operations ====
 
+Loader operations can start and stop the charger.
+The procedure is as follows:
+
+<a name="illustration-16"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Loader operations'''
+|-
+| [[images/LoaderOperation.svg]]
+|}
+
+
+# Client writes GENERIC_COMMAND(''LoaderOperation'')
+# Client is notified of a GENERIC_STATUS change, containing the new loader status.
+
 ===== Loader operation ids =====
 
 The next table list the ''Loader operation id''s.
