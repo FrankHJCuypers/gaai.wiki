@@ -184,7 +184,7 @@ See document [[Nexxtender Home Information#anchor-8|[7]]].
 
 When not connected to a client, BLE devices periodically send advertisement packets containing some information on their functionality. The Nexxtender Home advertises sufficient information to identify it, including a dedicated Service Data UUID identifying it as a Nexxtender Home, with the hexadecimal serial number from section [[Nexxtender Home Information#hexadecimal-serial-number-computation|Hexadecimal serial number computation]] as service data. 
 
-The Nexxtender Home advertises itself also as an Apple iBeacon<sup><a name="cite_ref-1-0"></a>[<a href="#cite_note-1">1</a>]</sup>. The beacon information is coded within the 0xFF Type (Manufacturer Specific Data).
+The Nexxtender Home advertises itself also as an Apple iBeacon<sup><a name="cite_ref-1-0"></a>[<a href="#cite_note-1">n 1</a>]</sup>. The beacon information is coded within the 0xFF Type (Manufacturer Specific Data).
 
 So when searching for a Nexxtender Home with a specific SN, the BLE client can either
 
@@ -438,7 +438,7 @@ The following Characteristics of the ''Generic Access'' service are used.
 |-
 |+ align="bottom" | '''GATT Generic Access service characteristics used'''
 |-
-! Handle !! UUID !! Name !! R<sup><a name="cite_ref-2-0"></a>[<a href="#cite_note-2">2</a>]</sup> !! W<sup><a name="cite_ref-3-0"></a>[<a href="#cite_note-3">3</a>]</sup> !! WWR<sup><a name="cite_ref-4-0"></a>[<a href="#cite_note-4">4</a>]</sup> !! N<sup><a name="cite_ref-5-0"></a>[<a href="#cite_note-5">5</a>]</sup> !! Coding 
+! Handle !! UUID !! Name !! R<sup><a name="cite_ref-2-0"></a>[<a href="#cite_note-2">n 2</a>]</sup> !! W<sup><a name="cite_ref-3-0"></a>[<a href="#cite_note-3">n 3</a>]</sup> !! WWR<sup><a name="cite_ref-4-0"></a>[<a href="#cite_note-4">n 4</a>]</sup> !! N<sup><a name="cite_ref-5-0"></a>[<a href="#cite_note-5">n 5</a>]</sup> !! Coding 
 |-
 | 0x0007
 | 0000'''2a00-'''0000-1000-8000-00805f9b34fb
@@ -719,7 +719,7 @@ The next table list the ''Loader operation id''s.
 | Start charging Max
 |-
 | 0x0003
-| Start charging Auto<sup><a name="cite_ref-6-0"></a>[<a href="#cite_question-1">1</a>]</sup>. 
+| Start charging Auto<sup><a name="cite_ref-6-0"></a>[<a href="#cite_question-1">q 1</a>]</sup>. 
 
 |-
 | 0x0004
@@ -761,7 +761,7 @@ Possible ''Loader status'' values are in the next table.
 ==== Event operations ====
 
 Does this deal with BLE events different from charging events from [[Nexxtender Home Information#cdr-characteristics|CDR characteristics]]?
-<sup><a name="cite_ref-7-0"></a>[<a href="#cite_question-1">1</a>]</sup>
+<sup><a name="cite_ref-7-0"></a>[<a href="#cite_question-1">q 1</a>]</sup>
 
 ===== Event operation ids =====
 
@@ -810,12 +810,12 @@ This operation starts the procedure for obtaining the event list. The procedure 
 # If the number of ''remaining events'' is not 0, the client reads GENERIC_DATA and gets the data of the next event.
 # Repeat top level step 2.
 
-<sup><a name="cite_ref-8-0"></a>[<a href="#cite_question-2">2</a>]</sup>
+<sup><a name="cite_ref-8-0"></a>[<a href="#cite_question-2">q 2</a>]</sup>
 
 
 ==== Metric operations ====
 
-<sup><a name="cite_ref-9-0"></a>[<a href="#cite_question-3">3</a>]</sup>
+<sup><a name="cite_ref-9-0"></a>[<a href="#cite_question-3">q 3</a>]</sup>
 
 ===== Metrics operation ids =====
 
@@ -866,11 +866,11 @@ This operation starts the procedure for obtaining the metrics list; it is simila
 # If the number of ''remaining metrics'' is not 0, the client reads GENERIC_DATA and gets the data of the next meytrics.
 # Repeat top level step 2.
 
-<sup><a name="cite_ref-8-0"></a>[<a href="#cite_question-2">2</a>]</sup>
+<sup><a name="cite_ref-8-0"></a>[<a href="#cite_question-2">q 2</a>]</sup>
 
 
 ==== Badge operations ====
-<sup><a name="cite_ref-10-0"></a>[<a href="#cite_question-4">4</a>]</sup>
+<sup><a name="cite_ref-10-0"></a>[<a href="#cite_question-4">q 4</a>]</sup>
 
 ===== Badge operations ids =====
 
@@ -1026,7 +1026,7 @@ The procedure is as follows:
 # Client writes GENERIC_COMMAND(Delete badge)
 # Client reads GENERIC_STATUS when notified of a change, and obtains the status code Badge:WAIT_DELETE
 # The client writes a GENERIC_DATA with the identification of the badge that must be deleted. The format of the identification equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]].
-#<sup><a name="cite_ref-11-0"></a>[<a href="#cite_question-5">5</a>]</sup>
+#<sup><a name="cite_ref-11-0"></a>[<a href="#cite_question-5">q 5</a>]</sup>
 
 ===== Badge list operation =====
 
@@ -1500,7 +1500,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 | 1
 |
 |
-| Map<sup><a name="cite_ref-12-0"></a>[<a href="#cite_note-6">1</a>]</sup>
+| Map<sup><a name="cite_ref-12-0"></a>[<a href="#cite_note-6">n 6</a>]</sup>
 |-
 |
 | 1
@@ -1530,7 +1530,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 6
 | iEvseMin
-| minDevice<sup><a name="cite_ref-13-0"></a>[<a href="#cite_question-6">6</a>]</sup>
+| minDevice<sup><a name="cite_ref-13-0"></a>[<a href="#cite_question-6">q 6</a>]</sup>
 |-
 |
 | 7
@@ -1595,7 +1595,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 19
 | iCapacity
-| Peak grid consumption limit<sup><a name="cite_ref-14-0"></a>[<a href="#cite_question-7">7</a>]</sup>
+| Peak grid consumption limit<sup><a name="cite_ref-14-0"></a>[<a href="#cite_question-7">q 7</a>]</sup>
 |}
 
 
@@ -1699,7 +1699,7 @@ This is an operation that reads several configuration values. The expected succe
 
 The following Characteristics of the ''CDR'' service (also known as ''Transaction Service'') are used.
 
-'''Note''': If the BLE Gatt device is considered as ''generic''<sup><a name="cite_ref-15-0"></a>[<a href="#cite_question-7">8</a>]</sup>, 
+'''Note''': If the BLE Gatt device is considered as ''generic''<sup><a name="cite_ref-15-0"></a>[<a href="#cite_question-8">q 8</a>]</sup>, 
 these characteristics are send under the Generic (C1) service instead of the CDR (C1) service. 
 
 <a name="table-37"></a>
@@ -1747,7 +1747,7 @@ TBD
 
 The following Characteristics of the ''CCDT ''service are used.
 
-'''Note''': If the BLEGatt device is considered as ''generic'',<sup><a name="cite_ref-16-0"></a>[<a href="#cite_question-9">9</a>]</sup>
+'''Note''': If the BLEGatt device is considered as ''generic'',<sup><a name="cite_ref-16-0"></a>[<a href="#cite_question-9">q 9</a>]</sup>
 these characteristics are send under the Generic (C1) service instead of the CCDT (C5) service. 
 
 <a name="table-38"></a>
@@ -1793,7 +1793,7 @@ TBD
 
 The following Characteristics of the ''Firmware'' service are used.
 
-'''Note''': If the BLE Gatt device is considered as ''generic'',<sup><a name="cite_ref-17-0"></a>[<a href="#cite_question-9">9</a>]</sup>
+'''Note''': If the BLE Gatt device is considered as ''generic'',<sup><a name="cite_ref-17-0"></a>[<a href="#cite_question-9">q 9</a>]</sup>
 these characteristics are send under the Generic (C1) service instead of the Firmware (C9) service. 
 
 <a name="table-39"></a>
@@ -1846,7 +1846,7 @@ TBD
 
 The following Characteristics of the ''Charging ''service are used.
 
-'''Note''': If the BLE Gatt device is considered as ''generic'',<sup><a name="cite_ref-18-0"></a>[<a href="#cite_question-9">9</a>]</sup>
+'''Note''': If the BLE Gatt device is considered as ''generic'',<sup><a name="cite_ref-18-0"></a>[<a href="#cite_question-9">q 9</a>]</sup>
 these characteristics are send under the Generic (C1) service instead of the Charging (CE) service. 
 
 
@@ -1928,7 +1928,7 @@ Returns 14 bytes, structured as follows.
 | 2
 | seconds
 | int16
-| number of seconds since start of charging<sup><a name="cite_ref-19-0"></a>[<a href="#cite_question-10">10</a>]</sup>
+| number of seconds since start of charging<sup><a name="cite_ref-19-0"></a>[<a href="#cite_question-10">q 10</a>]</sup>
 |-
 | 2
 | 1
@@ -2109,25 +2109,25 @@ Returns 16 bytes related to the current electrical current on the grid. This is 
 | 2
 | L1
 | int16
-| Grid phase L1 current in dA<sup><a name="cite_ref-20-0"></a>[<a href="#cite_note-7">7</a>]</sup>
+| Grid phase L1 current in dA<sup><a name="cite_ref-20-0"></a>[<a href="#cite_note-7">n 7</a>]</sup>
 |-
 | 6
 | 2
 | L2
 | int16
-| Grid phase L2 current in dA<sup><a name="cite_ref-21-0"></a>[<a href="#cite_note-7">7</a>]</sup>
+| Grid phase L2 current in dA<sup><a name="cite_ref-21-0"></a>[<a href="#cite_note-7">n 7</a>]</sup>
 |-
 | 8
 | 2
 | L3
 | int16
-| Grid phase L3 current in dA<sup><a name="cite_ref-22-0"></a>[<a href="#cite_note-7">7</a>]</sup>
+| Grid phase L3 current in dA<sup><a name="cite_ref-22-0"></a>[<a href="#cite_note-7">n 7</a>]</sup>
 |-
 | 10
 | 2
 | consumed
 | int16
-| Total grid power consumption in Watt<sup><a name="cite_ref-23-0"></a>[<a href="#cite_note-7">7</a>]</sup>
+| Total grid power consumption in Watt<sup><a name="cite_ref-23-0"></a>[<a href="#cite_note-7">n 7</a>]</sup>
 |-
 | 12
 | 2
@@ -2269,8 +2269,8 @@ Returns 18 bytes related to the advanced charging data. The 18 bytes are structu
 | 4
 | gridPower
 | int32
-| Total power consumption from the grid in Watt<sup><a name="cite_ref-24-0"></a>[<a href="#cite_note-7">7</a>]</sup>. 
-<sup><a name="cite_ref-25-0"></a>[<a href="#cite_question-11">11</a>]</sup>
+| Total power consumption from the grid in Watt<sup><a name="cite_ref-24-0"></a>[<a href="#cite_note-7">n 7</a>]</sup>. 
+<sup><a name="cite_ref-25-0"></a>[<a href="#cite_question-11">q 11</a>]</sup>
 Equals P<sub>grid</sub> in section [[Nexxtender Home Information#anchor-1|Ecosystem Overview]].
 |-
 | 10
@@ -2278,7 +2278,7 @@ Equals P<sub>grid</sub> in section [[Nexxtender Home Information#anchor-1|Ecosys
 | carPower
 | int32
 | Total power consumption from the car in Watt. 
-<sup><a name="cite_ref-26-0"></a>[<a href="#cite_question-12">12</a>]</sup>
+<sup><a name="cite_ref-26-0"></a>[<a href="#cite_question-12">q 12</a>]</sup>
 Equals P<sub>EV</sub> in section [[Nexxtender Home Information#anchor-1|Ecosystem Overview]].
 |-
 | 14
@@ -2489,6 +2489,6 @@ The following tables show the coding for the ''authorizationStatus bit'' field a
 <li><b><a name="cite_note-3"></a><a href="#cite_ref-3-0">^</a> </b> Writeable</li>
 <li><b><a name="cite_note-4"></a><a href="#cite_ref-4-0">^</a> </b> Writable Without Response</li>
 <li><b><a name="cite_note-5"></a><a href="#cite_ref-5-0">^</a> </b> Notify</li>
-<li><b><a name="cite_note-6"></a><a href="#cite_ref-12-0">^</a> </b> Notify</li>
+<li><b><a name="cite_note-6"></a><a href="#cite_ref-12-0">^</a> </b> The possible key values shown in the next rows for this map are ordered in increasing integer value. That is not a requirement. Actually the Nexxtmove app creates CBOR messages in which the pairs are not sorted according to key value.</li>
 <li><b><a name="cite_note-7"></a><a href="#cite_ref-20-0">a</a> <a href="#cite_ref-21-0">b</a> <a href="#cite_ref-22-0">c</a> <a href="#cite_ref-23-0">d</a> <a href="#cite_ref-24-0">e</a> </b> A negative value indicates that a power surplus is delivered to the Grid. That can only happen in case there are solar panels and solar power is more than what is consumed by the house and the EV.</li>
 </ol>
