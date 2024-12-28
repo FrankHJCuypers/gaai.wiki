@@ -578,8 +578,8 @@ Each string is 0x00-terminated and maximum 16 bytes in length. An example of the
 | 60211
 |-
 | Serial Number String
-| 30 30 30 30 35 00 00 00 00 00 00 00 00 00 00 00
-| 00005
+| 30 30 30 31 36 00 00 00 00 00 00 00 00 00 00 00
+| 00016
 |-
 | Firmware Revision String
 | 32 2E 35 33 2E 32 00 00 00 00 00 00 00 00 00 00
