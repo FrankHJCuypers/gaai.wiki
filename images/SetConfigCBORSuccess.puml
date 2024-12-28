@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultTextAlignment center
+
+
+!include <tupadr3/common>
+!include <tupadr3/font-awesome/mobile>
+!include <tupadr3/font-awesome-5/charging_station>
+
+participant "<$mobile>" as GSM
+participant "<$charging_station>" as Charger
+
+GSM -> Charger: Write GENERIC_COMMAND(Config_CBOR_Set(0x5003))
+return error code
+...Wait until the charger is ready to accept data...
+GSM <<- Charger: Notify GENERIC_STATUS(READY(0x5004))
+GSM -> Charger: Write Config_CBOR data to GENERIC_DATA
+return error code
+...Wait for data to be written...
+GSM <<- Charger: Notify GENERIC_STATUS(SUCCESS(0x5005))
+
+@enduml

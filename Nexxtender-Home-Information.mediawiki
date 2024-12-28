@@ -1683,6 +1683,14 @@ This is an operation that writes several configuration values. It is similar to 
 
 This is an operation that reads several configuration values. The expected success scenario is as follows:
 
+<a name="illustration-2"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Config Get Operation'''
+|-
+| [[images/GetConfigSuccess.svg]]
+|}
+
 # Client writes GENERIC_COMMAND(Config:Config Get(0x5002))
 # Client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:POPPED (0x5003), indicating that the generic data is ready to be read.
 # The client reads GENERIC_DATA and gets the requested data. This is either the [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] or [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]].
