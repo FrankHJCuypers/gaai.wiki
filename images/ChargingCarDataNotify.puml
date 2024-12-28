@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultTextAlignment center
+
+
+!include <tupadr3/common>
+!include <tupadr3/font-awesome/mobile>
+!include <tupadr3/font-awesome-5/charging_station>
+
+participant "<$mobile>\nClient" as GSM
+participant "<$charging_station>\nServer" as Charger
+...Wait until the charger updates some data...
+autonumber
+GSM <<- Charger: Notify CHARGING_CAR_DATA value
+autonumber stop
+...Wait until the charger updates some data...
+autonumber resume
+GSM <<- Charger: Notify CHARGING_CAR_DATA value
+autonumber stop
+...Wait until the charger updates some data...
+
+@enduml
