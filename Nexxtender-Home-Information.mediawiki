@@ -435,7 +435,7 @@ The following operations can be performed by a client on a server characteristic
 * '''Read''' (R): the server returns the value of the characteristic.
 * '''Write''' (W): the server changes the value of the characteristic to the one given by the client and returns an error/success code'
 * '''Write Without Response''' (WWR): like Write, but without response.
-* '''Notify''' (R): server sends the new characteristic value to the client as soon as it changes. Also supports '''Indicate''' which requires an acknowledgment by the client of the reception of the indication. Notifications must be enabled explicitly per characterisic.
+* '''Notify''' (R): server sends the new characteristic value to the client as soon as it changes. Also supports '''Indicate''' which requires an acknowledgment by the client of the reception of the indication. Notifications must be enabled explicitly per characteristic. That is done by writing the '''Client characteristic configuration descriptor (CCCD)''' for each characteristic for which the client wants to receive a notification. That is normally hidden/performed by the BLE library used on the client.
 
 Not all operations can be performed on each characteristic.
 The tables in the following section indicate which are allowed.
@@ -641,7 +641,7 @@ Scenario for performing an ''Operation'' that does not read/write a value:
 
 
 # Client writes GENERIC_COMMAND(''Operation'')
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status.
 
 
 
@@ -650,9 +650,9 @@ Scenario for performing an ''Operation'' that writes a value:
 
 
 # Client writes GENERIC_COMMAND(''Operation'')
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status, indicating if the target is ready to receive the data to be written.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status, indicating if the target is ready to receive the data to be written.
 # The client writes a GENERIC_DATA with the actual data that must be written for ''Operation''.
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status, indicating if the data was successfully written.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status, indicating if the data was successfully written.
 
 
 
@@ -661,7 +661,7 @@ Scenario for performing an ''Operation'' that reads a value:
 
 
 # Client writes GENERIC_COMMAND(''Operation'')
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status, indicating if the target is ready to return the requested data.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status, indicating if the target is ready to return the requested data.
 # The client reads GENERIC_DATA and gets the requested data.
 
 
@@ -816,7 +816,7 @@ Possible Event'' status'' values are in the next table.
 This operation starts the procedure for obtaining the event list. The procedure is as follows:
 
 # Client writes GENERIC_COMMAND(Event:NEXT).
-# Client reads GENERIC_STATUS when notified of a change, obtaining the ''remaining events''.
+# Client is notified of a GENERIC_STATUS change, obtaining the, ''remaining events''.
 # If the number of ''remaining events'' is 0, the procedure is complete. Client writes GENERIC_COMMAND(Event:UPDATE_STATUS).
 # If the number of ''remaining events'' is not 0, the client reads GENERIC_DATA and gets the data of the next event.
 # Repeat top level step 2.
@@ -872,7 +872,7 @@ This operation starts the procedure for obtaining the metrics list; it is simila
 
 
 # Client writes GENERIC_COMMAND(Metrics:NEXT).
-# Client reads GENERIC_STATUS when notified of a change, obtaining the ''remaining metrics''.
+# Client is notified of a GENERIC_STATUS change, obtaining the ''remaining metrics''.
 # If the number of ''remaining metrics'' is 0, the procedure is complete. Client writes GENERIC_COMMAND(Metrics:UPDATE_STATUS).
 # If the number of ''remaining metrics'' is not 0, the client reads GENERIC_DATA and gets the data of the next meytrics.
 # Repeat top level step 2.
@@ -955,12 +955,11 @@ This operation starts the procedure for adding a badge to the whitelist of the N
 The procedure is as follows:
 
 # Client writes GENERIC_COMMAND(Badge:Add badge in default charging mode)
-# Client reads GENERIC_STATUS when notified of a change, obtains the status. If the status code is Badge:WAIT_ADD, it indicates that the Nexxtender Home is waiting for the new badge to be presented by the user.
-# Client reads GENERIC_STATUS when notified of a change, obtains one of the following
-
-* Badge:ADDED , indicating that the new badge is presented and successfully added.
-* Badge:EXISTS, indicating that the presented badge already existed in the Nexxtender Home. Nothing is changed.
-* other, unknown error.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status. 
+** Badge:WAIT_ADD, indicating that the Nexxtender Home is waiting for the new badge to be presented by the user.
+** Badge:ADDED , indicating that the new badge is presented and successfully added.
+** Badge:EXISTS, indicating that the presented badge already existed in the Nexxtender Home. Nothing is changed.
+** other, unknown error.
 
 # In case of Badge:ADDED, the client reads GENERIC_DATA and gets the data of the new badge.
 
@@ -1035,7 +1034,7 @@ This operation starts the procedure for deleting a badge from the badge whitelis
 The procedure is as follows:
 
 # Client writes GENERIC_COMMAND(Delete badge)
-# Client reads GENERIC_STATUS when notified of a change, and obtains the status code Badge:WAIT_DELETE
+# Client is notified of a GENERIC_STATUS change, obtaining the Badge:WAIT_DELETE status.
 # The client writes a GENERIC_DATA with the identification of the badge that must be deleted. The format of the identification equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]].
 #<sup><a name="cite_ref-11-0"></a>[<a href="#cite_question-5">q5</a>]</sup>
 
@@ -1046,7 +1045,7 @@ This operation starts the procedure for obtaining the badge whitelist of the Nex
 The procedure is as follows:
 
 # Client writes GENERIC_COMMAND(Badge:Badge list start)
-# Client reads GENERIC_STATUS when notified of a change,and obtains the following status codes:
+# Client is notified of a GENERIC_STATUS change, obtaining the new status: 
 ## Badge:FINISH: indicating that the end of the list was reached. No data to be read from GENERIC_DATA.
 ## Badge:NEXT: indicating that one more badge is available
 ### The client reads GENERIC_DATA and gets the data of the badge. The returned format equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]]. The context (Default or MAX charging mode) is apparently not returned.
@@ -1104,9 +1103,9 @@ Possible Time'' status'' values are in the next table.
 This is an operation that writes the time.
 
 # Client writes GENERIC_COMMAND(Time:Time Set)
-# Client reads GENERIC_STATUS when notified of a change, and obtains the status code Time:READY , indicating that the generic data is ready to be written.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status code Time:READY, indicating that the generic data is ready to be written.
 # The client writes a GENERIC_DATA with the time to set.
-# Client reads GENERIC_STATUS when notified of a change, and obtains the status code Time:SUCCESS, indicating that the time was successfully written. But in practice it seems that the Nexxtender Home never sends this Time:SUCCESS.
+# Client is notified of a GENERIC_STATUS change, obtaining the new Time:SUCCESS, indicating that the time was successfully written. But in practice it seems that the Nexxtender Home never sends this Time:SUCCESS.
 
 The data format for the GENERIC_DATA is as follows.
 
@@ -1139,7 +1138,7 @@ The data format for the GENERIC_DATA is as follows.
 This is an operation that reads the time.
 
 # Client writes GENERIC_COMMAND(Time:Time Get)
-# Client reads GENERIC_STATUS when notified of a change, and obtains the status code Time:POPPED, indicating that the generic data is ready to be read.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status Time:POPPED, indicating that the generic data is ready to be read.
 # The client reads GENERIC_DATA and gets the requested time.
 
 The data format for the GENERIC_DATA is as in section [[Nexxtender Home Information#time-set-operation|Time Set operation]].
@@ -1684,9 +1683,9 @@ The expected success scenario is as follows:
 |}
 
 # Client writes GENERIC_COMMAND(Config:Config Set)
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:READY, indicating that the generic data is ready to be written.
+# Client is notified of a GENERIC_STATUS change, obtaining the status code Config:READY, indicating that the generic data is ready to be written.
 # The client writes a GENERIC_DATA with the actual data that must be written for Config:Config Set. This is either the [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] or [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]].
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status code SUCCESS (0x5002), indicating that the data was successfully written.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status SUCCESS (0x5002), indicating that the data was successfully written.
 
 ===== Config CBOR Set operation  =====
 
@@ -1702,9 +1701,9 @@ The expected success scenario is as follows:
 |}
 
 # Client writes GENERIC_COMMAND(Config CBOR Set(0x5003))
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status code READY (0x5004), indicating that the generic data is ready to be written.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status READY (0x5004), indicating that the generic data is ready to be written.
 # The client writes a GENERIC_DATA with the actual data that must be written for Config Set. This is the [[Nexxtender Home Information#config_cbor-format|Config_CBOR format]].
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status code SUCCESS (0x5005), indicating that the data was successfully written.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status SUCCESS (0x5005), indicating that the data was successfully written.
 
 ===== Config Get Operation =====
 
@@ -1719,7 +1718,7 @@ This is an operation that reads several configuration values. The expected succe
 |}
 
 # Client writes GENERIC_COMMAND(Config:Config Get(0x5002))
-# Client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:POPPED (0x5003), indicating that the generic data is ready to be read.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status Config:POPPED (0x5003), indicating that the generic data is ready to be read.
 # The client reads GENERIC_DATA and gets the requested data. This is either the [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] or [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]].
 
 ===== Config CBOR Get operation  =====
@@ -1735,7 +1734,7 @@ This is an operation that reads several configuration values. The expected succe
 |}
 
 # The client writes GENERIC_COMMAND(Config:Config CBOR Get(0x5004))
-# The client reads GENERIC_STATUS when notified of a change, obtaining the status code Config:POPPED (0x5006), indicating that the generic data is ready to be read.
+# Client is notified of a GENERIC_STATUS change, obtaining the new status Config:POPPED (0x5006), indicating that the generic data is ready to be read.
 # The client reads GENERIC_DATA and gets the requested data. This is the [[Nexxtender Home Information#config_cbor-format|Config_CBOR format]].
 
 === CDR characteristics ===
