@@ -154,7 +154,7 @@ The product number has the format ''AAAAA-RR ''with
 
 The serial number has the format ''YYMM-NNNNN-UU ''with 
 
-* ''YYMM'': a 4 digit decimal with the year and month of production. 
+* ''YYMM'': a 4 digit decimal that in a lot of cases looks the year and month of production, example 2303. But I have also already seen the value 2135, so the meaning must be different.
 * ''NNNNN'': a 5 digit decimal sequence number. This is the same number as returned by the “Serial Number String” from table [[Nexxtender Home Information#table-9|GATT Device Information service characteristics Example values]].
 * ''UU'': a 2-digit hexadecimal number
 
