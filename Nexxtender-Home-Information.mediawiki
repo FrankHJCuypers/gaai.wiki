@@ -1851,7 +1851,7 @@ The next table list the ''CDR_COMMAND operation id''s.
 | Read next record?
 |-
 | others?
-| 
+|}
 
 These operations have no additional configuration data that is read or written. 
 
