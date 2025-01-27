@@ -1851,11 +1851,12 @@ The next table list the ''CDR_COMMAND operation id''s.
 | Read next record?
 |-
 | others?
+|
 |}
 
 These operations have no additional configuration data that is read or written. 
 
-==== Loader status ====
+==== CDR_STATUS status ====
 
 Possible ''CDR_STATUS status'' values are in the next table.
 
@@ -1868,7 +1869,7 @@ Possible ''CDR_STATUS status'' values are in the next table.
 ! Status Code !! Description
 |-
 | 0x''nnnnnnnn'' 
-| ''nnnnnnnn'' is an UInt32 with the number of records still to read.
+| ''nnnnnnnn'' is an uint32 with the number of records still to read
 |}
 
 ==== CDR_RECORD operation (0xC4) ====
