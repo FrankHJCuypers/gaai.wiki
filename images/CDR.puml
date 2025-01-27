@@ -11,17 +11,17 @@ participant "<$charging_station>\nServer" as Charger
 autonumber
 == Initiation ==
 ...After notifications for CDR_STATUS are enabled...
-GSM <<- Charger: Notify CDR_STATUS(//nnnnnnnn//)
-GSM -> Charger: Read data from CDR_RECORD
-return data
-== Repetition ==
-GSM -> Charger: Write CDR_COMMAND(0x01)
-return error code
-GSM <<- Charger: Notify CDR_STATUS(//nnnnnnnn-1//?)
-GSM -> Charger: Read data from CDR_RECORD
-return data
-== End==
-GSM -> Charger: Write CDR_COMMAND(0x01)
-return error code
-GSM <<- Charger: Notify CDR_STATUS(//00000000//?)
+GSM <<- Charger: Notify CDR_STATUS(//nnnnnnnn--//)
+== Body==
+loop until //nnnnnnnn// == 0 
+  GSM -> Charger: Read data from CDR_RECORD
+  autonumber stop
+  return data
+  autonumber resume
+  GSM -> Charger: Write CDR_COMMAND(0x01)
+  autonumber stop
+  return error code
+  autonumber resume
+  GSM <<- Charger: Notify CDR_STATUS(//nnnnnnnn--//)
+end
 @enduml
