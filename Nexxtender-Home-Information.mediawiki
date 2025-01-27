@@ -1840,7 +1840,6 @@ CDR_COMMAND, CDR_STATUS and CDR_RECORD work together to load transaction records
 
 The next table list the ''CDR_COMMAND operation id''s.
 
-
 <a name="table-55"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
@@ -1855,6 +1854,22 @@ The next table list the ''CDR_COMMAND operation id''s.
 | 
 
 These operations have no additional configuration data that is read or written. 
+
+==== Loader status ====
+
+Possible ''CDR_STATUS status'' values are in the next table.
+
+
+<a name="table-56"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CDR_STATUS status codes'''
+|-
+! Status Code !! Description
+|-
+| 0x''nnnnnnnn'' 
+| ''nnnnnnnn'' is an UInt32 with the number of records still to read.
+|}
 
 ==== CDR_RECORD operation (0xC4) ====
 
