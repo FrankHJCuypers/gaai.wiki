@@ -1836,6 +1836,26 @@ these characteristics are send under the Generic (C1) service instead of the CDR
 
 CDR_COMMAND, CDR_STATUS and CDR_RECORD work together to load transaction records from the device. For each record to read, the client writes a CDR_COMMAND to read the next, waits for the correct CDR_STATUS and then reads the next record using CDR_RECORD.
 
+===== CDR_COMMAND operation ids =====
+
+The next table list the ''CDR_COMMAND operation id''s.
+
+
+<a name="table-55"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | ''CDR_COMMAND operation ids'''
+|-
+! Operation Id !! Description
+|-
+| 0x01
+| Read next record?
+|-
+| others?
+| 
+
+These operations have no additional configuration data that is read or written. 
+
 ==== CDR_RECORD operation (0xC4) ====
 
 Returns 32 bytes related to a charging session. The 32 bytes are structured as follows.
