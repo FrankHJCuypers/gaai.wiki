@@ -1836,7 +1836,7 @@ these characteristics are send under the Generic (C1) service instead of the CDR
 
 CDR_COMMAND, CDR_STATUS and CDR_RECORD work together to load transaction records from the device. For each record to read, the client writes a CDR_COMMAND to read the next, waits for the correct CDR_STATUS and then reads the next record using CDR_RECORD.
 
-===== CDR_COMMAND operation ids =====
+==== CDR_COMMAND operation ids ====
 
 The next table list the ''CDR_COMMAND operation id''s.
 
