@@ -20,6 +20,9 @@ This document is an effort to describe the Nexxtender ecosystem.
 | [https://en.wikipedia.org/wiki/Bluetooth_Low_Energy_beacon#:~:text=Bluetooth%20beacons%20are%20hardware%20transmitters,close%20proximity%20to%20a%20beacon. BLE beacon]
 | Dedicated class of BLE devices
 |-
+| [https://saascharge.com/glossary/. CDR]
+| Charging detail records
+|-
 | CT
 | Nexxtender Current Transformer attached to the grid
 |-
