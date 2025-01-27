@@ -1,0 +1,27 @@
+@startuml
+skinparam defaultTextAlignment center
+
+
+!include <tupadr3/common>
+!include <tupadr3/font-awesome/mobile>
+!include <tupadr3/font-awesome-5/charging_station>
+
+participant "<$mobile>\nClient" as GSM
+participant "<$charging_station>\nServer" as Charger
+autonumber
+== Initiation ==
+...After notifications for CDR_STATUS are enabled...
+GSM <<- Charger: Notify CDR_STATUS(//nnnnnnnn//)
+GSM -> Charger: Read data from CDR_RECORD
+return data
+== Repetition ==
+GSM -> Charger: Write CDR_COMMAND(0x01)
+return error code
+GSM <<- Charger: Notify CDR_STATUS(//nnnnnnnn-1//?)
+GSM -> Charger: Read data from CDR_RECORD
+return data
+== End==
+GSM -> Charger: Write CDR_COMMAND(0x01)
+return error code
+GSM <<- Charger: Notify CDR_STATUS(//00000000//?)
+@enduml
