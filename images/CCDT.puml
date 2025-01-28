@@ -28,5 +28,5 @@ loop until //nnnnnnnn// == 0
   GSM <<- Charger: Notify CCDT_STATUS(//nnnnnnnn--//)
 end
 == Finish ==
-GSM ->  Charger: Disable notifications for CCDT_STATUS...
+GSM ->  Charger: Disable notifications for CCDT_STATUS
 @enduml
