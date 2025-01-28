@@ -1870,8 +1870,6 @@ The next table lists the ''CDR_COMMAND operation id''s.
 |
 |}
 
-These operations have no additional configuration data that is read or written. 
-
 ==== CDR_STATUS status ====
 
 Possible ''CDR_STATUS status'' values are in the next table.
@@ -1996,7 +1994,7 @@ these characteristics are send under the Generic (C1) service instead of the CCD
 | √
 |
 |
-|
+| HEX
 |-
 | 0x0024
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c7'''
@@ -2020,7 +2018,118 @@ these characteristics are send under the Generic (C1) service instead of the CCD
 
 CCDT_COMMAND, CCDT_STATUS and CCDT_DATA work together to load XXX records from the device. For each record to read, the client writes a CCDT_COMMAND to read the next, waits for the correct CCDT_STATUS and then reads the next record using CCDT_DATA.
 
-TBD
+==== CCDT_COMMAND operation ids ====
+
+The next table lists the ''CCDT_COMMAND operation id''s.
+
+<a name="table-57"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | ''CCDT_COMMAND operation ids'''
+|-
+! Operation Id !! Description
+|-
+| 0x01
+| Read next record? Probably also means that the previous record read from CCDT_RECORD can be deleted from the Server.
+|-
+| others?
+|
+|}
+
+==== CCDT_STATUS status ====
+
+Possible ''CCDT_STATUS status'' values are in the next table.
+
+
+<a name="table-58"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CCDT_STATUS status codes'''
+|-
+! Status Code !! Description
+|-
+| 0x''nnnnnnnn'' 
+| ''nnnnnnnn'' is an uint32 with the number of records still to read
+|}
+
+==== CCDT_RECORD operation (0xC4) ====
+
+Returns 16 bytes related to a charging session. The 16 bytes are structured as follows.
+
+<a name="table-59"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CDR_RECORD data format overview'''
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 |-
+|colspan="4"| timeStamp
+|colspan="4"| unknown1
+| unknown2
+| unknown3
+| unknown4
+| totalChargingCurrent 
+|colspan="2"| unknown5
+|colspan="2"| crc16
+|}
+
+<br>
+
+<a name="table-60"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CCDT_RECORD data format detail'''
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 4
+| timestamp
+| uint32
+| Timestamp of the record. seems to almost always be a multiple of a quarter.
+|-
+| 4
+| 4
+| unknown1
+| uint32
+| monotonously increments. Wh since installation of charger?
+|-
+| 8
+| 1
+| unknown2
+| byte
+| ?
+|-
+| 9
+| 1
+| unknown3
+| byte
+| seems to be 0x1d or 0x00. Some kind of state?
+|-
+| 10
+| 1
+| unknown4
+| uint32
+| seems to be 0x4A, 0x49 or  0x41. Some kind of state?
+|-
+| 11
+| 1
+| totalChargingCurrent
+| byte
+| 0x20 during max charging of 32A. So: total charging current (L1 + L2 + L3) in A?
+|-
+| 12
+| 1
+| unknown5
+| uint16
+| Always 0x00. RFU?
+|-
+| 14
+| 2
+| crc16
+| uint16
+| CRC-16/MODBUS over previous 30 bytes
+|}
+
 
 === Firmware characteristics ===
 
