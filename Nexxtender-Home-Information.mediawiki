@@ -2016,7 +2016,7 @@ these characteristics are send under the Generic (C1) service instead of the CCD
 |}
 
 CCDT_COMMAND, CCDT_STATUS and CCDT_RECORD work together to load transaction records from the device. 
-The scenario is very similar to the one for [[Nexxtender Home Information#cdr_characteristics|CDR characteristics]].
+The scenario is very similar to the one for [[Nexxtender Home Information#cdr-characteristics|CDR characteristics]].
 The scenario is:
 
 <a name="illustration-18"></a>
