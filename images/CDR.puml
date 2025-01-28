@@ -10,7 +10,7 @@ participant "<$mobile>\nClient" as GSM
 participant "<$charging_station>\nServer" as Charger
 autonumber
 == Initiation ==
-GSM ->  Charger: Enable notifications for CDR_STATUS...
+GSM ->  Charger: Enable notifications for CDR_STATUS
 GSM -> Charger: Read data from CDR_STATUS
 autonumber stop
 return //nnnnnnnn--//
