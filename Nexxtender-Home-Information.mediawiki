@@ -851,16 +851,26 @@ Possible Event'' status'' values are in the next table.
 
 ===== Event list operation =====
 
-This operation starts the procedure for obtaining the event list. The procedure is as follows:
+GENERIC_COMMAND, GENERIC_STATUS and GENERIC_DATA work together to load event records from the device. 
+The scenario is:
 
-# Client writes GENERIC_COMMAND(Event:NEXT).
-# Client is notified of a GENERIC_STATUS change, containing the, ''remaining events''.
-# If the number of ''remaining events'' is 0, the procedure is complete. Client writes GENERIC_COMMAND(Event:UPDATE_STATUS).
-# If the number of ''remaining events'' is not 0, the client reads GENERIC_DATA and gets the data of the next event.
-# Repeat top level step 2.
+<a name="illustration-20"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CDR scenario'''
+|-
+| [[images/Events.svg]]
+|}
+
+# Client enables GENERIC_STATUS notifications.
+# Client writes the GENERIC_COMMAND(Event:UPDATE_STATUS(0x1002)) for the first record. 
+# Client is notified of a GENERIC_STATUS change, containing the new status, indicating 0x10''nn--'', with ''nn'' the number of GENERIC_DATA records available. If ''nn'' > 0, the scenario continues at point 4. Otherwise it is complete.
+# Client reads the GENERIC_DATA obtaining the data of the record
+# Client writes the GENERIC_COMMAND(Event:NEXT(0x1001)) for the next record. 
+# Client is notified of a GENERIC_STATUS change, containing the new status, indicating 0x10''nn--'', with ''nn'' the number of GENERIC_DATA records available. If ''nn'' > 0, the scenario continues at point 4. Otherwise it is complete.
+# Client disables GENERIC_STATUS notifications.
 
 <sup><a name="cite_ref-8-0"></a>[<a href="#cite_question-2">q2</a>]</sup>
-
 
 ==== Metric operations ====
 
@@ -2019,7 +2029,7 @@ CCDT_COMMAND, CCDT_STATUS and CCDT_RECORD work together to load transaction reco
 The scenario is very similar to the one for [[Nexxtender Home Information#cdr-characteristics|CDR characteristics]].
 The scenario is:
 
-<a name="illustration-18"></a>
+<a name="illustration-19"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
 |+ align="bottom" | '''CDR scenario'''
