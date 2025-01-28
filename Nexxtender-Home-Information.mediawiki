@@ -2024,7 +2024,7 @@ The scenario is:
 |-
 |+ align="bottom" | '''CDR scenario'''
 |-
-| [[images/CDR.svg]]
+| [[images/CCDT.svg]]
 |}
 
 # Client enables CCDT_STATUS notifications.
