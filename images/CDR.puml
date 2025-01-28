@@ -10,8 +10,11 @@ participant "<$mobile>\nClient" as GSM
 participant "<$charging_station>\nServer" as Charger
 autonumber
 == Initiation ==
-...Enable notifications for CDR_STATUS...
-GSM <<- Charger: Notify CDR_STATUS(//nnnnnnnn--//)
+GSM ->  Charger: Enable notifications for CDR_STATUS...
+GSM -> Charger: Read data from CDR_STATUS
+autonumber stop
+return //nnnnnnnn--//
+  autonumber resume
 == Body ==
 loop until //nnnnnnnn// == 0 
   GSM -> Charger: Read data from CDR_RECORD
@@ -25,5 +28,5 @@ loop until //nnnnnnnn// == 0
   GSM <<- Charger: Notify CDR_STATUS(//nnnnnnnn--//)
 end
 == Finish ==
-...Disable notifications for CDR_STATUS...
+GSM ->  Charger: Disable notifications for CDR_STATUS...
 @enduml
