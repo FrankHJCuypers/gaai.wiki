@@ -2,7 +2,7 @@
 
 This document is an effort to describe the Nexxtender ecosystem. 
 
-* Section [[Nexxtender Home Information#ecosystem-overview|Ecosystem Overview]] gives an high level overview of the ecosystem.
+* Section [[Nexxtender Home Information#ecosystem-overview|Ecosystem Overfview]] gives an high level overview of the ecosystem.
 * Section [[Nexxtender Home Information#ble-services-overview|BLE services overview]] details the BLE services provided by the Nexxtender Home Charger to the Nexxtmove app.
 
 === Acronyms and Definitions ===
@@ -2059,7 +2059,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 <a name="table-59"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | '''CDR_RECORD data format overview'''
+|+ align="bottom" | '''CCDT_RECORD data format overview'''
 |-
 ! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 |-
 |colspan="4"| timeStamp
