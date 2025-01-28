@@ -1846,12 +1846,15 @@ CDR scenario:
 | [[images/CDR.svg]]
 |}
 
-The scenario starts as soon as notifications for CDR_STATUS are enabled.
+The scenario starts by enabling CDR_STATUS notifications.
 
 # Client is notified of a CDR_STATUS change, containing the new status, indicating ''nnnnnnnn'', the number of CDR records available.
 # Client reads the CDR_RECORD
 # Client writes CDR_COMMAND(0x01) for the next record
-# Client is notified of a CDR_STATUS change, containing the new status, indicating ''nnnnnnnn--'', the new number of CDR records available. If ''nnnnnnnn'' > 0, the scenario continues at point 2. Otherwise it is complete.
+# Client is notified of a CDR_STATUS change, containing the new status, indicating ''nnnnnnnn--'', the new number of CDR records available. If ''nnnnnnnn'' > 0, the scenario continues at point 2. Otherwise it is complete and notifications for CDR_STATUS can be disabled.
+
+Note that probably each record read is removed from Nexxtender Home in point 3. 
+So if you still need to sync with Nexxtmove.me, you should not perform above scenario with another app.
 
 ==== CDR_COMMAND operation ids ====
 
