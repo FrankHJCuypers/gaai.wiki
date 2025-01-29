@@ -879,9 +879,9 @@ Returns 20 bytes related to an event. The 20 bytes are structured as follows.
 <a name="table-61"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | '''CDR_RECORD data format overview'''
+|+ align="bottom" | '''GENERIC_DATA data format overview'''
 |-
-! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17 !! 18 
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17 !! 18 !! 19
 |-
 |colspan="4"| eventTime
 | unknown1
@@ -909,20 +909,38 @@ Returns 20 bytes related to an event. The 20 bytes are structured as follows.
 | Time of the event
 |-
 | 4
-| 4
+| 1
 | unknown1
-| uint32
-| In a small sample I observed the values 02010102 and 06010801. Could be 4 status flags
+| byte
+| In a small sample I observed the values 02 and 06. Could be 4 status flags
+|-
+| 5
+| 1
+| unknown2
+| byte
+| In a small sample I only observed the value 01. Status flag?
+|-
+| 6
+| 1
+| unknown3
+| byte
+| In a small sample I observed the values 01 and 08. Status flag?
+|-
+| 7
+| 1
+| unknown4
+| byte
+| In a small sample I observed the values 02 and 01. Status flag?
 |-
 | 8
 | 4
-| unknown2
+| unknown5
 | uint32
 | In a small sample I observed the values 00000000 and 00030000. Could be a status flag
 |-
 | 12
 | 6
-| unknown3
+| unknown6
 | ?
 | In a small sample I only observed the values 000000000000. RFU?
 |-
