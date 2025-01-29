@@ -872,6 +872,67 @@ The scenario is:
 
 <sup><a name="cite_ref-8-0"></a>[<a href="#cite_question-2">q2</a>]</sup>
 
+===== GENERIC_DATA operation (DF) =====
+
+Returns 20 bytes related to an event. The 20 bytes are structured as follows.
+
+<a name="table-61"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''CDR_RECORD data format overview'''
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17 !! 18 
+|-
+|colspan="4"| eventTime
+| unknown1
+| unknown2
+| unknown3
+| unknown4
+|colspan="4"| unknown5
+|colspan="6"| unknown6
+|colspan="2"| crc16
+|}
+
+<br>
+
+<a name="table-62"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''GENERIC_DATA data format detail'''
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 4
+| eventTime
+| uint32
+| Time of the event
+|-
+| 4
+| 4
+| unknown1
+| uint32
+| In a small sample I observed the values 02010102 and 06010801. Could be 4 status flags
+|-
+| 8
+| 4
+| unknown2
+| uint32
+| In a small sample I observed the values 00000000 and 00030000. Could be a status flag
+|-
+| 12
+| 6
+| unknown3
+| ?
+| In a small sample I only observed the values 000000000000. RFU?
+|-
+| 18
+| 2
+| crc16
+| uint16
+| CRC-16/MODBUS over previous 18 bytes
+|}
+
 ==== Metric operations ====
 
 <sup><a name="cite_ref-9-0"></a>[<a href="#cite_question-3">q3</a>]</sup>
