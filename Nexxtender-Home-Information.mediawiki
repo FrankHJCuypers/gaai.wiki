@@ -951,6 +951,57 @@ Returns 20 bytes related to an event. The 20 bytes are structured as follows.
 | CRC-16/MODBUS over previous 18 bytes
 |}
 
+The following table shows the coding for the ''eventType'' field. 
+
+
+<a name="table-62"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''eventType coding'''
+|-
+! Value !! ASCII !! Name !! Description
+|-
+| ?
+| ?
+| CHARGE_STOP
+|
+|-
+| ?
+| ?
+| CHARGE_START
+|
+|-
+| ?
+| ?
+| CHARGING
+|
+|-
+| ?
+| ?
+| AUTHORIZED
+|
+|-
+| ?
+| ?
+| PLUGIN
+|
+|-
+| ?
+| ?
+| UNPLUGGED
+|
+|-
+| ?
+| ?
+| CONFIG_UPDATED
+|
+|-
+| x
+| x
+| UNKNOWN
+|
+|}
+
 ==== Metric operations ====
 
 <sup><a name="cite_ref-9-0"></a>[<a href="#cite_question-3">q3</a>]</sup>
