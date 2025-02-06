@@ -27,7 +27,7 @@ you must configure your mobile phone to take a log of some traffic and then tran
 
 Proceed as follows:
 
-* [https://developer.android.com/studio/debug/dev-options Enable Developer mode on Android](https://developer.android.com/studio/debug/dev-options).   Instead of ''USB debugging'', you can also enable ''Wireless debugging'', see [https://developer.android.com/tools/adb Android Debug Bridge (adb)].
+* [https://developer.android.com/studio/debug/dev-options Enable Developer mode on Android].   Instead of ''USB debugging'', you can also enable ''Wireless debugging'', see [https://developer.android.com/tools/adb Android Debug Bridge (adb)].
 * Capturing a BLE log and analyze it with WireShark:
 ** On Android:
 *** goto Settings->Developer Options and enable *Enable Bluetooth HCI snoop log*
