@@ -182,7 +182,7 @@ The major and minor number in the Apple iBeacon advertisement packet (see table 
 
 === PIN calculation ===
 
-PIN calculation is explained in the private Github project [[Nexxtender Home Information#anchor-gaaipin|[7]]].
+PIN calculation is explained in the private Github project [[Nexxtender Home Information#anchor-gaaipin|[14]]].
 
 == Advertisement and scanning ==
 
