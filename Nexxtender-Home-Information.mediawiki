@@ -87,7 +87,6 @@ This document is an effort to describe the Nexxtender ecosystem.
 <li><a name="anchor-4"></a>Nexxtmove app, https://play.google.com/store/apps/details?id=com.powerdale.nexxtender&hl=en</li>
 <li><a name="anchor-5"></a>Nexxtender Installer app, https://play.google.com/store/apps/details?id=com.powerdale.homeinstaller&hl=en</li>
 <li>''Powerdale EV chargers faillissement -&gt; mydiego.lu'', https://gathering.tweakers.net/forum/list_messages/2206384 </li>
-<li><a name="anchor-8"></a>''Nexxtender Home – PIN Information'', Frank HJ Cuypers, https://drive.google.com/file/d/1CkAY_esAXwUK8J0XjkDcBjAfK-ky6joN/view?usp=drive_link </li>
 <li><a name="anchor-9"></a>''Bluetooth Low Energy Fundamentals, Advertisement packet'', https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/advertisement-packet/ </li>
 <li><a name="anchor-10"></a>''Assigned Numbers'', Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/Assigned_Numbers.pdf?v=1728653222807 </li>
 <li><a name="anchor-11"></a>''iBeacon packets'', https://support.kontakt.io/hc/en-gb/articles/4413251561106-iBeacon-packets </li>
@@ -181,6 +180,7 @@ The major and minor number in the Apple iBeacon advertisement packet (see table 
 
 === PIN calculation ===
 
+PIN calculation is explained in Github project
 See document [[Nexxtender Home Information#anchor-8|[7]]].
 
 == Advertisement and scanning ==
