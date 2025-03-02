@@ -374,7 +374,7 @@ except for the last byte that is 0xC0.
 
 == BLE services overview ==
 
-This section describes the BLE GATT Services and Characteristics supported by the Nexxtender Home. See [1] and [2] for more info on terminology. 
+This section describes the BLE GATT Services and Characteristics supported by the Nexxtender Home.  
 
 * Section [[Nexxtender Home Information#general-information|General information]] provides some general information.
 * Section [[Nexxtender Home Information#services|Services]] gives an overview of the supported services.
