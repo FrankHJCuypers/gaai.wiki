@@ -30,10 +30,13 @@ Proceed as follows:
 * [https://developer.android.com/studio/debug/dev-options Enable Developer mode on Android].   Instead of ''USB debugging'', you can also enable ''Wireless debugging'', see [https://developer.android.com/tools/adb Android Debug Bridge (adb)].
 * Capturing a BLE log and analyze it with WireShark:
 ** On Android:
+*** Clear the ''Nexxtmove'' BLE GATT cache to make sure the BLE log contains the mapping between GATT UIDs and handles (see [[Analyzing Bluetooth Low Energy Traffic#GATT_UIDs_and_Handles|GATT UIDs and Handles]]). According to [https://squareup.com/help/ca/en/article/6828-clear-your-android-device-s-bluetooth-cache#:~:text=Go%20to%20the%20Settings%20on,Cache%20and%20exit%20your%20Settings Clear Your Android Device’s Bluetooth Cache], this can be done in one of the following ways:
+**** Unpair ''Nexxtmove'' from the the Nexxtender Home. Then pair them again with the Nexxtender Home pin.
+**** Clear the cache from the Bluetooth app. This is no longer possible since Android 14.
 *** goto Settings->Developer Options and enable *Enable Bluetooth HCI snoop log*
 *** Disable and enable bluetooth. If you forget this, then the BLE log will only contain truncated ATT messages.
-*** Run Gaai and perform some bluetooth actions.
-*** Close Gaai
+*** Run the ''Nexxtmove'' app and perform the operations for which you want a bluetooth log.
+*** Close ''Nexxtmove''
 ** On PC:
 *** run <code>> adb bugreport zipFileName</code>. This will download a <code>zipFileName.zip</code> in the current directory. If <code>> adb devices</code> returns more then one device, then for adb commands that target a device, you must specify the device with -s, like in <code>> adb -s 192.168.0.196:37473 bugreport zipFileName</code>.
 *** Extract <code>FS\data\misc\bluetooth\logs\btsnoop_hci.log</code> from the zip file.
