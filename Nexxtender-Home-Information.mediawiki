@@ -1682,7 +1682,7 @@ In Config_CBOR, a CBOR coding is used. The top level is a CBOR Map containing 2 
 
 In addition, a CRC-16/MODBUS crc is computed over the complete CBOR coded message and appended to it.
 
-The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
+The keys ''iEvseMin'' and ''iCapacity'' are new compared to the Config_1_1 format.
 
 
 <a name="table-34"></a>
@@ -1811,6 +1811,8 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 ''iLevel1'' <= ''iCapacity'' <= ''iMax''.
 You can set this to a lower value if you have a peak tariff contract.
 In Config_CBOR format it is not needed to use ''iMax'' (''maxGrid'') for that purpose.
+[[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] and [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]]
+behave as if ''iCapacity'' is set to ''maxGrid''.
 |}
 
 
