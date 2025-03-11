@@ -1405,7 +1405,7 @@ You can set this to a lower value if you have a peak tariff contract.
 | 1
 | mode
 | uint8
-| The default charging mode. Codes ECO_PRIVATE, MAX_PRIVATE, ECO_OPEN, MAX_OPEN according to table [[Nexxtender Home Information#table-30|mode coding]]
+| The default charging mode. Codes ECO_PRIVATE, MAX_PRIVATE, ECO_OPEN, MAX_OPEN according to table [[Nexxtender Home Information#table-30|mode coding]].
 |-
 | 2
 | 1
@@ -1807,7 +1807,10 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 19
 | iCapacity
-| Peak grid consumption limit<sup><a name="cite_ref-14-0"></a>[<a href="#cite_question-7">q7</a>]</sup>
+| Peak grid consumption limit<sup><a name="cite_ref-14-0"></a>[<a href="#cite_question-7">q7</a>]</sup>.
+''iLevel1'' <= ''iCapacity'' <= ''iMax''.
+You can set this to a lower value if you have a peak tariff contract.
+In Config_CBOR format it is not needed to use ''iMax'' (''maxGrid'') for that purpose.
 |}
 
 
