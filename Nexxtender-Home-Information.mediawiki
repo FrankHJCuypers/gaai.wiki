@@ -1395,7 +1395,11 @@ In Config_1_0, 13 configuration bytes are exchanged.
 | 1
 | maxGrid
 | uint8
-| Maximum allowed grid consumption limit in A. Set this to a lower value if you have a peak tariff contract
+| Maximum allowed grid consumption limit in A. 
+Set this equal or smaller to the total A values of the main grid fuses. 
+If it is 3 * 16A, set it to 48A. If it is 1 * 50A, set it to 50A.
+The ''Nexxtender Home'' will make sure that total grid consumption will remain less than the specified value.
+You can set this to a lower value if you have a peak tariff contract.
 |-
 | 1
 | 1
@@ -1407,7 +1411,8 @@ In Config_1_0, 13 configuration bytes are exchanged.
 | 1
 | safe
 | uint8
-| Minimum charging speed in A for the device. Certified chargers are required to provide a minimum of 6A.
+| Minimum charging speed in A for the device. 
+Certified chargers are required to provide a minimum of 6A, so the normal ''safe'' value is 6A.
 |-
 | 3
 | 2
@@ -1555,7 +1560,8 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 | 1
 | maxDevice
 | uint8
-| Maximum allowed charging speed in A for the device.
+| Maximum allowed charging speed in A for the EV device.
+''safe'' <= ''maxDevice'' <= ''maxGrid''.
 |-
 | 2
 | 1
@@ -1736,7 +1742,7 @@ The keys iEvseMin and iCapacity are new compared to the Config_1_1 format.
 |
 | 6
 | iEvseMin
-| minDevice<sup><a name="cite_ref-13-0"></a>[<a href="#cite_question-6">q6</a>]</sup>
+| Not used<sup><a name="cite_ref-13-0"></a>[<a href="#cite_question-6">q6</a>]</sup>
 |-
 |
 | 7
