@@ -89,6 +89,7 @@ In the BLE protocol between client and server, only handles are used, not UUIDs.
 Protocol analyzers like Wireshark are normally able to map handles to UUIDs and show these in the GUI, 
 but only if the GATT table synchronization between client and server was also part of the log; 
 in most cases it is not because it was cached. 
+If you want Wireshark  to correctly display the UUIDs and not just handles, you must clear the cache.
 
 The GATT table is static, unless the server firmware changes. 
 The table below gives the mapping of handles to UUIDs.
