@@ -2813,7 +2813,7 @@ Returns 18 bytes related to the advanced charging data. The 18 bytes are structu
 | 2
 | iAvailable
 | int16
-| Available capacity in A
+| Available current in A
 |-
 | 6
 | 4
