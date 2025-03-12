@@ -38,6 +38,12 @@ This document is an effort to describe the Nexxtender ecosystem.
 | [https://www.mydiego.lu/en Diego]
 | Diego has taken over the nexxtmove.me web site and the Nexxtmove apps from Powerdale
 |-
+| EV
+| Electric Vehicle 
+|-
+| EVSE
+| Electric Vehicle Supply Equipment (the charging station)
+|-
 | [https://bluetoothle.wiki/gatt GATT]
 | Generic Attributes
 |-
