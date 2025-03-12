@@ -1526,7 +1526,8 @@ The following table shows the coding for the ''mode'' field. b0 codes if chargin
 
 ===== Config_1_1 format =====
 
-In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and networkType are new compared to the Config_1_0 format.
+In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and networkType are new compared to the 
+[[Nexxtender Home Information#config_1_0-format|Config_1_0 format]].
 
 
 <a name="table-31"></a>
@@ -1688,7 +1689,7 @@ In Config_CBOR, a CBOR coding is used. The top level is a CBOR Map containing 2 
 
 In addition, a CRC-16/MODBUS crc is computed over the complete CBOR coded message and appended to it.
 
-The keys ''iEvseMin'' and ''iCapacity'' are new compared to the Config_1_1 format.
+The keys ''iEvseMin'' and ''iCapacity'' are new compared to the [[Nexxtender Home Information#config_1_1-format|Config_1_1 format]].
 
 
 <a name="table-34"></a>
@@ -1813,7 +1814,7 @@ The keys ''iEvseMin'' and ''iCapacity'' are new compared to the Config_1_1 forma
 |
 | 19
 | iCapacity
-| Peak grid consumption limit<sup><a name="cite_ref-14-0"></a>[<a href="#cite_question-7">q7</a>]</sup>.
+| Peak grid current limit<sup><a name="cite_ref-14-0"></a>[<a href="#cite_question-7">q7</a>]</sup>.
 ''iLevel1'' <= ''iCapacity'' <= ''iMax''.
 You can set this to a lower value if you have a peak tariff contract.
 In Config_CBOR format it is not needed to use ''iMax'' (''maxGrid'') for that purpose.
@@ -3035,7 +3036,7 @@ Experience shows that there is a notification approximatly every 5 seconds.
 <li><b><a name="cite_question-4"></a><a href="#cite_ref-10-0">^</a> </b> To be confirmed</li>
 <li><b><a name="cite_question-5"></a><a href="#cite_ref-11-0">^</a> </b> Do we need to wait for a notification on GENERIC_STATUS with a status code?</li>
 <li><b><a name="cite_question-6"></a><a href="#cite_ref-13-0">^</a> </b> Nexxtender home stores it in Config_CBOR.minDevice, but does not use it. It is also unclear what the difference with iLevel1 would be.</li>
-<li><b><a name="cite_question-7"></a><a href="#cite_ref-14-0">^</a> </b> What is this? Is it the maximum value of Igrid? During what; the latest charging session?</li>
+<li><b><a name="cite_question-7"></a><a href="#cite_ref-14-0">^</a> </b> Is this for 1 phase or all phases together?</li>
 <li><b><a name="cite_question-8"></a><a href="#cite_ref-15-0">^</a> </b> When is a device generic? And what is the difference since both Generic and CDR use the same GATT characteristic?</li>
 <li><b><a name="cite_question-9"></a><a href="#cite_ref-16-0">a</a> <a href="#cite_ref-17-0">b</a> <a href="#cite_ref-18-0">b</a></b> When is a device generic?</li>
 <li><b><a name="cite_question-10"></a><a href="#cite_ref-19-0">^</a> </b> What is exact definition?</li>
