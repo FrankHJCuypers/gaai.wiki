@@ -2237,7 +2237,8 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 |-
 |+ align="bottom" | '''CCDT_RECORD data format overview'''
 |-
-! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 |-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 
+|-
 |colspan="4"| timeStamp
 |colspan="4"| unknown1
 | unknown2
