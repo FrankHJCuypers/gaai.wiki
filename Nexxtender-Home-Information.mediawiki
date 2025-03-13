@@ -919,7 +919,7 @@ Returns 20 bytes related to an event. The 20 bytes are structured as follows.
 | 1
 | unknown1
 | byte
-| In a small sample I observed the values 02 and 06. Could be 4 status flags
+| In a small sample I observed the values 02 and 06
 |-
 | 5
 | 1
