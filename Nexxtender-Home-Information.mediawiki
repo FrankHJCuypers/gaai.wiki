@@ -2244,7 +2244,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | unknown3
 | unknown4
 | totalChargingCurrent 
-|colspan="2"| unknown5
+| unknown5
 |colspan="2"| crc16
 |}
 
