@@ -2244,7 +2244,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | unknown3
 | unknown4
 | totalChargingCurrent 
-| unknown5
+|colspan="2"| unknown5
 |colspan="2"| crc16
 |}
 
@@ -2294,7 +2294,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | 0x20 during max charging of 32A. So: total charging current (L1 + L2 + L3) in A?
 |-
 | 12
-| 1
+| 2
 | unknown5
 | uint16
 | Always 0x00. RFU?
