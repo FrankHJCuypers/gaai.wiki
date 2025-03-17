@@ -961,7 +961,7 @@ Returns 20 bytes related to an event. The 20 bytes are structured as follows.
 The following table shows the coding for the ''eventType'' field. 
 
 
-<a name="table-62"></a>
+<a name="table-63"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
 |+ align="bottom" | '''eventType coding'''
@@ -2305,13 +2305,13 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | 2
 | quarterEnergy
 | uint16
-| Total amount of energy in Wh since the start of the current quarter
+| Total amount of energy in Wh since the start of the current quarter.
 |-
 | 10
 | 1
-| unknown4
-| uint32
-| seems to be 0x4A, 0x49 or  0x41. Some kind of state?
+| eventType
+| byte
+| The type of the event according to table [[Nexxtender Home Information#table-44|event type coding]]
 |-
 | 11
 | 1
@@ -2330,6 +2330,34 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | crc16
 | uint16
 | CRC-16/MODBUS over previous 30 bytes
+|}
+
+<a name="table-64"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''event type coding'''
+|-
+! Value !! ASCII !! Name !! Description
+|-
+| 0x42
+| B
+| CHARGE_START
+| Charging has started
+|-
+| 0x49
+| I
+| CHARGE_STOP
+| Charging has stopped
+|-
+| 0x4A
+| J
+| CHARGING
+| Still charging. During charging, a CCDT CHARGING event is generated every multiple of a quarter (hh:00, hh:15, hh:30, hh:45).
+|-
+| 0x60
+| `
+| ?
+|
 |}
 
 
