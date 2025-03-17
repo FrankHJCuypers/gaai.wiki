@@ -2334,15 +2334,15 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 |-
 | 12
 | 1
-| L1
+| L2
 | byte
 | Car phase L2 current in A
 |-
 | 13
 | 1
-| L1
+| L3
 | byte
-| Car phase L2 current in A
+| Car phase L3 current in A
 |-
 | 14
 | 2
