@@ -1139,9 +1139,6 @@ This operation starts the procedure for adding a badge to the whitelist of the N
 The whitelist is the list of badges allowed in Private mode.
 The new badge will always load in the default charging mode; i.e. ECO or MAX as set in the ''Mode'' field from section [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]].
 
-At least for older Nexxtender Home firmware versions (like 2.53.2), this does not seem to work. 
-Regardless of the Default charging settings, the newly added badge will always load in MAX mode.
-
 The procedure is as follows:
 
 <a name="illustration-21"></a>
@@ -1152,7 +1149,7 @@ The procedure is as follows:
 | [[images/BadgeAddDefault.svg]]
 |}
 
-# Client writes GENERIC_COMMAND(Badge:Add badge in default charging mode).
+# Client writes GENERIC_COMMAND(Badge:Add badge in default charging mode (0x3001)).
 # Client is notified of a GENERIC_STATUS change, containing the new status code Badge:WAIT_ADD(0x3001), indicating that the Nexxtender Home is waiting for the new badge to be presented by the user. After the badge is presented, the Client is notified with a GENERIC_STATUS change.
 # If the returned status Badge:ADDED (0x3008), the new badge is successfully added, 
 # and the client reads GENERIC_DATA and gets the UID data of the new badge.
@@ -1215,6 +1212,9 @@ The ISO/IEC 14443-3 UID of the added badge is returned in step 4, preceded with 
 
 
 The 7-byte version is in use on my Nexxtender Home. I don’t know if the 4-byte or 10-byte format is accepted.
+
+Note that at least for older Nexxtender Home firmware versions (like 2.53.2), this scenario does not seem to work. 
+Regardless of the Default charging settings, the newly added badge will always load in MAX mode.
 
 ===== Add badge in MAX charging mode operation =====
 
