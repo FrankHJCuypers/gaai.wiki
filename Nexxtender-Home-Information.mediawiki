@@ -1120,7 +1120,7 @@ Possible Badge'' status'' values are in the next table.
 | NEXT
 |-
 | 0x3007
-| FINISCH
+| FINISH
 |-
 | 0x3008
 | ADDED
@@ -1235,10 +1235,18 @@ This operation starts the procedure for deleting a badge from the badge whitelis
 
 The procedure is as follows:
 
-# Client writes GENERIC_COMMAND(Delete badge)
-# Client is notified of a GENERIC_STATUS change, containing the Badge:WAIT_DELETE status.
+<a name="illustration-23"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Delete Badge operation'''
+|-
+| [[images/BadgeDelete.svg]]
+|}
+
+# Client writes GENERIC_COMMAND(Delete badge (0x3004))
+# Client is notified of a GENERIC_STATUS change, containing the Badge:WAIT_DELETE (0x3004) status.
 # The client writes a GENERIC_DATA with the identification of the badge that must be deleted. The format of the identification equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]].
-#<sup><a name="cite_ref-11-0"></a>[<a href="#cite_question-5">q5</a>]</sup>
+# Client is notified of a GENERIC_STATUS change, containing the Badge:FINISH (0x3004) status, indicating that the badge was successfully deleted. <sup><a name="cite_ref-11-0"></a>[<a href="#cite_question-5">q5</a>]</sup>
 
 ===== Badge list operation =====
 
@@ -3052,7 +3060,7 @@ Experience shows that there is a notification approximatly every 5 seconds.
 <li><b><a name="cite_question-2"></a><a href="#cite_ref-8-0">^</a> </b> Can this be confirmed?</li>
 <li><b><a name="cite_question-3"></a><a href="#cite_ref-9-0">^</a> </b> Which metrics?</li>
 <li><b><a name="cite_question-4"></a><a href="#cite_ref-10-0">^</a> </b> To be confirmed</li>
-<li><b><a name="cite_question-5"></a><a href="#cite_ref-11-0">^</a> </b> Do we need to wait for a notification on GENERIC_STATUS with a status code?</li>
+<li><b><a name="cite_question-5"></a><a href="#cite_ref-11-0">^</a> </b> Are we sure of this? Do we need to wait for a notification on GENERIC_STATUS with a status code?</li>
 <li><b><a name="cite_question-6"></a><a href="#cite_ref-13-0">^</a> </b> Nexxtender home stores it in Config_CBOR.minDevice, but does not use it. It is also unclear what the difference with iLevel1 would be.</li>
 <li><b><a name="cite_question-7"></a><a href="#cite_ref-14-0">^</a> </b> Is this for 1 phase or all phases together?</li>
 <li><b><a name="cite_question-8"></a><a href="#cite_ref-15-0">^</a> </b> When is a device generic? And what is the difference since both Generic and CDR use the same GATT characteristic?</li>
