@@ -1220,8 +1220,15 @@ Regardless of the Default charging settings, the newly added badge will always l
 
 This operation starts the procedure for adding a badge to the Nexxtender Home. The new badge will always load in the MAX charging mode, independently of the default charging mode.
 
-The procedure is exactly the same as for [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]], except that command Badge:''Add badge in default charging mode'' is replaced with Badge:''Add badge in MAX charging mode''. Also the status code Badge:WAIT_ADD (0x3001) is expected to be changed into Badge:WAIT_ADD (0x3002).
+The procedure is exactly the same as for [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]], except that command Badge:''Add badge in default charging mode (0x3001)'' is replaced with Badge:''Add badge in MAX charging mode (0x3002)''. Also the status code Badge:WAIT_ADD (0x3002) is expected instead of Badge:WAIT_ADD (0x3001).
 
+<a name="illustration-22"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Add badge in MAX charging mode operation'''
+|-
+| [[images/BadgeAddMax.svg]]
+|}
 ===== Delete Badge operation =====
 
 This operation starts the procedure for deleting a badge from the badge whitelist of the Nexxtender Home.
