@@ -2273,9 +2273,8 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 |-
 |colspan="4"| timeStamp
 |colspan="4"| eventEnergy
-| unknown2
+|colspan="2"| quarterEnergy
 | unknown3
-| unknown4
 | totalChargingCurrent 
 |colspan="2"| unknown5
 |colspan="2"| crc16
@@ -2303,16 +2302,10 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | Total amount of energy in Wh since the installation of the charger, at the moment of the event.
 |-
 | 8
-| 1
-| unknown2
-| byte
-| ?
-|-
-| 9
-| 1
-| unknown3
-| byte
-| seems to be 0x1d or 0x00. Some kind of state?
+| 2
+| quarterEnergy
+| uint16
+| Total amount of energy in Wh since the start of the current quarter
 |-
 | 10
 | 1
