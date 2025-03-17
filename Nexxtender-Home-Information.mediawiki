@@ -816,8 +816,7 @@ Possible ''Loader status'' values are in the next table.
 
 ==== Event operations ====
 
-Does this deal with BLE events different from charging events from [[Nexxtender Home Information#cdr-characteristics|CDR characteristics]]?
-<sup><a name="cite_ref-7-0"></a>[<a href="#cite_question-1">q1</a>]</sup>
+This deals with BLE events different from charging events from [[Nexxtender Home Information#ccdt-characteristics|CCDT characteristics]].
 
 ===== Event operation ids =====
 
@@ -2355,7 +2354,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 <a name="table-64"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | '''event type coding'''
+|+ align="bottom" | '''Event type coding'''
 |-
 ! Value !! ASCII !! Name !! Description
 |-
