@@ -2090,12 +2090,12 @@ Returns 32 bytes related to a charging session. The 32 bytes are structured as f
 ! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17 !! 18 !! 19 !! 20 !! 21 !! 22 !! 23 !! 24 !! 25 !! 26 !! 27 !! 28 !! 29 !! 30 !! 31
 |-
 |colspan="4"| unknown1
-|colspan="4"| SessionStartTime
-|colspan="4"| SessionStartEnergy
+|colspan="4"| sessionStartTime
+|colspan="4"| sessionStartEnergy
 |colspan="4"| unknown2
 |colspan="4"| unknown3
-|colspan="4"| Session stop time
-|colspan="4"| Session stop kWh
+|colspan="4"| sessionStopTime
+|colspan="4"| sessionStopEnergy
 |colspan="2"| unknown4
 |colspan="2"| crc16
 |}
@@ -2117,13 +2117,13 @@ Returns 32 bytes related to a charging session. The 32 bytes are structured as f
 |-
 | 4
 | 4
-| SessionStartTime
+| sessionStartTime
 | uint32
 | Charging session start time
 |-
 | 8
 | 4
-| SessionStartEnergy
+| sessionStartEnergy
 | uint32
 | Total amount of energy in Wh since the installation of the charger, at the moment charging starts.
 |-
@@ -2141,13 +2141,13 @@ Returns 32 bytes related to a charging session. The 32 bytes are structured as f
 |-
 | 20
 | 4
-| SessionStopTime
+| sessionStopTime
 | uint32
 | Charging session stop time
 |-
 | 24
 | 4
-| SessionStopEnergy
+| sessionStopEnergy
 | uint32
 | Total amount of energy in Wh since the installation of the charger, at the moment charging stops.
 SessionStopEnergy-SessionStartEnergy is the amount of energy in Wh consumed in this charging session.
@@ -2272,7 +2272,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 ! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 
 |-
 |colspan="4"| timeStamp
-|colspan="4"| unknown1
+|colspan="4"| eventEnergy
 | unknown2
 | unknown3
 | unknown4
@@ -2298,9 +2298,9 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 |-
 | 4
 | 4
-| unknown1
+| eventEnergy
 | uint32
-| monotonously increments. Wh since installation of charger?
+| Total amount of energy in Wh since the installation of the charger, at the moment of the event.
 |-
 | 8
 | 1
