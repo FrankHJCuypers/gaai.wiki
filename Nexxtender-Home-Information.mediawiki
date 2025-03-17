@@ -1267,7 +1267,7 @@ The procedure is as follows:
 # If the status is NEXT(0x3005), then the client reads GENERIC_DATA and gets the UID of the badge. The returned format equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]]. The context (Default or MAX charging mode) is apparently not returned,
 # and the Client writes GENERIC_COMMAND(Badge:Badge list next (0x3006),
 # and the Client is notified of a GENERIC_STATUS change, containing the new status. Repeat from step 3.
-# If the status is FINISH (0x4007), the Client has successfully obtained the complete list.
+# If the status is FINISH (0x3007), the Client has successfully obtained the complete list.
 # If the status is anything else, there was an error.
 ==== Time operation ====
 
