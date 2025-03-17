@@ -1135,7 +1135,12 @@ Possible Badge'' status'' values are in the next table.
 
 ===== Add badge in default charging mode operation =====
 
-This operation starts the procedure for adding a badge to the whitelist of the Nexxtender Home. The new badge will always load in the default charging mode. The whitelist is the list of badges allowed in Private mode.
+This operation starts the procedure for adding a badge to the whitelist of the Nexxtender Home. 
+The whitelist is the list of badges allowed in Private mode.
+The new badge will always load in the default charging mode; i.e. ECO or MAX as set in the ''Mode'' field from section [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]].
+
+At least for older Nexxtender Home firmware versions (like 2.53.2), this does not seem to work. 
+Regardless of the Default charging settings, the newly added badge will always load in MAX mode.
 
 The procedure is as follows:
 
