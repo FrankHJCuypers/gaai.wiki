@@ -1245,7 +1245,7 @@ The procedure is as follows:
 
 # Client writes GENERIC_COMMAND(Delete badge (0x3004))
 # Client is notified of a GENERIC_STATUS change, containing the Badge:WAIT_DELETE (0x3004) status.
-# The client writes a GENERIC_DATA with the identification of the badge that must be deleted. The format of the identification equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]].
+# The client writes a GENERIC_DATA with the UID of the badge that must be deleted. The format of the UID equals the one described in [[Nexxtender Home Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]].
 # Client is notified of a GENERIC_STATUS change, containing the Badge:FINISH (0x3004) status, indicating that the badge was successfully deleted. <sup><a name="cite_ref-11-0"></a>[<a href="#cite_question-5">q5</a>]</sup>
 
 ===== Badge list operation =====
