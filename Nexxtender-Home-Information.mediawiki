@@ -1139,14 +1139,20 @@ This operation starts the procedure for adding a badge to the whitelist of the N
 
 The procedure is as follows:
 
-# Client writes GENERIC_COMMAND(Badge:Add badge in default charging mode)
-# Client is notified of a GENERIC_STATUS change, containing the new status. 
-** Badge:WAIT_ADD, indicating that the Nexxtender Home is waiting for the new badge to be presented by the user.
-** Badge:ADDED , indicating that the new badge is presented and successfully added.
-** Badge:EXISTS, indicating that the presented badge already existed in the Nexxtender Home. Nothing is changed.
-** other, unknown error.
+<a name="illustration-21"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Time Set Operation'''
+|-
+| [[images/BadgeAddDefault.svg]]
+|}
 
-# In case of Badge:ADDED, the client reads GENERIC_DATA and gets the data of the new badge.
+# Client writes GENERIC_COMMAND(Badge:Add badge in default charging mode).
+# Client is notified of a GENERIC_STATUS change, containing the new status code Badge:WAIT_ADD(0x3001), indicating that the Nexxtender Home is waiting for the new badge to be presented by the user. 
+# After the badge is presented, the Client is notified of a GENERIC_STATUS change
+# If new status code Badge:ADDED (0x3008), the new badge is successfully added. 
+# The client reads GENERIC_DATA and gets the UID data of the new badge.
+# If the returned status is Badge:EXISTS (0x3009), the presented badge already existed in the Nexxtender Home. Nothing is changed.
 
 The ISO/IEC 14443-3 UID of the added badge is returned, preceded with 1 byte indicating its length. As shown in next tables.
 
