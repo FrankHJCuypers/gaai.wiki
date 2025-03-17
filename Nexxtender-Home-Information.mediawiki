@@ -2274,9 +2274,10 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 |colspan="4"| timeStamp
 |colspan="4"| eventEnergy
 |colspan="2"| quarterEnergy
-| unknown3
-| totalChargingCurrent 
-|colspan="2"| unknown5
+| eventType
+| L1
+| L2
+| L3
 |colspan="2"| crc16
 |}
 
@@ -2311,19 +2312,25 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | 1
 | eventType
 | byte
-| The type of the event according to table [[Nexxtender Home Information#table-44|event type coding]]
+| The type of the event according to table [[Nexxtender Home Information#table-64|event type coding]]
 |-
 | 11
 | 1
-| totalChargingCurrent
+| L1
 | byte
-| 0x20 during max charging of 32A. So: total charging current (L1 + L2 + L3) in A?
+| Car phase L1 current in A
 |-
 | 12
-| 2
-| unknown5
-| uint16
-| Always 0x00. RFU?
+| 1
+| L1
+| byte
+| Car phase L2 current in A
+|-
+| 13
+| 1
+| L1
+| byte
+| Car phase L2 current in A
 |-
 | 14
 | 2
