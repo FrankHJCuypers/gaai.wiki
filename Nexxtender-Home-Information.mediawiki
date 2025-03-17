@@ -1227,7 +1227,7 @@ The procedure is exactly the same as for [[Nexxtender Home Information#add-badge
 |-
 |+ align="bottom" | '''Add badge in MAX charging mode operation'''
 |-
-| [[images/BadgeAddMax.svg]]
+| [[images/BadgeAddMAX.svg]]
 |}
 ===== Delete Badge operation =====
 
