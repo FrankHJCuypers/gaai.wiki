@@ -2336,7 +2336,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | 2
 | crc16
 | uint16
-| CRC-16/MODBUS over previous 30 bytes
+| CRC-16/MODBUS over previous 13 bytes
 |}
 
 <a name="table-64"></a>
@@ -2364,6 +2364,11 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | 0x60
 | `
 | ?
+|
+|-
+| x
+| x
+| Unknown
 |
 |}
 
