@@ -2324,7 +2324,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | 1
 | eventType
 | byte
-| The type of the event according to table [[Nexxtender Home Information#table-64|Event type coding]]
+| The type of the event according to table [[Nexxtender Home Information#table-64|Event type coding]]. quarterEnergy, L1, L2 and L3 are 0 and eventEnergy does no longer increase for the events 0x21, 0x42, 0x60.
 |-
 | 11
 | 1
@@ -2357,6 +2357,16 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 |+ align="bottom" | '''Event type coding'''
 |-
 ! Value !! ASCII !! Name !! Description
+|-
+| 0x21
+| !
+| TBD1
+| ? 
+|-
+| 0x41
+| A
+| TBD2
+| CHARGED_FULL? A CCDT 0x41 event is generated every multiple of a quarter (hh:00, hh:15, hh:30, hh:45). quarterEnergy, L1, L2 and L3 are 0 for this event. eventEnergy does no longer increase for this event. 
 |-
 | 0x42
 | B
