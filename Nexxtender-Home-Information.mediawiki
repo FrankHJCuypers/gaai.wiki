@@ -2366,7 +2366,7 @@ Returns 16 bytes related to a charging session. The 16 bytes are structured as f
 | 0x41
 | A
 | TBD2
-| CHARGED_FULL? A CCDT 0x41 event is generated every multiple of a quarter (hh:00, hh:15, hh:30, hh:45). quarterEnergy, L1, L2 and L3 are 0 for this event. eventEnergy does no longer increase for this event. 
+| CHARGED_FULL? A CCDT 0x41 event is generated every multiple of a quarter (hh:00, hh:15, hh:30, hh:45). 
 |-
 | 0x42
 | B
