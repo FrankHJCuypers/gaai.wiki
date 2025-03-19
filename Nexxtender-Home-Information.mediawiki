@@ -2389,7 +2389,7 @@ The 16 bytes are structured as follows.
 |-
 | 0x60
 | `
-| CDR_STOPPED.
+| CDR_STOPPED
 | Seems to be the last CCDT record generated within a CDR start/stop timeframe. 
 |-
 | x
