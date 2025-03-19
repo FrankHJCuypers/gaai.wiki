@@ -2640,7 +2640,7 @@ The following table shows the coding for the ''status'' field.
 <a name="table-44"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | '''status coding'''
+|+ align="bottom" | '''Status coding'''
 |-
 ! Value !! ASCII !! Name !! Description
 |-
@@ -2672,7 +2672,7 @@ The following table shows the coding for the ''status'' field.
 | x
 | x
 | UNKNOWN
-|
+| Any other value: UNKNOWN
 |}
 
 If CHARGING_BASIC_DATA is set up to notify the client of changes, the scenario is as follows:
