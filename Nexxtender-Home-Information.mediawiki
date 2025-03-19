@@ -2088,7 +2088,7 @@ Possible ''CDR_STATUS status'' values are in the next table.
 
 ==== CDR_RECORD operation (0xC4) ====
 
-Returns 32 bytes related to a charging session. The 32 bytes are structured as follows.
+Returns a 32 bytes CDR record that summarize a charging session. The 32 bytes are structured as follows.
 
 
 <a name="table-53"></a>
@@ -2122,7 +2122,7 @@ Returns 32 bytes related to a charging session. The 32 bytes are structured as f
 | 4
 | unknown1
 | uint32
-| ?
+| Always 0?
 |-
 | 4
 | 4
@@ -2140,13 +2140,13 @@ Returns 32 bytes related to a charging session. The 32 bytes are structured as f
 | 4
 | unknown2
 | uint32
-| ?
+| Always 0?
 |-
 | 16
 | 4
 | unknown3
 | uint32
-| ?
+| Always 0?
 |-
 | 20
 | 4
@@ -2165,7 +2165,7 @@ SessionStopEnergy-SessionStartEnergy is the amount of energy in Wh consumed in t
 | 2
 | unknown4
 | int16
-| ?
+| Always 0?
 |-
 | 30
 | 2
@@ -2274,7 +2274,9 @@ Possible ''CCDT_STATUS status'' values are in the next table.
 
 ==== CCDT_RECORD operation (0xC4) ====
 
-Returns 16 bytes related to a charging session. The 16 bytes are structured as follows.
+Returns a 16 bytes CCDT record related to a charging session that was summarized in a CDR record. 
+Each CCDT record represents a status a some time within the start/stop timeframe of a CDR record.
+The 16 bytes are structured as follows.
 
 <a name="table-59"></a>
 {| class="wikitable" style="margin:auto" align="center"
