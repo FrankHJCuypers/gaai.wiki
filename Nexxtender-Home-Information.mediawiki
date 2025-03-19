@@ -885,7 +885,9 @@ If the limit is reached, it is expected that older records are overwritten.
 
 ===== GENERIC_DATA operation (DF) =====
 
-Returns 20 bytes related to an event. The 20 bytes are structured as follows.
+Returns 20 bytes related to an event. 
+Events can happen anytime, not only during the start/stop timeframe of an [[Nexxtender Home Information#cdr-characteristics|CDR record]].
+The 20 bytes are structured as follows.
 
 <a name="table-61"></a>
 {| class="wikitable" style="margin:auto" align="center"
