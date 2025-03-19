@@ -2088,7 +2088,7 @@ Possible ''CDR_STATUS status'' values are in the next table.
 
 ==== CDR_RECORD operation (0xC4) ====
 
-Returns a 32 bytes CDR record that summarize a charging session. The 32 bytes are structured as follows.
+Returns a 32 bytes CDR record that summarizes a charging session. The 32 bytes are structured as follows.
 
 
 <a name="table-53"></a>
@@ -2275,7 +2275,7 @@ Possible ''CCDT_STATUS status'' values are in the next table.
 ==== CCDT_RECORD operation (0xC4) ====
 
 Returns a 16 bytes CCDT record related to a charging session that was summarized in a CDR record. 
-Each CCDT record represents a status a some time within the start/stop timeframe of a CDR record.
+Each CCDT record represents a status at some time within the start/stop timeframe of a CDR record.
 The 16 bytes are structured as follows.
 
 <a name="table-59"></a>
