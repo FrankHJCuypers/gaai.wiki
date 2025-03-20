@@ -1131,7 +1131,7 @@ Until now, no Metrics messages where seen in BLE traces.
 | 0
 | 20
 | unknown
-| uint32
+| unknown
 | Time of the event
 |}
 
