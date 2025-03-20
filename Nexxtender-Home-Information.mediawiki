@@ -1001,7 +1001,7 @@ the following table is constructed.
 | 0x40
 | 0x0000000000000000000000
 | ECO?
-| Switched from MAX to ECO charging using the Nexxtmove app.
+| During charging, switched from MAX to ECO charging using the Nexxtmove app.
 |-
 |rowspan="5" |  0x06
 |rowspan="5" | 0x01
