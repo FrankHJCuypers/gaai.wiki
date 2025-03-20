@@ -923,25 +923,25 @@ The 20 bytes are structured as follows.
 | 1
 | unknown1
 | byte
-| Codes the event?
+| Somehow codes the event type?
 |-
 | 5
 | 1
 | unknown2
 | byte
-| Codes the event?
+| Somehow codes the event type?
 |-
 | 6
 | 1
 | unknown3
 | byte
-| Codes the event?
+| Somehow codes the event type?
 |-
 | 7
 | 11
 | data
 | byte[]
-| In a small sample I observed the values 02 and 01. Status flag?
+| Data that belongs to the event. The format depends on the event type.
 |-
 | 18
 | 2
