@@ -1035,6 +1035,7 @@ the following table is constructed.
 
 ==== Metric operations ====
 
+This deals with Metrics. 
 <sup><a name="cite_ref-9-0"></a>[<a href="#cite_question-3">q3</a>]</sup>
 
 ===== Metrics operation ids =====
@@ -1055,7 +1056,6 @@ The next table list the Metrics'' operation id''s.
 | UPDATE_STATUS
 |}
 
-
 These operations have no additional configuration data that is read or written. 
 
 ===== Metrics status =====
@@ -1069,24 +1069,71 @@ Possible Metrics'' status'' values are in the next table.
 |-
 ! Status code !! Description
 |-
-| 0x10''nn''
+| 0x20''nn''
 | ''nn'': the number of ''remaining metrics'' to read
 |}
 
 
 ===== Metrics list operation =====
 
-This operation starts the procedure for obtaining the metrics list; it is similar to the one in [[Nexxtender Home Information#event-list-operation|Event list operation]]. The procedure is as follows:
+GENERIC_COMMAND, GENERIC_STATUS and GENERIC_DATA work together to load Metrics records from the device. 
+The scenario is:
 
+<a name="illustration-20"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Event scenario'''
+|-
+| [[images/Metrics.svg]]
+|}
 
-
-# Client writes GENERIC_COMMAND(Metrics:NEXT).
-# Client is notified of a GENERIC_STATUS change, containing the ''remaining metrics''.
-# If the number of ''remaining metrics'' is 0, the procedure is complete. Client writes GENERIC_COMMAND(Metrics:UPDATE_STATUS).
-# If the number of ''remaining metrics'' is not 0, the client reads GENERIC_DATA and gets the data of the next meytrics.
-# Repeat top level step 2.
+# Client enables GENERIC_STATUS notifications.
+# Client writes the GENERIC_COMMAND(Metrics:UPDATE_STATUS(0x2002)) for the first record. 
+# Client is notified of a GENERIC_STATUS change, containing the new status, indicating 0x10''nn--'', with ''nn'' the number of GENERIC_DATA records available. If ''nn'' > 0, the scenario continues at point 4. Otherwise it is complete.
+# Client reads the GENERIC_DATA obtaining the data of the record
+# Client writes the GENERIC_COMMAND(Metrics:NEXT(0x2001)) for the next record. Note that probably this also indicates that the record is successfully stored by the Client, indicating that the Server can delete the record. So if you still need to sync with Nexxtmove.me, you should not perform above scenario with another app.
+# Client is notified of a GENERIC_STATUS change, containing the new status, indicating 0x10''nn--'', with ''nn'' the number of GENERIC_DATA records available. If ''nn'' > 0, the scenario continues at point 4. Otherwise it is complete.
+# Client disables GENERIC_STATUS notifications.
 
 <sup><a name="cite_ref-8-0"></a>[<a href="#cite_question-2">q2</a>]</sup>
+
+
+The number of Metrics  records that can be stored by the ''Nexxtender Home'' is limited.
+The exact limit is not known.
+If the limit is reached, it is expected that older records are overwritten.
+
+===== GENERIC_DATA operation (DF) =====
+
+Returns ?? bytes related to an event. 
+The ?? bytes are structured as follows.
+
+Until now, no Metrics messages where seen in BLE traces.
+
+<a name="table-61"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''GENERIC_DATA data format overview'''
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17 !! 18 !! 19
+|-
+|colspan="20"| unknown
+|}
+
+<br>
+
+<a name="table-62"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''GENERIC_DATA data format detail'''
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 20
+| unknown
+| uint32
+| Time of the event
+|}
 
 
 ==== Badge operations ====
