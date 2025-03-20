@@ -900,9 +900,7 @@ The 20 bytes are structured as follows.
 | unknown1
 | unknown2
 | unknown3
-| unknown4
-|colspan="4"| unknown5
-|colspan="6"| unknown6
+|colspan="11"| data
 |colspan="2"| crc16
 |}
 
@@ -925,37 +923,25 @@ The 20 bytes are structured as follows.
 | 1
 | unknown1
 | byte
-| In a small sample I observed the values 02 and 06
+| Codes the event?
 |-
 | 5
 | 1
 | unknown2
 | byte
-| In a small sample I only observed the value 01. Status flag?
+| Codes the event?
 |-
 | 6
 | 1
 | unknown3
 | byte
-| In a small sample I observed the values 01 and 08. Status flag?
+| Codes the event?
 |-
 | 7
-| 1
-| unknown4
-| byte
+| 11
+| data
+| byte[]
 | In a small sample I observed the values 02 and 01. Status flag?
-|-
-| 8
-| 4
-| unknown5
-| uint32
-| In a small sample I observed the values 00000000 and 00030000. Could be a status flag
-|-
-| 12
-| 6
-| unknown6
-| ?
-| In a small sample I only observed the values 000000000000. RFU?
 |-
 | 18
 | 2
