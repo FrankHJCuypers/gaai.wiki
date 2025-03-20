@@ -897,9 +897,9 @@ The 20 bytes are structured as follows.
 ! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17 !! 18 !! 19
 |-
 |colspan="4"| eventTime
-| unknown1
-| unknown2
-| unknown3
+| unk1
+| unk2
+| unk3
 |colspan="11"| data
 |colspan="2"| crc16
 |}
@@ -921,21 +921,21 @@ The 20 bytes are structured as follows.
 |-
 | 4
 | 1
-| unknown1
+| unk1
 | byte
-| Somehow codes the event type?
+| Unknown. Somehow codes the event type?
 |-
 | 5
 | 1
-| unknown2
+| unk2
 | byte
-| Somehow codes the event type?
+| Unknown. Somehow codes the event type?
 |-
 | 6
 | 1
-| unknown3
+| unk3
 | byte
-| Somehow codes the event type?
+| Unknown. Somehow codes the event type?
 |-
 | 7
 | 11
@@ -959,7 +959,7 @@ the following table is constructed.
 |-
 |+ align="bottom" | '''eventType coding'''
 |-
-! unknown1 !! unknown2 !! unknown3 !! data !! Name !! Description
+! unk1 !! unk2 !! unk3 !! data !! Name !! Description
 |-
 | 0x02
 | 0x01
@@ -987,7 +987,7 @@ the following table is constructed.
 | 0x02
 | 0x070497db82126880000000
 | AUTHORIZED_ACCESS
-| Authorized access with a badge with 7-byte UID 0x04 0x97 0xdb 0x82 0x12 0x68 0x80
+| Authorized access with a badge with 7-byte UID 0x0497db82126880
 |-
 | 0x02
 | 0x01
@@ -1000,8 +1000,37 @@ the following table is constructed.
 | 0x01
 | 0x40
 | 0x0000000000000000000000
-| UNKNOWN1
-| What is this event?
+| ECO?
+| Switched from MAX to ECO charging using the Nexxtmove app.
+|-
+|rowspan="5" |  0x06
+|rowspan="5" | 0x01
+|rowspan="5" | 0x08
+| 0x0900020000000000000000
+|rowspan="5" | FAULT (Error)
+|rowspan="5" | An error event. Details are coded in the data, but syntax unknown.
+|-
+| 0x0900010000000000000000
+|-
+| 0x0100030000000000000000
+|-
+| 0x0100050000000000000000
+|-
+| 0x0900040000000000000000
+|-
+| 0x04
+| 0x01
+| 0x03
+| 0x060000000a000000000000
+| CONFIGURATION_UPDATED
+| The [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] field ''safe'' was changed from 6 to 10. The data first codes the old value 6 on 32 bits in little endian. Then it codes the new value in the same way.
+|-
+| 0x04
+| 0x01
+| 0x03
+| 0x0a00000006000000000000
+| CONFIGURATION_UPDATED
+| The [[Nexxtender Home Information#config_1_0-format|Config_1_0 format]] field ''safe'' was changed from 10 to 6. The data first codes the old value 10 on 32 bits in little endian. Then it codes the new value in the same way.
 |}
 
 ==== Metric operations ====
