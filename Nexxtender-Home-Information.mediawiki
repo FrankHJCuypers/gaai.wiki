@@ -100,7 +100,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 <li>''Bluetooth GATT'', https://bluetoothle.wiki/gatt</li>
 <li>''Make IOT great again, our journey to save EV chargers from trash'', David Durvaux &amp; Marc Durvaux, https://archive.hack.lu/hack-lu-2024/talk/TFYNSZ/ </li>
 <li>NEXXTLOOK: regain control of your Nexxtender Home recharging point, https://www.lookwatt.be/drupal/web/nexxtlook </li>
-<li><a name="anchor-gaaipin"></a>https://github.com/FrankHJCuypers/GaaiPin, Frank HJ Cuypers, private repo</li>
+<li><a name="anchor-gaaipin"></a>https://github.com/FrankHJCuypers/GaaiPin/blob/main/PINInformation.md</li>
 </ol>
 
 === Disclaimer ===
