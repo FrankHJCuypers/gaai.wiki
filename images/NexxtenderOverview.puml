@@ -16,7 +16,7 @@ rectangle Power {
   FA_BOLT(PowerGrid, "Power Grid")
   FA5_SOLAR_PANEL(SolarPanels, "Solar Panels")
   FA_HOME(House, House)
-  FA5_CHARGING_STATION(NexxtenderHome, "Nexxtender Home Charger")
+  FA5_CHARGING_STATION(NexxtenderHome, "Nexxtender Charger")
   FA_CAR(EV, EV)
   card "Fuse box" as FuseBox
   PowerGrid<-->FuseBox: P<sub>Grid</sub>
