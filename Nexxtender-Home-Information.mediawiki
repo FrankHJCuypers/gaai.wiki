@@ -642,7 +642,7 @@ The following Characteristics of the ''Generic'' service are used.
 
 
 
-GENERIC_COMMAND, GENERIC_STATUS and GENERIC_DATA work together to perform an operation. An operation can trigger some action, or reads or writes configuration data. Each operation is identified with a 2 bytes ''Operation''. Each ''Operation'' can be performed using these 3 registers, as is explained further and starts by writing an ''Operation” to GENERIC_COMMAND. The scenario is each time similar. 
+GENERIC_COMMAND, GENERIC_STATUS and GENERIC_DATA work together to perform an operation. An operation can trigger some action, or reads or writes configuration data. Each operation is identified with a 2 bytes ''Operation''. Each ''Operation'' can be performed using these 3 registers, as is explained further and starts by writing an ''Operation'' to GENERIC_COMMAND. The scenario is each time similar. 
 
 Are the following scenarios correct?
 
