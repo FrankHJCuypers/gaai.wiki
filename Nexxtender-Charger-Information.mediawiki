@@ -127,7 +127,7 @@ The following diagram gives an overview of the complete Nexxtender ecosystem.
 The following elements play a role.
 
 * In the '''Power''' domain:
-** The '''Power Grid''' delivers the power P<sub>Grid </sub>to the House and the Nexxtender Home Charger. If the solar panels produce more power then the consumption of the home and the Nexxtender home charger, the power P<sub>Grid </sub>from the grid is negative and power is injected in the grid.
+** The '''Power Grid''' delivers the power P<sub>Grid </sub>to the House and the Nexxtender Home Charger. If the solar panels produce more power then the consumption of the home and the Nexxtender Home charger, the power P<sub>Grid </sub>from the grid is negative and power is injected in the grid.
 ** The optional '''Solar Panels '''delivers the power P<sub>Solar </sub>if the sun is shining.
 ** The '''House''' consumes the power P<sub>House</sub> in function of the appliances that are using power.
 ** The '''Nexxtender Home Charger''' consumes the power P<sub>Charger</sub> when the EV is charging.
@@ -157,9 +157,11 @@ The following elements play a role.
 *** The badges that I have seen are simple MIFARE Classic badges. The outdated security of MIFARE Classic is not even used; only the ISO/IEC 14443-3 Unique ID of the badge is used to determine who pays.
 ** The CT measures P<sub>Grid </sub>and provides the information to the Nexxtender Home charger.
 
+In case of the Nexxtender Mobile charger, there is no CT to measure P<sub>Grid </sub> and no possibility to use Badges.
+
 == Product Number, Serial number, PIN and pairing ==
 
-The Nexxtender Home has a sticker on the bottom, mentioning its product number (PN) and serial number (SN). This is the sole information needed by Nexxtmove app to pair with the correct device.
+The Nexxtender Home and Mobile have a sticker on the bottom, mentioning its product number (PN) and serial number (SN). This is the sole information needed by Nexxtmove app to pair with the correct device.
 
 The product number has the format ''AAAAA-RR ''with 
 
@@ -172,9 +174,11 @@ The serial number has the format ''YYMM-NNNNN-UU ''with
 * ''NNNNN'': a 5 digit decimal sequence number. This is the same number as returned by the “Serial Number String” from table [[Nexxtender Charger Information#table-9|GATT Device Information service characteristics Example values]].
 * ''UU'': a 2-digit hexadecimal number
 
-Both Nexxtender Home and Nexxtender Installer app derive from these values an hexadecimal serial number and a 6 digit PIN. The Nexxtender Home advertises its hexadecimal serial number in the Service Data of the Advertisement packet, 
+Both the Nexxtmove and Nexxtender Installer app derive from these values an hexadecimal serial number and a 6 digit PIN. 
+The Nexxtender Charger advertises its hexadecimal serial number in the Service Data of the Advertisement packet, 
 see table [[Nexxtender Charger Information#table-2|Advertisement]] and [[Nexxtender Charger Information#table-3|Advertisement packet data structure decoding]], 
-with UUID fd47416a-95fb-4206-88b5-b4a8045f75'''c0.''' The Nexxtender Installer app connects with the BLE device that advertises the matching hexadecimal serial number. The derived PIN is used to complete the pairing/bonding. The Nexxtmove app uses the PIN computed by the Nexxtender Installer app.
+with UUID fd47416a-95fb-4206-88b5-b4a8045f75'''c0'''. 
+The Nexxtender Installer app connects with the BLE device that advertises the matching hexadecimal serial number. The derived PIN is used to complete the pairing/bonding. The Nexxtmove app uses the PIN computed by the Nexxtender Installer app.
 
 === Hexadecimal serial number computation ===
 
@@ -196,22 +200,20 @@ PIN calculation is explained in the private Github project [[Nexxtender Charger 
 
 == Advertisement and scanning ==
 
-When not connected to a client, BLE devices periodically send advertisement packets containing some information on their functionality. The Nexxtender Home advertises sufficient information to identify it, including a dedicated Service Data UUID identifying it as a Nexxtender Home, with the hexadecimal serial number from section [[Nexxtender Charger Information#hexadecimal-serial-number-computation|Hexadecimal serial number computation]] as service data. 
+When not connected to a client, BLE devices periodically send advertisement packets containing some information on their functionality. The Nexxtender Charger advertises sufficient information to identify it, including a dedicated Service Data UUID identifying it as a Nexxtender Charger, with the hexadecimal serial number from section [[Nexxtender Charger Information#hexadecimal-serial-number-computation|Hexadecimal serial number computation]] as service data. 
 
-The Nexxtender Home advertises itself also as an Apple iBeacon<sup><a name="cite_ref-1-0"></a>[<a href="#cite_note-1">n1</a>]</sup>. The beacon information is coded within the 0xFF Type (Manufacturer Specific Data).
+The Nexxtender Charger advertises itself also as an Apple iBeacon<sup><a name="cite_ref-1-0"></a>[<a href="#cite_note-1">n1</a>]</sup>. The beacon information is coded within the 0xFF Type (Manufacturer Specific Data).
 
-So when searching for a Nexxtender Home with a specific SN, the BLE client can either
+So when searching for a Nexxtender Charger with a specific SN, the BLE client can either
 
-* scan for the BLE device advertising the specific Nexxtender Home Service Data UUID with the specific hexadecimal serial number matching the device
+* scan for the BLE device advertising the specific Nexxtender Charger Service Data UUID with the specific hexadecimal serial number matching the device
 * scan for the BLE device advertising itself as a beacon with the specific proximity UUID and the Major and Minor number matching the device
 
 
 
 When the MAC of the device is already known (using a scanner like LightBlue or nRF Connect), the MAC can be used to directly connected with the device.
 
-
-
-Next table shows a raw advertisement packet as it can be seen using LightBlue.
+Next table shows a raw advertisement packet from a Nexxtender Home as it can be seen using LightBlue.
 
 <a name="table-2"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -223,7 +225,6 @@ Next table shows a raw advertisement packet as it can be seen using LightBlue.
 | Adv. Packet
 | 0x0201061AFF4C000215ECB0583AD71B43D2A4FDD5367063032D&lt;MMMM&gt;&lt;mmmm&gt;C80509484F4D451521C0755F04A8B4B5880642FB956A4147FD&lt;MMMM&gt;&lt;mmmm&gt;00000000
 |}
-
 
 The advertisement packet is a sequence of LTV (length, Type, Value) triplets, called Adn in [[Nexxtender Charger Information#anchor-9|[7]]]. For a complete list of AD types, see section 2.3 ''Common Data Types'' in [[Nexxtender Charger Information#anchor-10|[8]]]. For a description of the 0xFF type, see [[Nexxtender Charger Information#anchor-11|[9]]].
 
@@ -361,6 +362,8 @@ Splitting the advertisement packet in its components according to these document
 |
 |}
 
+The Advertisement package has the same structure on a Nexxtender Mobile.
+The only difference is that the value for the ''Complete Local Name'' is "Mobile" or 0x4D6F62696C65.
 
 The following UUID's are used in the advertisement packet.
 
@@ -384,7 +387,7 @@ except for the last byte that is 0xC0.
 
 == BLE services overview ==
 
-This section describes the BLE GATT Services and Characteristics supported by the Nexxtender Home.  
+This section describes the BLE GATT Services and Characteristics supported by the Nexxtender Charger.  
 
 * Section [[Nexxtender Charger Information#general-information|General information]] provides some general information.
 * Section [[Nexxtender Charger Information#services|Services]] gives an overview of the supported services.
@@ -401,7 +404,7 @@ This section describes the BLE GATT Services and Characteristics supported by th
 
 BLE GATT codes fields always in little-endian. So all integer value types wider than uint8 (uint16, uint32, …) always store the least significant byte (LSB) at the lowest address, then the next least significant byte, until the most significant byte (MSB) which is stored at the highest address. The only exception is the CBOR format which uses big-endian.
 
-BLE GATT services and characteristics are addressed using UUIDs. The server builds a GATT table with all UUIDs and assigns each entry a 16-bit handle. The first time that a GATT client connects to a GATT server, the client synchronizes with the GATT table so that it has a copy. From then on all GATT operations (read, write, notify, …) addresses a characteristic using its handle and not its UUID. Clients can cache this GATT table so that after a reconnect, no table synchronization is needed anymore. In the BLE protocol between client and server, only handles are visible. Protocol analyzers like Wireshark are normally able to map handles to UUIDs and show these in the GUI, but only if the GATT table synchronization between client and server was also part of the log; in most cases it is not because it was cached. The GATT table is static, unless the server firmware changes. In the tables below that define the characteristics of the Nexxtender Home, a column ''Handle'' is added with the handle values as observed on a firmware revision 2.53.2.
+BLE GATT services and characteristics are addressed using UUIDs. The server builds a GATT table with all UUIDs and assigns each entry a 16-bit handle. The first time that a GATT client connects to a GATT server, the client synchronizes with the GATT table so that it has a copy. From then on all GATT operations (read, write, notify, …) addresses a characteristic using its handle and not its UUID. Clients can cache this GATT table so that after a reconnect, no table synchronization is needed anymore. In the BLE protocol between client and server, only handles are visible. Protocol analyzers like Wireshark are normally able to map handles to UUIDs and show these in the GUI, but only if the GATT table synchronization between client and server was also part of the log; in most cases it is not because it was cached. The GATT table is static, unless the server firmware changes. In the tables below that define the characteristics of the Nexxtender Charger, a column ''Handle'' is added with the handle values as observed on a firmware revision 2.53.2.
 
 === Services ===
 
@@ -497,14 +500,15 @@ The following Characteristics of the ''Generic Access'' service are used.
 ==== Device Name characteristic ====
 
 The Nexxtender Home returns the ASCII string “HOME2_”
+The Nexxtender Mobile returns the ASCII string “MOBILE_”
 
 ==== Appearance characteristic ====
 
-The Nexxtender Home returns the HEX array “00 00”.
+The Nexxtender Charger returns the HEX array “00 00”.
 
 ==== Peripheral Preferred Connection Parameters characteristic ====
 
-The Nexxtender Home returns the HEX array “FF FF FF FF 00 00 FF FF”.
+The Nexxtender Charger returns the HEX array “FF FF FF FF 00 00 FF FF”.
 
 === Generic Attribute characteristics ===
 
@@ -528,7 +532,7 @@ The following Characteristics of the ''Generic Attribute'' service are used.
 
 ==== Service Changed characteristic ====
 
-Apparently not readable on the Nexxtender Home, only subscribable.
+Apparently not readable on the Nexxtender Charger, only subscribable.
 
 === Device Information characteristics ===
 
@@ -607,7 +611,10 @@ Each string is 0x00-terminated and maximum 16 bytes in length. An example of the
 
 === Generic characteristics ===
 
-The following Characteristics of the ''Generic'' service are used.
+The Generic service is only available on the Nexxtender Home, not on the Nexxtender Mobile.
+So none of its Characteristics are available on the Nexxtender Mobile.
+
+The following Characteristics of the ''Generic'' service are used by the Nexxtender Home.
 
 <a name="table-10"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -2063,7 +2070,7 @@ This is an operation that reads several configuration values. The expected succe
 The following Characteristics of the ''CDR'' service (also known as ''Transaction Service'') are used.
 
 '''Note''': If the charger is an ''Nexxtender Home'', these characteristics are send under the Generic (C1) service.
-If the charger is an ''Nexxtender Mobile'', these characteristics are send under the CDR (C1) service.
+If the charger is an ''Nexxtender Mobile'', these characteristics are send under the CDR(C1) service.
 
 <a name="table-37"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -2119,7 +2126,7 @@ The scenario is:
 # Client disables CDR_STATUS notifications.
 
 
-The number of CDR records that can be stored by the ''Nexxtender Home'' is limited.
+The number of CDR records that can be stored by the Nexxtender Charger is limited.
 The exact limit is not known.
 If the limit is reached, it is expected that older records are overwritten.
 
@@ -2249,8 +2256,8 @@ SessionStopEnergy-SessionStartEnergy is the amount of energy in Wh consumed in t
 
 The following Characteristics of the ''CCDT ''service are used.
 
-'''Note''': If the BLEGatt device is considered as ''generic'',<sup><a name="cite_ref-16-0"></a>[<a href="#cite_question-9">q9</a>]</sup>
-these characteristics are send under the Generic (C1) service instead of the CCDT (C5) service. 
+'''Note''': If the charger is an ''Nexxtender Home'', these characteristics are send under the Generic (C1) service.
+If the charger is an ''Nexxtender Mobile'', these characteristics are send under the CCDT(C5) service.
 
 <a name="table-38"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -2305,7 +2312,7 @@ The scenario is:
 # Client is notified of a CCDT_STATUS change, containing the new status, indicating ''nnnnnnnn--'', the new number of CDR records available. If ''nnnnnnnn'' > 0, the scenario continues at point 3. Otherwise it is complete.
 # Client disables CCDT_STATUS notifications.
 
-The number of CCDT records that can be stored by the ''Nexxtender Home'' is limited.
+The number of CCDT records that can be stored by the Nexxtender Charger is limited.
 The exact limit is not known.
 If the limit is reached, it is expected that older records are overwritten.
 
@@ -2523,7 +2530,7 @@ TBD
 
 === Charging characteristics ===
 
-The following Characteristics of the ''Charging ''service are used.
+The following Characteristics of the ''Charging'' service are used.
 
 '''Note''': If the charger is an ''Nexxtender Home'', these characteristics are send under the Generic (C1) service.
 If the charger is an ''Nexxtender Mobile'', these characteristics are send under the CHARGING (CE) service.
@@ -2572,6 +2579,8 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | HEX
 |}
 
+The ''Nexxtender Home'' supports all 4 characteristics.
+The ''Nexxtender Mobile'' only supports the CHARGING_BASIC_DATA characteristic.
 
 ==== CHARGING_BASIC_DATA (0xCF) ====
 
