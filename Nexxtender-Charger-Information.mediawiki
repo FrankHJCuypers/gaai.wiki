@@ -2830,7 +2830,7 @@ Returns 16 bytes related to the current electrical current on the grid. This is 
 | 2
 | interval
 | uint16
-| Unclear what it is. According to [[Nexxtender Charger Information#anchor-gm|[2]]] it is a counter that goes from 0 to 900 (15 minutes)
+| Counts the seconds in the current quarter. Is set to 0 every multiple of a quarter (hh:00, hh:15, hh:30, hh:45).
 |-
 | 14
 | 2
