@@ -2824,7 +2824,7 @@ Returns 16 bytes related to the current electrical current on the grid. This is 
 | 2
 | consumed
 | int16
-| Total grid power consumption in Wh during this quater. Set to 0 when ''interval'' is set to 0.
+| Total grid power consumption in Wh during this quarter. Set to 0 when ''interval'' is set to 0.
 |-
 | 12
 | 2
