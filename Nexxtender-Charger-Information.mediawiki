@@ -50,6 +50,9 @@ This document is an effort to describe the Nexxtender ecosystem.
 | [https://www.cebeo.be/catalog/nl-be/products/powerdale-laadpaal-nexxtender-home-1-4kw-22-kw-t2-cable-7m-rcm-bluetooth-6496973 HOME]
 | Nexxtender wall mountable charger. Also called ''Nexxtender Home''
 |-
+| [https://en.wikipedia.org/wiki/ISO/IEC_14443 ISO/IEC 14443]
+| Standard for Proximity cards
+|-
 | [https://punchthrough.com/lightblue/ LightBlue]®
 | With LightBlue®, you can scan, connect to and browse any nearby BLE device
 |-
