@@ -42,10 +42,13 @@ Proceed as follows:
 *** Extract <code>FS\data\misc\bluetooth\logs\btsnoop_hci.log</code> from the zip file.
 *** Open <code>btsnoop_hci.log</code> in WireShark.
 
-== Wireshark: add Nexxtender Home BLE UUIDs ==
+== Wireshark ==
+
+=== Add Nexxtender Home BLE UUIDs ===
 
 Wireshark does not know which BLE services and characteristics are addressed by the UUIDs exchanged by the Nexxtender Home.
 So Wireshark will just display the UUIDs.
+
 It is possible to configure Wireshark with the BLE services and characteristics names that belong to the UIDs.
 In Wireshark go to ''Edit -> Preferences -> Protocols -> Bluetooth'' and press ''Edit'' after the
 ''Custom Bluetooth UUID names'' field. 
@@ -77,6 +80,9 @@ It looks as follows:
     "fd47416a-95fb-4206-88b5-b4a8045f75de","GENERIC_STATUS"
     "fd47416a-95fb-4206-88b5-b4a8045f75df","GENERIC_DATA"
 ```
+=== Use the Lua Nexxtender dissector ===
+
+A dissector that can parse the Nexxtender Bluetooth GATT messages is available in [https://github.com/FrankHJCuypers/fuut Wireshark Dissector in Lua for Nexxtender charger BLE].
 
 == GATT UIDs and Handles ==
 
