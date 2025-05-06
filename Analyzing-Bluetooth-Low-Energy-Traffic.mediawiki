@@ -34,7 +34,7 @@ Proceed as follows:
 **** Unpair ''Nexxtmove'' from the the Nexxtender Home. Then pair them again with the Nexxtender Home pin.
 **** Clear the cache from the Bluetooth app. This is no longer possible since Android 14.
 *** goto Settings->Developer Options and enable *Enable Bluetooth HCI snoop log*
-*** Disable and enable bluetooth from the settings menu, Connected devices->Connection preferences--> bluetooth.  If you forget this, then the BLE log will only contain truncated ATT messages and the BLE Gatt cache is not cleared.
+*** Disable and enable bluetooth from the settings menu, Connected devices->Connection preferences->bluetooth.  If you forget this, then the BLE log will only contain truncated ATT messages and the BLE Gatt cache is not cleared.
 *** Run the ''Nexxtmove'' app and perform the operations for which you want a bluetooth log.
 *** Close ''Nexxtmove''
 ** On PC:
