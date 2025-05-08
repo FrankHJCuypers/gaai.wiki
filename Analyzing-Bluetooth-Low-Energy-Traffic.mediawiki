@@ -25,22 +25,25 @@ That provides more stable traffic data.
 The drawback is that it is not in real-time;
 you must configure your mobile phone to take a log of some traffic and then transfer that log from your mobile phone and open it in Wireshark.
 
+Note that this procedure requires the knowledge of the Nexxtender charger bluetooth PIN.
+
 Proceed as follows:
 
 * [https://developer.android.com/studio/debug/dev-options Enable Developer mode on Android].   Instead of ''USB debugging'', you can also enable ''Wireless debugging'', see [https://developer.android.com/tools/adb Android Debug Bridge (adb)].
 * Capturing a BLE log and analyze it with WireShark:
 ** On Android:
-*** Clear the ''Nexxtmove'' BLE GATT cache to make sure the BLE log contains the mapping between GATT UIDs and handles (see [[Analyzing Bluetooth Low Energy Traffic#GATT_UIDs_and_Handles|GATT UIDs and Handles]]). According to [https://squareup.com/help/ca/en/article/6828-clear-your-android-device-s-bluetooth-cache#:~:text=Go%20to%20the%20Settings%20on,Cache%20and%20exit%20your%20Settings Clear Your Android Device’s Bluetooth Cache], this can be done in one of the following ways:
-**** Unpair ''Nexxtmove'' from the the Nexxtender Home. Then pair them again with the Nexxtender Home pin.
-**** Clear the cache from the Bluetooth app. This is no longer possible since Android 14.
-*** goto Settings->Developer Options and enable *Enable Bluetooth HCI snoop log*
-*** Disable and enable bluetooth from the settings menu, Connected devices->Connection preferences->bluetooth.  If you forget this, then the BLE log will only contain truncated ATT messages and the BLE Gatt cache is not cleared.
+*** Clear the ''Nexxtmove'' BLE GATT cache to make sure the BLE log contains the mapping between GATT UIDs and handles (see [[Analyzing Bluetooth Low Energy Traffic#GATT_UIDs_and_Handles|GATT UIDs and Handles]]). It is unclear what the best procedure is to clear the BLE GATT cache. The following way worked most of the time:
+**** In the bluetooth ''Connected devices'', unpair ("Forget") ''HOME''. 
+**** Go to Settings->Connected devices->Connection preferences->bluetooth and disable bluetooth (not elsewhere!). Enable again after a few seconds.
+*** Go to Settings->Developer Options and enable *Enable Bluetooth HCI snoop log*
+*** Go to Settings->Connected devices->Connection preferences->bluetooth and disable bluetooth (not elsewhere!). Enable again after a few seconds. If you forget this, then the BLE log will only contain truncated ATT messages and the BLE Gatt cache is not cleared.
+*** In the bluetooth menu, pair HOME again with the Nexxtender charger PIN.
 *** Run the ''Nexxtmove'' app and perform the operations for which you want a bluetooth log.
 *** Close ''Nexxtmove''
 ** On PC:
 *** run <code>> adb bugreport zipFileName</code>. This will download a <code>zipFileName.zip</code> in the current directory. If <code>> adb devices</code> returns more then one device, then for adb commands that target a device, you must specify the device with -s, like in <code>> adb -s 192.168.0.196:37473 bugreport zipFileName</code>.
-*** Extract <code>FS\data\misc\bluetooth\logs\btsnoop_hci.log</code> from the zip file.
-*** Open <code>btsnoop_hci.log</code> in WireShark.
+*** Extract <code>FS\data\misc\bluetooth\logs\btsnoop_hci.log</code> from the zip file. 
+*** Open <code>btsnoop_hci.log</code> in WireShark. If the <code>btsnoop_hci.log</code> is empty, open the hci_snoop''xxx''.cfa file from the same directory instead. 
 
 == Wireshark ==
 
