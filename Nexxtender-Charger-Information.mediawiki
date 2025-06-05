@@ -2528,7 +2528,27 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | HEX
 |}
 
-TBD
+The next table lists the ''FIRMWARE_COMMAND operation id''s.
+
+<a name="table-65"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | ''FIRMWARE_COMMAND operation ids'''
+|-
+! Operation Id !! Description
+|-
+| 0x02
+| Start
+|-
+| 0x03
+| Stop
+|-
+| 0x03
+| Reset
+|-
+| others?
+|
+|}
 
 === Charging characteristics ===
 
