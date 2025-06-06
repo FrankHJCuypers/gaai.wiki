@@ -2563,7 +2563,7 @@ Writes an 8 byte command, structured as follows.
 | 4
 | dataLength
 | uint32
-| The length of the total firmware data in bytes
+| The total length of the firmware data in bytes
 |-
 | 5
 | 3
