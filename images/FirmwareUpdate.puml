@@ -1,0 +1,48 @@
+@startuml
+skinparam defaultTextAlignment center
+
+!include <tupadr3/common>
+!include <tupadr3/font-awesome/mobile>
+!include <tupadr3/font-awesome-5/charging_station>
+
+participant "<$mobile>\nClient" as GSM
+participant "<$charging_station>\nServer" as Charger
+autonumber
+
+== Initiation ==
+
+GSM -> Charger: Enable notifications for FIRMWARE_STATUS
+GSM -> Charger: Read FIRMWARE_STATUS
+autonumber stop
+return status, errorCode
+autonumber resume
+
+loop (status != IDLE) or (errorCode != 0)
+  GSM -> Charger: Write FIRMWARE_COMMAND(STOP(0x03))
+  ...wait until the charger returns its FIRMWARE_STATUS...
+  GSM <<- Charger: Notify FIRMWARE_STATUS(status, errorCode)
+end
+
+== Body ==
+
+GSM -> Charger: Write FIRMWARE_COMMAND(START(0x02), dataLength)
+
+loop
+  ...wait until the charger returns its FIRMWARE_STATUS...
+  GSM <<- Charger: Notify FIRMWARE_STATUS(status, errorCode)
+  alt (status == NEXT) and (errorCode == 0)
+    GSM -> Charger: Read FIRMWARE_WANTED_CHUNK
+    autonumber stop
+    return chunkNumber
+    autonumber resume
+    GSM -> Charger: Write FIRMWARE_DATA_CHUNK
+  else  (status == FINISH) and (errorCode == 0)
+    break 
+      GSM -> Charger:  Write FIRMWARE_COMMAND(RESET(0x04))
+    end
+  else
+      GSM -> GSM:  Error
+  end
+end
+GSM -> Charger: Disable notifications for FIRMWARE_STATUS
+@enduml

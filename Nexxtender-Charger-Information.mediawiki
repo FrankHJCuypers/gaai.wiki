@@ -2528,6 +2528,32 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | HEX
 |}
 
+
+FIRMWARE_COMMAND, FIRMWARE_STATUS, FIRMWARE_WANTED_CHUNK and FIRMWARE_DATA_CHUNK
+work together to load a new firmware on the device.
+The scenario is as follows:
+
+
+<a name="illustration-23"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Loading a new firmware'''
+|-
+| [[images/FirmwareUpdate.svg]]
+|}
+
+# Client enables FIRMWARE_STATUS notifications
+# Client reads the FIRMWARE_STATUS and extracts ''status'' and ''errorCode''.
+# As long as ''status'' is not IDLE and ''errorCode'' is not 0, the Client writes a STOP(0x03) command to FIRMWARE_COMMAND and
+# waits for a FIRMWARE_STATUS notification with a new ''status'' and ''errorCode''
+# As soon as ''status'' is IDLE and ''errorCode'' is 0, the Client writes a START(0x02) command to FIRMWARE_COMMAND including the ''dataLength'' of the new firmware.
+# The Client waits for a FIRMWARE_STATUS notification with a new ''status'' and ''errorCode''
+# If ''status'' is NEXT and ''errorCode'' is 0, the Client reads FIRMWARE_WANTED_CHUNK and extracts  ''chunkNumber'', and
+# writes the data of the requested chunk to FIRMWARE_DATA_CHUNK and continues with step 6
+# If ''status'' is FINISH and ''errorCode'' is 0, the Client writes RESET(0x04) to FIRMWARE_COMMAND and breaks out the loop
+# If ''status'' is not NEXT or FINISH or ''errorCode'' is not 0, the client considers it as an error.
+# Client disables FIRMWARE_STATUS notifications
+
 ==== FIRMWARE_COMMAND ====
 
 Writes an 8 byte command, structured as follows.
@@ -2627,7 +2653,7 @@ Returns an 8 byte status, structured as follows.
 | 1
 | status
 | uint8
-| Status of the firmware download according to table [[Nexxtender Charger Information#table-66|Status coding]].
+| Status of the firmware download according to table [[Nexxtender Charger Information#table-66|Status coding]]
 |-
 | 2
 | 1
