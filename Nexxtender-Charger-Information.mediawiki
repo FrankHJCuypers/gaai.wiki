@@ -2589,6 +2589,7 @@ Possible ''FIRMWARE_STATUS'' values are in the next table.
 |-
 | Others
 | UNKNOWN
+|
 |}
 
 === Charging characteristics ===
