@@ -2139,7 +2139,7 @@ The next table lists the ''CDR_COMMAND operation id''s.
 <a name="table-55"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | ''CDR_COMMAND operation ids'''
+|+ align="bottom" | '''CDR_COMMAND operation ids'''
 |-
 ! Operation Id !! Description
 |-
@@ -2325,7 +2325,7 @@ The next table lists the ''CCDT_COMMAND operation id''s.
 <a name="table-57"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | ''CCDT_COMMAND operation ids'''
+|+ align="bottom" | '''CCDT_COMMAND operation ids'''
 |-
 ! Operation Id !! Description
 |-
@@ -2577,7 +2577,7 @@ The next table lists the ''FIRMWARE_COMMAND operation id''s.
 <a name="table-65"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | ''FIRMWARE_COMMAND operation ids'''
+|+ align="bottom" | '''FIRMWARE_COMMAND operation ids'''
 |-
 ! Operation Id !! Name !! Description
 |-
