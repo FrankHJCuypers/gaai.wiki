@@ -2553,6 +2553,42 @@ The next table lists the ''FIRMWARE_COMMAND operation id''s.
 |-
 | others?
 |
+|
+|}
+
+==== FIRMWARE_STATUS====
+
+Possible ''FIRMWARE_STATUS'' values are in the next table.
+
+<a name="table-66"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''FIRMWARE_STATUS codes'''
+|-
+! Status Code !! Name !! Description
+|-
+| 0x00 
+| BUSY
+| Charger is busy processing a FIRMWARE_COMMAND?
+|-
+| 0x10
+| IDLE
+| Charger is not busy with a firmware downloading session
+|-
+| 0x11
+| CRC
+| ?
+|-
+| 0x12
+| NEXT
+| The charger is ready to receive the next chunk. Read the wanted chunk number from FIRMWARE_WANTED_CHUNK and write the corresponding chunk data to FIRMWARE_DATA_CHUNK
+|-
+| 0x14
+| FINISHED
+| The complete firmware is loaded to the charger. Restart the charger with the new firmware using the FIRMWARE_COMMAND(RESET).
+|-
+| Others
+| UNKNOWN
 |}
 
 === Charging characteristics ===
