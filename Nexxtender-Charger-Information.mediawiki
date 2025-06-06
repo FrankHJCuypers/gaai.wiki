@@ -2528,6 +2528,8 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | HEX
 |}
 
+==== FIRMWARE_COMMAND operation ids ====
+
 The next table lists the ''FIRMWARE_COMMAND operation id''s.
 
 <a name="table-65"></a>
@@ -2535,16 +2537,19 @@ The next table lists the ''FIRMWARE_COMMAND operation id''s.
 |-
 |+ align="bottom" | ''FIRMWARE_COMMAND operation ids'''
 |-
-! Operation Id !! Description
+! Operation Id !! Name !! Description
 |-
 | 0x02
-| Start
+| START
+| Starts a Firmware loading sequence
 |-
 | 0x03
-| Stop
+| STOP
+| Stops a firmware loading sequence. Firmware loading is aborted?
 |-
 | 0x03
-| Reset
+| RESET
+| Resets the charger after a successful loading sequence. The charger restarts with the new firmware.
 |-
 | others?
 |
