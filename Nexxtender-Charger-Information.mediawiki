@@ -2558,12 +2558,55 @@ The next table lists the ''FIRMWARE_COMMAND operation id''s.
 
 ==== FIRMWARE_STATUS====
 
-Possible ''FIRMWARE_STATUS'' values are in the next table.
+Returns an 8 byte status, structures as follows.
+
+<a name="table-67"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''FIRMWARE_STATUS data format overview'''
+|-
+! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7
+|-
+| statusCode
+| errorCode
+| colspan="6"| Unknown/RFU
+|}
+
+<br>
+
+<a name="table-68"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''FIRMWARE_STATUS data format detail'''
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 1
+| status
+| uint8
+| Status of the firmware download according to table [[Nexxtender Charger Information#table-66|Status coding]].
+|-
+| 2
+| 1
+| errorCode
+| uint8
+| Error code
+|-
+| 2
+| 6
+| Unknown/RFU
+| 
+| 
+|}
+
+
+The following table shows the coding of the ''status'' field.
 
 <a name="table-66"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | '''FIRMWARE_STATUS codes'''
+|+ align="bottom" | '''Status coding'''
 |-
 ! Status Code !! Name !! Description
 |-
