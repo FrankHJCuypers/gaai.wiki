@@ -2591,7 +2591,7 @@ Returns an 8 byte status, structures as follows.
 | 1
 | errorCode
 | uint8
-| Error code
+| Error code. 0x00 is success
 |-
 | 2
 | 6
@@ -2628,7 +2628,7 @@ The following table shows the coding of the ''status'' field.
 |-
 | 0x14
 | FINISHED
-| The complete firmware is loaded to the charger. Restart the charger with the new firmware using the FIRMWARE_COMMAND(RESET).
+| The complete firmware is loaded to the charger. If the errorCode is 0x00, restart the charger with the new firmware using the FIRMWARE_COMMAND(RESET).
 |-
 | Others
 | UNKNOWN
