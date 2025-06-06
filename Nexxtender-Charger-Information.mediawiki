@@ -2540,7 +2540,7 @@ Writes an 8 byte command, structured as follows.
 ! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7
 |-
 | operationId
-| dataLength
+| colspan="4"| dataLength
 | colspan="3"| Unknown/RFU
 |}
 
