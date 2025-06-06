@@ -2609,7 +2609,7 @@ Returns an 8 byte status, structured as follows.
 |-
 ! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7
 |-
-| statusCode
+| status
 | errorCode
 | colspan="6"| Unknown/RFU
 |}
