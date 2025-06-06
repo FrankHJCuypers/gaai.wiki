@@ -2677,6 +2677,56 @@ The following table shows the coding of the ''status'' field.
 |
 |}
 
+==== FIRMWARE_WANTED_CHUNK====
+
+Returns a 2 byte status, structured as follows.
+
+<a name="table-71"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''FIRMWARE_WANTED_CHUNCK data format overview'''
+|-
+! 0 !! 1
+|-
+| colspan="2"| chunkNumber
+|}
+
+<br>
+
+<a name="table-72"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''FIRMWARE_WANTED_CHUNCK data format detail'''
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 2
+| chunkNumber
+| uint16
+| Number of the firmware data chunk expected
+|}
+
+==== FIRMWARE_DATA_CHUNK====
+
+Sends a 16-byte or 64-byte chunk of the firmware.
+If the charger is an ''Nexxtender Home'', the chunk size is 64.
+If the charger is an ''Nexxtender Mobile'',the chunk size is 16.
+
+<a name="table-73"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''FIRMWARE_DATA_CHUNCK data format detail'''
+|-
+! Offset !! Length !! Name !! Type !! Description
+|-
+| 0
+| 16 or 64
+| chunk
+| uint8[16 or 64]
+| The firmware data chunk corresponding with the chunkNumber returned in FIRMWARE_WANTED_CHUNCK
+|}
+
 === Charging characteristics ===
 
 The following Characteristics of the ''Charging'' service are used.
