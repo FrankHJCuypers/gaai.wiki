@@ -2615,7 +2615,7 @@ The next table lists the ''FIRMWARE_COMMAND operation id''s.
 | STOP
 | Stops a firmware loading sequence. Firmware loading is aborted?
 |-
-| 0x03
+| 0x04
 | RESET
 | Resets the charger after a successful loading sequence. The charger restarts with the new firmware.
 |-
