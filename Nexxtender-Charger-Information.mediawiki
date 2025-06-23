@@ -2655,7 +2655,7 @@ Returns an 8 byte status, structured as follows.
 | uint8
 | Status of the firmware download according to table [[Nexxtender Charger Information#table-66|Status coding]]
 |-
-| 2
+| 1
 | 1
 | errorCode
 | uint8
