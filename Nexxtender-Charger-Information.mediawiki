@@ -448,7 +448,7 @@ The following Bluetooth SIG predefined and Nexxtender specific GATT services are
 | CCDT
 |-
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c9'''
-| FIRMWARE
+| Firmware 
 |-
 | fd47416a-95fb-4206-88b5-b4a8045f75'''ce'''
 | CHARGING
@@ -2490,7 +2490,7 @@ The 16 bytes are structured as follows.
 The following Characteristics of the ''Firmware'' service are used.
 
 '''Note''': If the charger is an ''Nexxtender Home'', these characteristics are send under the Generic (C1) service.
-If the charger is an ''Nexxtender Mobile'', these characteristics are send under the FIRMWARE(C9) service.
+If the charger is an ''Nexxtender Mobile'', these characteristics are send under the Firmware(C9) service.
 
 <a name="table-39"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -2501,7 +2501,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x0029
 | fd47416a-95fb-4206-88b5-b4a8045f75'''ca'''
-| FIRMWARE_COMMAND
+| Firmware Command
 |
 | √
 |
@@ -2510,7 +2510,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x002b
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cb'''
-| FIRMWARE_STATUS
+| Firmware Status
 | √
 |
 |
@@ -2519,7 +2519,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x002e
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cc'''
-| FIRMWARE_WANTED_CHUNK
+| Firmware Wanted Chunk
 | √
 |
 |
@@ -2528,7 +2528,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x0031
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cd'''
-| FIRMWARE_DATA_CHUNK
+| Firmware Data Chunk
 |
 | √
 |
@@ -2537,7 +2537,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |}
 
 
-FIRMWARE_COMMAND, FIRMWARE_STATUS, FIRMWARE_WANTED_CHUNK and FIRMWARE_DATA_CHUNK
+''Firmware Command'', ''Firmware Status'', ''Firmware Wanted Chunk'' and ''Firmware Data Chunk''
 work together to load a new firmware on the device.
 The scenario is as follows:
 
