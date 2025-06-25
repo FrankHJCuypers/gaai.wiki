@@ -131,39 +131,39 @@ It is possible that the mapping is different for other versions of ''Gaai'' or N
 |-
 | 0x0014 || 20 || 0000'''2a27'''-0000-1000-8000-00805f9b34fb || Hardware Revision String
 |-
-| 0x001b || 27 || fd47416a-95fb-4206-88b5-b4a8045f75'''c2''' || CDR_COMMAND
+| 0x001b || 27 || fd47416a-95fb-4206-88b5-b4a8045f75'''c2''' || CDR Command
 |-
-| 0x001c || 29 || fd47416a-95fb-4206-88b5-b4a8045f75'''c3''' || CDR_STATUS
+| 0x001c || 29 || fd47416a-95fb-4206-88b5-b4a8045f75'''c3''' || CDR Status
 |-
-| 0x0020 || 32 || fd47416a-95fb-4206-88b5-b4a8045f75'''c4''' || CDR_RECORD
+| 0x0020 || 32 || fd47416a-95fb-4206-88b5-b4a8045f75'''c4''' || CDR Record
 |-
-| 0x0022 || 34 || fd47416a-95fb-4206-88b5-b4a8045f75'''c6''' || CCDT_COMMAND
+| 0x0022 || 34 || fd47416a-95fb-4206-88b5-b4a8045f75'''c6''' || CCDT Command
 |-
-| 0x0024 || 36 || fd47416a-95fb-4206-88b5-b4a8045f75'''c7''' || CCDT_STATUS
+| 0x0024 || 36 || fd47416a-95fb-4206-88b5-b4a8045f75'''c7''' || CCDT Status
 |-
-| 0x0027 || 39 || fd47416a-95fb-4206-88b5-b4a8045f75'''c8''' || CCDT_RECORD
+| 0x0027 || 39 || fd47416a-95fb-4206-88b5-b4a8045f75'''c8''' || CCDT Record
 |-
-| 0x0029 || 41 || fd47416a-95fb-4206-88b5-b4a8045f75'''ca''' || FIRMWARE_COMMAND
+| 0x0029 || 41 || fd47416a-95fb-4206-88b5-b4a8045f75'''ca''' || Firmware Command
 |-
-| 0x002b || 43 || fd47416a-95fb-4206-88b5-b4a8045f75'''cb''' || FIRMWARE_STATUS
+| 0x002b || 43 || fd47416a-95fb-4206-88b5-b4a8045f75'''cb''' || Firmware Status
 |-
-| 0x002e || 46 || fd47416a-95fb-4206-88b5-b4a8045f75'''cc''' || FIRMWARE_WANTED_CHUNK
+| 0x002e || 46 || fd47416a-95fb-4206-88b5-b4a8045f75'''cc''' || Firmware Wanted Chunck
 |-
-| 0x0031 || 49 || fd47416a-95fb-4206-88b5-b4a8045f75'''cd''' || FIRMWARE_DATA_CHUNK
+| 0x0031 || 49 || fd47416a-95fb-4206-88b5-b4a8045f75'''cd''' || Firmware Data Chunck
 |-
-| 0x0033 || 51 || fd47416a-95fb-4206-88b5-b4a8045f75'''cf''' || CHARGING_BASIC_DATA
+| 0x0033 || 51 || fd47416a-95fb-4206-88b5-b4a8045f75'''cf''' || Charging Basic Data
 |-
-| 0x0036 || 54 || fd47416a-95fb-4206-88b5-b4a8045f75'''d0''' || CHARGING_GRID_DATA
+| 0x0036 || 54 || fd47416a-95fb-4206-88b5-b4a8045f75'''d0''' || Charging Grid Data
 |-
-| 0x0039 || 57 || fd47416a-95fb-4206-88b5-b4a8045f75'''da''' || CHARGING_CAR_DATA
+| 0x0039 || 57 || fd47416a-95fb-4206-88b5-b4a8045f75'''da''' || Charging Car Data
 |-
-| 0x003c || 60 || fd47416a-95fb-4206-88b5-b4a8045f75'''db''' || CHARGING_ADVANCED_DATA
+| 0x003c || 60 || fd47416a-95fb-4206-88b5-b4a8045f75'''db''' || Charging Advanced Data
 |-
-| 0x003F || 63 || fd47416a-95fb-4206-88b5-b4a8045f75'''dd''' || GENERIC_COMMAND
+| 0x003F || 63 || fd47416a-95fb-4206-88b5-b4a8045f75'''dd''' || Generic Command
 |-
-| 0x0041 || 65 || fd47416a-95fb-4206-88b5-b4a8045f75'''de''' || GENERIC_STATUS
+| 0x0041 || 65 || fd47416a-95fb-4206-88b5-b4a8045f75'''de''' || Generic Status
 |-
-| 0x0044 || 68 || fd47416a-95fb-4206-88b5-b4a8045f75'''df''' || GENERIC_DATA
+| 0x0044 || 68 || fd47416a-95fb-4206-88b5-b4a8045f75'''df''' || Generic Data
 |}
 
 
