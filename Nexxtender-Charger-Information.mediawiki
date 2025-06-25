@@ -410,12 +410,12 @@ BLE GATT services and characteristics are addressed using UUIDs. The server buil
 
 === Services ===
 
-The following GATT services are used.
+The following Bluetooth SIG predefined and Nexxtender specific GATT services are used.
 
 <a name="table-5"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | '''GATT services used'''
+|+ align="bottom" | '''Bluetooth SIG predefined GATT services used'''
 |-
 ! UUID !! Name 
 |-
@@ -427,6 +427,14 @@ The following GATT services are used.
 |-
 | 0000'''180a'''-0000-1000-8000-00805f9b34fb
 | Device Information
+|}
+
+<a name="table-74"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Nexxtender specific GATT services used'''
+|-
+! UUID !! Name 
 |-
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c0'''
 | Advertisement 
