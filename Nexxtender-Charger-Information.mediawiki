@@ -378,7 +378,7 @@ The following UUID's are used in the advertisement packet.
 |-
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c0'''
 | Service Data in table [[Nexxtender Charger Information#table-2|Advertisement]] and table [[Nexxtender Charger Information#table-3|Advertisement packet data structure decoding]]. 
-Note that this UUID is the same as the ones in table [[Nexxtender Charger Information#table-5GATT services used]], 
+Note that this UUID is the same as the one in table [[Nexxtender Charger Information#table-5|GATT services used]], 
 except for the last byte that is 0xC0.
 |-
 | ecb0583a-d71b-43d2-a4fd-d5367063032d
