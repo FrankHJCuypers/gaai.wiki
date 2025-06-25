@@ -44,5 +44,6 @@ loop
       GSM -> GSM:  Error
   end
 end
+== Finish ==
 GSM -> Charger: Disable notifications for FIRMWARE_STATUS
 @enduml
