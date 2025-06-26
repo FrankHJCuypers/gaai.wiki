@@ -10,11 +10,11 @@ participant "<$mobile>\nClient" as GSM
 participant "<$charging_station>\nServer" as Charger
 ...Wait until the charger updates some data...
 autonumber
-GSM <<- Charger: Notify CHARGING_ADVANCED_DATA value
+GSM <<- Charger: Notify **Charging Advanced Data** value
 autonumber stop
 ...Wait until the charger updates some data...
 autonumber resume
-GSM <<- Charger: Notify CHARGING_ADVANCED_DATA value
+GSM <<- Charger: Notify **Charging Advanced Data** value
 autonumber stop
 ...Wait until the charger updates some data...
 

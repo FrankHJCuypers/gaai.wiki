@@ -9,17 +9,17 @@ skinparam defaultTextAlignment center
 participant "<$mobile>\nClient" as GSM
 participant "<$charging_station>\nServer" as Charger
 autonumber
-GSM -> Charger: Write GENERIC_COMMAND(Time Set (0x4001))
+GSM -> Charger: Write **Generic Command**[Time:Time Set (0x4001)]
 autonumber stop
 return error code
 ...Wait until the charger is ready to set the time...
 autonumber resume
-GSM <<- Charger: Notify GENERIC_STATUS(READY(0x4001))
-GSM -> Charger: Write the time to GENERIC_DATA
+GSM <<- Charger: Notify **Generic Status**[Time:READY(0x4001)]
+GSM -> Charger: Write the time to **Generic Data**
 autonumber stop
 return error code
 ...Wait for data to be written...
 autonumber resume "<font color=red>"
-GSM <<[#red]- Charger: <font color=red>Notify GENERIC_STATUS(SUCCESS(0x4002))
+GSM <<[#red]- Charger: <font color=red>Notify **Generic Status**[Time:SUCCESS(0x4002)]
 
 @enduml
