@@ -20,7 +20,7 @@ loop status == Badge:NEXT(0x3005)
    autonumber stop
    return UID
    autonumber resume
-   GSM -> Charger: Write **Generic COmmand**[Badge:Badge list next (0x3006)]
+   GSM -> Charger: Write **Generic Command**[Badge:Badge list next (0x3006)]
    ...Wait until the charger returns its badge listing state...
    GSM <<- Charger: Notify **Generic Status**[status]
 end

@@ -904,7 +904,7 @@ If the limit is reached, it is expected that older records are overwritten.
 
 ===== Generic Data format =====
 
-**Generic Data** returns 20 bytes related to an event. 
+'''Generic Data''' returns 20 bytes related to an event. 
 Events can happen anytime, not only during the start/stop time frame of a [[Nexxtender Charger Information#cdr-characteristics|CDR record]].
 The 20 bytes are structured as follows.
 
@@ -1131,7 +1131,7 @@ Until now, no Metrics messages where seen in BLE traces.
 <a name="table-61"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | ''''''Generic Data''' data format overview'''
+|+ align="bottom" | '''Generic Data data format overview'''
 |-
 ! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14 !! 15 !! 16 !! 17 !! 18 !! 19
 |-
@@ -1143,7 +1143,7 @@ Until now, no Metrics messages where seen in BLE traces.
 <a name="table-62"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | ''''''Generic Data''' data format detail'''
+|+ align="bottom" | '''Generic Data data format detail'''
 |-
 ! Offset !! Length !! Name !! Type !! Description
 |-
@@ -1241,7 +1241,7 @@ The procedure is as follows:
 
 # Client writes '''Generic Command'''[Badge:Add badge in default charging mode (0x3001)].
 # Client is notified of a '''Generic Status''' change, containing the new status code Badge:WAIT_ADD(0x3001), indicating that the Nexxtender Home is waiting for the new badge to be presented by the user. After the badge is presented, the Client is notified with a '''Generic Status''' change.
-# If the returned status is Badge:ADDED0x3008), the new badge is successfully added, 
+# If the returned status is Badge:ADDED(0x3008), the new badge is successfully added, 
 # and the client reads '''Generic Data''' and gets the UID data of the new badge.
 # If the returned status is Badge:EXISTS(0x3009), the presented badge already existed in the Nexxtender Home. Nothing is changed.
 
@@ -1310,7 +1310,7 @@ Regardless of the Default charging settings, the newly added badge will always l
 
 This operation starts the procedure for adding a badge to the Nexxtender Home. The new badge will always load in the MAX charging mode, independently of the default charging mode.
 
-The procedure is exactly the same as for [[Nexxtender Charger Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]], except that command [Badge:Add badge in default charging mode (0x3001)] is replaced with [Badge:Add badge in MAX charging mode (0x3002)]. Also the status code Badge:WAIT_ADD(0x3002) is expected instead of Badge:WAIT_ADD(0x3001).
+The procedure is exactly the same as for [[Nexxtender Charger Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]], except that command <nowiki>[</nowiki>Badge:Add badge in default charging mode (0x3001)<nowiki>]</nowiki> is replaced with <nowiki>[</nowiki>Badge:Add badge in MAX charging mode (0x3002)<nowiki>]</nowiki>. Also the status code Badge:WAIT_ADD(0x3002) is expected instead of Badge:WAIT_ADD(0x3001).
 
 <a name="illustration-22"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -1352,10 +1352,10 @@ The procedure is as follows:
 | [[images/BadgeList.svg]]
 |}
 
-# Client writes '''Generic Command'''[Badge:Badge list start (0x3005)]
+# Client writes '''Generic Command'''<nowiki>[</nowiki>Badge:Badge list start (0x3005)<nowiki>]</nowiki>
 # Client is notified of a '''Generic Status''' change, containing the new status.
 # If the status is Badge:NEXT(0x3005), then the client reads '''Generic Data''' and gets the UID of the badge. The returned format equals the one described in [[Nexxtender Charger Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]]. The context (Default or MAX charging mode) is apparently not returned,
-# and the Client writes '''Generic Command'''[Badge:Badge list next (0x3006)],
+# and the Client writes '''Generic Command'''<nowiki>[</nowiki>Badge:Badge list next (0x3006)<nowiki>]</nowiki>,
 # and the Client is notified of a '''Generic Status''' change, containing the new status. Repeat from step 3.
 # If the status is Badge:FINISH(0x3007), the Client has successfully obtained the complete list.
 # If the status is anything else, there was an error.
@@ -1418,7 +1418,7 @@ This is an operation that writes the time.
 |}
 
 
-# Client writes '''Generic Command'''[Time:Time Set(0x4001)]
+# Client writes '''Generic Command'''<nowiki>[</nowiki>Time:Time Set(0x4001)<nowiki>]</nowiki>
 # Client is notified of a '''Generic Status''' change, containing the new status code Time:READY(0x4001), indicating that the generic data is ready to be written.
 # The client writes a '''Generic Data''' with the time to set.
 # Client is notified of a '''Generic Status''' change, containing the new Time:SUCCESS(0x4002), indicating that the time was successfully written. But in practice it seems that the Nexxtender Home never sends this Time:SUCCESS(0x4002).
@@ -1461,7 +1461,7 @@ This is an operation that reads the time.
 | [[images/TimeGet.svg]]
 |}
 
-# Client writes '''Generic Command'''[Time:Time Get(0x4002)]
+# Client writes '''Generic Command'''<nowiki>[</nowiki>Time:Time Get(0x4002)<nowiki>]</nowiki>
 # Client is notified of a '''Generic Status''' change, containing the new status Time:POPPED(0x4003), indicating that the generic data is ready to be read.
 # The client reads '''Generic Data''' and gets the requested time.
 
@@ -1948,7 +1948,7 @@ behave as if ''iCapacity'' is set to ''maxGrid''.
 
 ===== Config operations ids =====
 
-The next table list the ''Config Operation'' id's. The [Config:Config Set(0x5001)] and [Config:Config Get(0x5002)] operations are used to exchange the [[Nexxtender Charger Information#config_1_0-format|Config_1_0 format]] and [[Nexxtender Charger Information#config_1_1-format|Config_1_1 format]]. The [Config:Config CBOR Set(0x5003)] and [Config:Config CBOR Get(0x5004)] operations are used to exchange the [[Nexxtender Charger Information#config_cbor-format|Config_CBOR format]].
+The next table list the ''Config Operation'' id's. The <nowiki>[<n/owiki>Config:Config Set(0x5001)<nowiki>]</nowiki> and <nowiki>[</nowiki>Config:Config Get(0x5002)<nowiki>]</nowiki> operations are used to exchange the [[Nexxtender Charger Information#config_1_0-format|Config_1_0 format]] and [[Nexxtender Charger Information#config_1_1-format|Config_1_1 format]]. The <nowiki>[</nowiki>Config:Config CBOR Set(0x5003)<nowiki>]</nowiki> and <nowiki>[</nowiki>Config:Config CBOR Get(0x5004)<nowiki>]</nowiki> operations are used to exchange the [[Nexxtender Charger Information#config_cbor-format|Config_CBOR format]].
 
 <a name="table-35"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -2018,7 +2018,7 @@ The expected success scenario is as follows:
 | [[images/SetConfigSuccess.svg]]
 |}
 
-# Client writes '''Generic Command'''[Config:Config Set(0x5001)]
+# Client writes '''Generic Command'''<nowiki>[</nowiki>Config:Config Set(0x5001)<nowiki>]</nowiki>
 # Client is notified of a '''Generic Status''' change, containing the status code Config:READY(0x5001), indicating that the generic data is ready to be written.
 # The client writes a '''Generic Data''' with the actual data that must be written for Config:Config Set(0x5001). This is either the [[Nexxtender Charger Information#config_1_0-format|Config_1_0 format]] or [[Nexxtender Charger Information#config_1_1-format|Config_1_1 format]].
 # Client is notified of a '''Generic Status''' change, containing the new status Config:SUCCESS(0x5002), indicating that the data was successfully written.
@@ -2036,7 +2036,7 @@ The expected success scenario is as follows:
 | [[images/SetConfigCBORSuccess.svg]]
 |}
 
-# Client writes '''Generic Command'''[Config:Config CBOR Set(0x5003)]
+# Client writes '''Generic Command'''<nowiki>[</nowiki>Config:Config CBOR Set(0x5003)<nowiki>]</nowiki>
 # Client is notified of a '''Generic Status''' change, containing the new status Config:READY(0x5004), indicating that the generic data is ready to be written.
 # The client writes a '''Generic Data''' with the actual data that must be written for Config Set. This is the [[Nexxtender Charger Information#config_cbor-format|Config_CBOR format]].
 # Client is notified of a '''Generic Status''' change, containing the new status Config:SUCCESS(0x5005), indicating that the data was successfully written.
@@ -2053,7 +2053,7 @@ This is an operation that reads several configuration values. The expected succe
 | [[images/GetConfigSuccess.svg]]
 |}
 
-# Client writes '''Generic Command'''[Config:Config Get(0x5002)]
+# Client writes '''Generic Command'''<nowiki>[</nowiki>Config:Config Get(0x5002)<nowiki>]</nowiki>
 # Client is notified of a '''Generic Status''' change, containing the new status Config:POPPED(0x5003), indicating that the generic data is ready to be read.
 # The client reads '''Generic Data''' and gets the requested data. This is either the [[Nexxtender Charger Information#config_1_0-format|Config_1_0 format]] or [[Nexxtender Charger Information#config_1_1-format|Config_1_1 format]].
 
@@ -2069,7 +2069,7 @@ This is an operation that reads several configuration values. The expected succe
 | [[images/GetConfigCBORSuccess.svg]]
 |}
 
-# The client writes '''Generic Command'''[Config:Config CBOR Get(0x5004)]
+# The client writes '''Generic Command'''<nowiki>[</nowiki>Config:Config CBOR Get(0x5004)<nowiki>]</nowiki>
 # Client is notified of a '''Generic Status''' change, containing the new status Config:POPPED(0x5006), indicating that the generic data is ready to be read.
 # The client reads '''Generic Data''' and gets the requested data. This is the [[Nexxtender Charger Information#config_cbor-format|Config_CBOR format]].
 
@@ -2264,8 +2264,8 @@ SessionStopEnergy-SessionStartEnergy is the amount of energy in Wh consumed in t
 
 The following Characteristics of the ''CCDT'' service are used.
 
-'''Note''': If the charger is an ''Nexxtender Home'', these characteristics are send under the Generic (C1) service.
-If the charger is an ''Nexxtender Mobile'', these characteristics are send under the CCDT(C5) service.
+'''Note''': If the charger is an ''Nexxtender Home'', these characteristics are send under the '''Generic''' (C1) service.
+If the charger is an ''Nexxtender Mobile'', these characteristics are send under the '''CCDT'''(C5) service.
 
 <a name="table-38"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -2499,7 +2499,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x0029
 | fd47416a-95fb-4206-88b5-b4a8045f75'''ca'''
-| Firmware Command
+| '''Firmware Command'''
 |
 | √
 |
@@ -2508,7 +2508,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x002b
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cb'''
-| Firmware Status
+| '''Firmware Status'''
 | √
 |
 |
@@ -2517,7 +2517,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x002e
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cc'''
-| Firmware Wanted Chunk
+| '''Firmware Wanted Chunk'''
 | √
 |
 |
@@ -2526,7 +2526,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x0031
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cd'''
-| Firmware Data Chunk
+| '''Firmware Data Chunk'''
 |
 | √
 |
@@ -2535,7 +2535,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |}
 
 
-''Firmware Command'', ''Firmware Status'', ''Firmware Wanted Chunk'' and ''Firmware Data Chunk''
+'''Firmware Command''', '''Firmware Status''', '''Firmware Wanted Chunk''' and '''Firmware Data Chunk'''
 work together to load a new firmware on the device.
 The scenario is as follows:
 
@@ -2581,7 +2581,7 @@ Writes an 8 byte command, structured as follows.
 <a name="table-70"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | ''''''Firmware Command''' data format detail'''
+|+ align="bottom" | '''Firmware Command data format detail'''
 |-
 ! Offset !! Length !! Name !! Type !! Description
 |-
@@ -2728,7 +2728,7 @@ Returns a 2 byte status, structured as follows.
 <a name="table-72"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | ''''Firmware Wanted Chunk data format detail'''
+|+ align="bottom" | '''Firmware Wanted Chunk data format detail'''
 |-
 ! Offset !! Length !! Name !! Type !! Description
 |-
@@ -2756,15 +2756,15 @@ If the charger is an ''Nexxtender Mobile'', the chunk size is 16.
 | 16 or 64
 | chunk
 | uint8[16 or 64]
-| The firmware data chunk corresponding with the chunkNumber returned in **Firmware Wanted Chunk**
+| The firmware data chunk corresponding with the chunkNumber returned in '''Firmware Wanted Chunk'''
 |}
 
 === Charging characteristics ===
 
 The following Characteristics of the ''Charging'' service are used.
 
-'''Note''': If the charger is an ''Nexxtender Home'', these characteristics are send under the **Generic** (C1) service.
-If the charger is an ''Nexxtender Mobile'', these characteristics are send under the **Charging** (CE) service.
+'''Note''': If the charger is an ''Nexxtender Home'', these characteristics are send under the '''Generic''' (C1) service.
+If the charger is an ''Nexxtender Mobile'', these characteristics are send under the '''Charging''' (CE) service.
 
 <a name="table-40"></a>
 {| class="wikitable" style="margin:auto" align="center"

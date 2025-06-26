@@ -9,7 +9,7 @@ skinparam defaultTextAlignment center
 participant "<$mobile>\nClient" as GSM
 participant "<$charging_station>\nServer" as Charger
 autonumber
-GSM -> Charger: Write **Generic Command**[Config:Config_Set(0x5001)]
+GSM -> Charger: Write **Generic Command**[Config:Config Set(0x5001)]
 autonumber stop
 return error code
 ...Wait until the charger is ready to accept data...

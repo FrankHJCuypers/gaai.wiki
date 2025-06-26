@@ -9,11 +9,11 @@ skinparam defaultTextAlignment center
 participant "<$mobile>\nClient" as GSM
 participant "<$charging_station>\nServer" as Charger
 autonumber
-GSM -> Charger: Write GENERIC_COMMAND(Operation)
+GSM -> Charger: Write **Generic Command**[Operation]
 autonumber stop
 return error code
 ...Wait until the operation is completed...
 autonumber resume
-GSM <<- Charger: Notify GENERIC_STATUS(status)
+GSM <<- Charger: Notify **Generic Status**[status]
 
 @enduml
