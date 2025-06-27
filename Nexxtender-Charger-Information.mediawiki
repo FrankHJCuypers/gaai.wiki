@@ -129,11 +129,11 @@ The following diagram gives an overview of the complete Nexxtender ecosystem.
 The following elements play a role.
 
 * In the '''Power''' domain:
-** The '''Power Grid''' delivers the power P<sub>Grid </sub>to the House and the Nexxtender Home Charger. If the solar panels produce more power then the consumption of the home and the Nexxtender Home charger, the power P<sub>Grid </sub>from the grid is negative and power is injected in the grid.
+** The '''Power Grid''' delivers the power P<sub>Grid </sub>to the House and the ''Nexxtender Home'' Charger. If the solar panels produce more power then the consumption of the home and the ''Nexxtender Home'' charger, the power P<sub>Grid </sub>from the grid is negative and power is injected in the grid.
 ** The optional '''Solar Panels '''delivers the power P<sub>Solar </sub>if the sun is shining.
 ** The '''House''' consumes the power P<sub>House</sub> in function of the appliances that are using power.
 ** The '''Nexxtender Home Charger''' consumes the power P<sub>Charger</sub> when the EV is charging.
-** The '''EV''' consumes P<sub>EV</sub> when it is charging. P<sub>EV</sub> equals P<sub>Charger </sub>minus the consumption of the Nexxtender Home charger itself.
+** The '''EV''' consumes P<sub>EV</sub> when it is charging. P<sub>EV</sub> equals P<sub>Charger </sub>minus the consumption of the ''Nexxtender Home'' charger itself.
 ** P<sub>Grid</sub> = P<sub>House</sub> + P<sub>Charger</sub> - P<sub>Solar</sub>
 ** The power can be 1 phase or 3 phases.
 * In the '''Control''' domain:
@@ -142,28 +142,28 @@ The following elements play a role.
 *** Communicates over ISO/IEC 14443-3 with a Badge.
 *** Measures P<sub>Grid </sub> with a CT to know how much P<sub>EV </sub>to deliver in ECO mode.
 ** The '''Nexxtmove app''' 
-*** Communicates with the Nexxtender Home charger and the [http://www.Nexxtmove.me/ www.Nexxtmove.me] website.
+*** Communicates with the ''Nexxtender Home'' charger and the [http://www.Nexxtmove.me/ www.Nexxtmove.me] website.
 *** A [http://www.Nexxtmove.me/ www.Nexxtmove.me] account is required for the Nexxtmove app to work.
-*** Allows to control the Nexxtender Home charger. It is possible to configure the Nexxtender Home charger, add badges, start/stop a charging session etc.
+*** Allows to control the ''Nexxtender Home'' charger. It is possible to configure the ''Nexxtender Home'' charger, add badges, start/stop a charging session etc.
 *** Synchronizes data, including data on charging sessions, to the [http://www.Nexxtmove.me/ www.Nexxtmove.me] website.
-*** An'' Nexxtmove Installer app'' exists that is used by the installer installing the Nexxtender Home charger. It has some more functionality then the regular Nexxtmove app that can be used to do the initial setup of the system. It is also the ''Nexxtmove Installer app ''that knows how to generate the BLE pairing PIN from the Nexxtender Home charger's PN and SN. The ''Nexxtmove Installer app'' requires a special Installer account.
+*** An'' Nexxtmove Installer app'' exists that is used by the installer installing the ''Nexxtender Home'' charger. It has some more functionality then the regular Nexxtmove app that can be used to do the initial setup of the system. It is also the ''Nexxtmove Installer app ''that knows how to generate the BLE pairing PIN from the ''Nexxtender Home'' charger's PN and SN. The ''Nexxtmove Installer app'' requires a special Installer account.
 ** The [http://www.NExxtmove.me/ '''www.Nexxtmove.me'''] website
 *** Requires an account
-*** Controls the Nexxtmove app which in turn controls the Nexxtender Home charger.
-*** Receives all information about charging events on the Nexxtender Home charger.
-*** If the Nexxtender Home charger is provided by an employer to an employee, [http://www.Nexttmove.me/ www.Nexxtmove.me] controls the refunding of the employee by the employer.
-*** Several providers of chargers rebrand this website. For instance if your employer provided you with a Nexxtender Home charger via Q8, the Q8 electric website is actually www.Nexxtmove.me
+*** Controls the Nexxtmove app which in turn controls the ''Nexxtender Home'' charger.
+*** Receives all information about charging events on the ''Nexxtender Home'' charger.
+*** If the ''Nexxtender Home'' charger is provided by an employer to an employee, [http://www.Nexttmove.me/ www.Nexxtmove.me] controls the refunding of the employee by the employer.
+*** Several providers of chargers rebrand this website. For instance if your employer provided you with a ''Nexxtender Home'' charger via Q8, the Q8 electric website is actually www.Nexxtmove.me
 ** The '''Badge'''
-*** Needs to be programmed before it can be used. Programming involves the use of the Nexxtmove app and the Nexxtender Home charger.
-*** Starting a charging session on the Nexxtender Home charger with a badge is possible, even without a [http://www.Nexxtmove.me/ www.Nexxtmove.me] account, provided that the badge was already configured with an account.
+*** Needs to be programmed before it can be used. Programming involves the use of the Nexxtmove app and the ''Nexxtender Home'' charger.
+*** Starting a charging session on the ''Nexxtender Home'' charger with a badge is possible, even without a [http://www.Nexxtmove.me/ www.Nexxtmove.me] account, provided that the badge was already configured with an account.
 *** The badges that I have seen are simple MIFARE Classic badges. The outdated security of MIFARE Classic is not even used; only the ISO/IEC 14443-3 Unique ID of the badge is used to determine who pays.
-** The CT measures P<sub>Grid </sub>and provides the information to the Nexxtender Home charger.
+** The CT measures P<sub>Grid </sub>and provides the information to the ''Nexxtender Home'' charger.
 
-In case of the Nexxtender Mobile charger, there is no CT to measure P<sub>Grid </sub> and no possibility to use Badges.
+In case of the ''Nexxtender Mobile'' charger, there is no CT to measure P<sub>Grid </sub> and no possibility to use Badges.
 
 == Product Number, Serial number, PIN and pairing ==
 
-The Nexxtender Home and Mobile have a sticker on the bottom, mentioning its product number (PN) and serial number (SN). This is the sole information needed by Nexxtmove app to pair with the correct device.
+The ''Nexxtender Home'' and Mobile have a sticker on the bottom, mentioning its product number (PN) and serial number (SN). This is the sole information needed by Nexxtmove app to pair with the correct device.
 
 The product number has the format ''AAAAA-RR ''with 
 
@@ -215,7 +215,7 @@ So when searching for a Nexxtender Charger with a specific SN, the BLE client ca
 
 When the MAC of the device is already known (using a scanner like LightBlue or nRF Connect), the MAC can be used to directly connected with the device.
 
-Next table shows a raw advertisement packet from a Nexxtender Home as it can be seen using LightBlue.
+Next table shows a raw advertisement packet from a ''Nexxtender Home'' as it can be seen using LightBlue.
 
 <a name="table-2"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -364,7 +364,7 @@ Splitting the advertisement packet in its components according to these document
 |
 |}
 
-The Advertisement package has the same structure on a Nexxtender Mobile.
+The Advertisement package has the same structure on a ''Nexxtender Mobile''.
 The only difference is that the value for the ''Complete Local Name'' is "Mobile" or 0x4D6F62696C65.
 
 The following UUID's are used in the advertisement packet.
@@ -509,8 +509,8 @@ The following Characteristics of the ''Generic Access'' service are used.
 
 ==== Device Name characteristic ====
 
-The Nexxtender Home returns the ASCII string “HOME2_”
-The Nexxtender Mobile returns the ASCII string “MOBILE_”
+The ''Nexxtender Home'' returns the ASCII string “HOME2_”
+The ''Nexxtender Mobile'' returns the ASCII string “MOBILE_”
 
 ==== Appearance characteristic ====
 
@@ -621,10 +621,10 @@ Each string is 0x00-terminated and maximum 16 bytes in length. An example of the
 
 === Generic characteristics ===
 
-The Generic service is only available on the Nexxtender Home, not on the Nexxtender Mobile.
-So none of its Characteristics are available on the Nexxtender Mobile.
+The Generic service is only available on the ''Nexxtender Home'', not on the ''Nexxtender Mobile''.
+So none of its Characteristics are available on the ''Nexxtender Mobile''.
 
-The following Characteristics of the ''Generic'' service are used by the Nexxtender Home.
+The following Characteristics of the ''Generic'' service are used by the ''Nexxtender Home''.
 
 <a name="table-10"></a>
 {| class="wikitable" style="margin:auto" align="center"
@@ -1225,7 +1225,7 @@ Possible Badge'' status'' values are in the next table.
 
 ===== Add badge in default charging mode operation =====
 
-This operation starts the procedure for adding a badge to the whitelist of the Nexxtender Home. 
+This operation starts the procedure for adding a badge to the whitelist of the ''Nexxtender Home''. 
 The whitelist is the list of badges allowed in Private mode.
 The new badge will always load in the default charging mode; i.e. ECO or MAX as set in the ''Mode'' field from section [[Nexxtender Charger Information#config_1_0-format|Config_1_0 format]].
 
@@ -1240,10 +1240,10 @@ The procedure is as follows:
 |}
 
 # Client writes '''Generic Command'''[Badge:Add badge in default charging mode (0x3001)].
-# Client is notified of a '''Generic Status''' change, containing the new status code Badge:WAIT_ADD(0x3001), indicating that the Nexxtender Home is waiting for the new badge to be presented by the user. After the badge is presented, the Client is notified with a '''Generic Status''' change.
+# Client is notified of a '''Generic Status''' change, containing the new status code Badge:WAIT_ADD(0x3001), indicating that the ''Nexxtender Home'' is waiting for the new badge to be presented by the user. After the badge is presented, the Client is notified with a '''Generic Status''' change.
 # If the returned status is Badge:ADDED(0x3008), the new badge is successfully added, 
 # and the client reads '''Generic Data''' and gets the UID data of the new badge.
-# If the returned status is Badge:EXISTS(0x3009), the presented badge already existed in the Nexxtender Home. Nothing is changed.
+# If the returned status is Badge:EXISTS(0x3009), the presented badge already existed in the ''Nexxtender Home''. Nothing is changed.
 
 The ISO/IEC 14443-3 UID of the added badge is returned in step 4, preceded with 1 byte indicating its length, as shown in next tables.
 
@@ -1301,14 +1301,14 @@ The ISO/IEC 14443-3 UID of the added badge is returned in step 4, preceded with 
 |}
 
 
-The 7-byte version is in use on my Nexxtender Home. I don’t know if the 4-byte or 10-byte format is accepted.
+The 7-byte version is in use on my ''Nexxtender Home''. I don’t know if the 4-byte or 10-byte format is accepted.
 
-Note that at least for older Nexxtender Home firmware versions (like 2.53.2), this scenario does not seem to work. 
+Note that at least for older ''Nexxtender Home'' firmware versions (like 2.53.2), this scenario does not seem to work. 
 Regardless of the Default charging settings, the newly added badge will always load in MAX mode.
 
 ===== Add badge in MAX charging mode operation =====
 
-This operation starts the procedure for adding a badge to the Nexxtender Home. The new badge will always load in the MAX charging mode, independently of the default charging mode.
+This operation starts the procedure for adding a badge to the ''Nexxtender Home''. The new badge will always load in the MAX charging mode, independently of the default charging mode.
 
 The procedure is exactly the same as for [[Nexxtender Charger Information#add-badge-in-default-charging-mode-operation|Add badge in default charging mode operation]], except that command <nowiki>[</nowiki>Badge:Add badge in default charging mode (0x3001)<nowiki>]</nowiki> is replaced with <nowiki>[</nowiki>Badge:Add badge in MAX charging mode (0x3002)<nowiki>]</nowiki>. Also the status code Badge:WAIT_ADD(0x3002) is expected instead of Badge:WAIT_ADD(0x3001).
 
@@ -1321,7 +1321,7 @@ The procedure is exactly the same as for [[Nexxtender Charger Information#add-ba
 |}
 ===== Delete Badge operation =====
 
-This operation starts the procedure for deleting a badge from the badge whitelist of the Nexxtender Home.
+This operation starts the procedure for deleting a badge from the badge whitelist of the ''Nexxtender Home''.
 
 The procedure is as follows:
 
@@ -1340,7 +1340,7 @@ The procedure is as follows:
 
 ===== Badge list operation =====
 
-This operation starts the procedure for obtaining the badge whitelist of the Nexxtender Home. 
+This operation starts the procedure for obtaining the badge whitelist of the ''Nexxtender Home''. 
 
 The procedure is as follows:
 
@@ -1421,7 +1421,7 @@ This is an operation that writes the time.
 # Client writes '''Generic Command'''<nowiki>[</nowiki>Time:Time Set(0x4001)<nowiki>]</nowiki>
 # Client is notified of a '''Generic Status''' change, containing the new status code Time:READY(0x4001), indicating that the generic data is ready to be written.
 # The client writes a '''Generic Data''' with the time to set.
-# Client is notified of a '''Generic Status''' change, containing the new Time:SUCCESS(0x4002), indicating that the time was successfully written. But in practice it seems that the Nexxtender Home never sends this Time:SUCCESS(0x4002).
+# Client is notified of a '''Generic Status''' change, containing the new Time:SUCCESS(0x4002), indicating that the time was successfully written. But in practice it seems that the ''Nexxtender Home'' never sends this Time:SUCCESS(0x4002).
 
 The data format for the '''Generic Data''' is as follows.
 
@@ -1469,7 +1469,7 @@ The data format for the '''Generic Data''' is as in section [[Nexxtender Charger
 
 ==== Config operations ====
 
-These operations allow to get and set the Nexxtender Home's configurable parameters. 3 different formats exist to represent the configuration data. Which one to use depends on the Nexxtender Home charger's Firmware Revision String (according to table [[Nexxtender Charger Information#table-8|GATT Device Information service characteristics used]]):
+These operations allow to get and set the ''Nexxtender Home'' 's configurable parameters. 3 different formats exist to represent the configuration data. Which one to use depends on the ''Nexxtender Home'' charger's Firmware Revision String (according to table [[Nexxtender Charger Information#table-8|GATT Device Information service characteristics used]]):
 
 
 <a name="table-27"></a>
@@ -2025,7 +2025,7 @@ The expected success scenario is as follows:
 
 ===== Config CBOR Set operation  =====
 
-This is an operation that writes several configuration values. It is similar to [[Nexxtender Charger Information#config-set-operation|Config Set operation]], but the input is in CBOR format. It is only available on Nexxtender Home chargers with a Firmware Revision String of at least 3.50.
+This is an operation that writes several configuration values. It is similar to [[Nexxtender Charger Information#config-set-operation|Config Set operation]], but the input is in CBOR format. It is only available on ''Nexxtender Home'' chargers with a Firmware Revision String of at least 3.50.
 The expected success scenario is as follows:
 
 <a name="illustration-5"></a>
@@ -3242,7 +3242,7 @@ Equals P<sub>EV</sub> in section [[Nexxtender Charger Information#anchor-1|Ecosy
 | 1
 | errorCode
 | uint8
-| Error code returned by the Nexxtender Home. Values unknown.
+| Error code returned by the ''Nexxtender Home''. Values unknown.
 |-
 | 16
 | 2
