@@ -406,6 +406,49 @@ This section describes the BLE GATT Services and Characteristics supported by th
 
 BLE GATT codes fields always in little-endian. So all integer value types wider than uint8 (uint16, uint32, …) always store the least significant byte (LSB) at the lowest address, then the next least significant byte, until the most significant byte (MSB) which is stored at the highest address. The only exception is the CBOR format which uses big-endian.
 
+The Bluetooth Generic Attribute Profile (GATT) defines how data is organized and exchanged between Bluetooth Low Energy (BLE) devices. It uses the Attribute Protocol (ATT) to structure data into attributes, characteristics, and services. GATT profiles are standardized sets of services and characteristics that define specific use cases, like heart rate monitoring or HID (Human Interface Devices). 
+
+A profile consists of services that each consist of one or more characteristics.
+Characteristics can contain descriptors that give more information on the characteristic,
+like the Client Characteristic Configuration Descriptor (CCCD) 0x2902 that defines if the characteritics supports read/write and/or notification , etc...)
+
+The Nexxtender charger devices seem to define a proprietary "Nexxtender Profile" that uses the services and characteristics from the following diagram.
+Descriptors are not shown in this diagram.
+The greyed-out services and characteristics are standardized by the Bluetooth Special Interest Group (SIG) and are included by the "NExxtender Profile".
+
+<a name="illustration-25"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Proprietary Nexxtender profile'''
+|-
+| [[images/NexxtenderProfile.svg]]
+|}
+
+These services and characteristics are explained in the next sections. 
+
+The Nexxtender chargers that I have seen support a variant of this "Nexxtender Profile".
+
+The ''Nexxtender Home'' charger ("HOME2_") groups all Nexxtender specific characteristics under 1 '''Generic''' service.
+
+<a name="illustration-26"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Proprietary Nexxtender Home profile'''
+|-
+| [[images/NexxtenderHomeProfile.svg]]
+|}
+
+The ''Nexxtender MOBILE'' chargers (Red and Black) use specific Nexxtender services.
+
+<a name="illustration-27"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''Proprietary Nexxtender Mobile profile'''
+|-
+| [[images/NexxtenderMobileProfile.svg]]
+|}
+
+
 BLE GATT services and characteristics are addressed using UUIDs. The server builds a GATT table with all UUIDs and assigns each entry a 16-bit handle. The first time that a GATT client connects to a GATT server, the client synchronizes with the GATT table so that it has a copy. From then on all GATT operations (read, write, notify, …) addresses a characteristic using its handle and not its UUID. Clients can cache this GATT table so that after a reconnect, no table synchronization is needed anymore. In the BLE protocol between client and server, only handles are visible. Protocol analyzers like Wireshark are normally able to map handles to UUIDs and show these in the GUI, but only if the GATT table synchronization between client and server was also part of the log; in most cases it is not because it was cached. The GATT table is static, unless the server firmware changes. In the tables below that define the characteristics of the Nexxtender Charger, a column ''Handle'' is added with the handle values as observed on a firmware revision 2.53.2.
 
 === Services ===
