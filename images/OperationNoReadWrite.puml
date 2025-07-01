@@ -1,25 +1,29 @@
 @startuml
 skinparam defaultTextAlignment center
-
+skinparam sequenceMessageAlign left
 
 !include <tupadr3/common>
 !include <tupadr3/font-awesome/mobile>
 !include <tupadr3/font-awesome-5/charging_station>
 
 participant "<$mobile>\nClient" as GSM
-participant "<$charging_station>\nServer" as Charger
+box "<$charging_station>\nGeneric Service Server" 
+participant "Command (0xDD)" as Command
+participant "Status (0xDE)" as Status
+participant "Data (0xDF)" as Data
+end box
 autonumber
-GSM -> Charger: Write **Generic Command**[Operation]
+GSM -> Command: Write [Operation]
 autonumber stop
 return error code
 ...Wait until the write can be performed...
 autonumber resume
-GSM <<- Charger: Notify **Generic Status**[status]
-GSM -> Charger: Write data to **Generic Data**
+GSM <<- Status: Notify [status]
+GSM -> Data: Write data
 autonumber stop
 return error code
 ...Wait until the write is confirmed...
 autonumber resume
-GSM <<- Charger: Notify **Generic Status**[status]
+GSM <<- Status: Notify [status]
 
 @enduml

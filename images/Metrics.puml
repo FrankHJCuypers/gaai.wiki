@@ -1,33 +1,37 @@
 @startuml
 skinparam defaultTextAlignment center
-
+skinparam sequenceMessageAlign left
 
 !include <tupadr3/common>
 !include <tupadr3/font-awesome/mobile>
 !include <tupadr3/font-awesome-5/charging_station>
 
 participant "<$mobile>\nClient" as GSM
-participant "<$charging_station>\nServer" as Charger
+box "<$charging_station>\nGeneric Service Server" 
+participant "Command (0xDD)" as Command
+participant "Status (0xDE)" as Status
+participant "Data (0xDF)" as Data
+end box
 autonumber
 == Initiation ==
-GSM ->  Charger: Enable notifications for **Generic Status**
-GSM -> Charger: Write **Generic Command**[Metrics:UPDATE_STATUS(0x2002)] 
+GSM ->  Status: Enable notifications 
+GSM -> Command: Write [Metrics:UPDATE_STATUS(0x2002)] 
 autonumber stop
 return error code
 autonumber resume
-GSM <<- Charger: Notify **Generic Status**(0x20//nn//--)
+GSM <<- Status: Notify (0x20//nn//--)
 == Body ==
 loop until //nn// == 0 
-  GSM -> Charger: Read data from **Generic Data**
+  GSM -> Data: Read data
   autonumber stop
   return data
   autonumber resume
-  GSM -> Charger: Write **Generic Command**[Metrics:NEXT(0x2001)] 
+  GSM -> Command: Write [Metrics:NEXT(0x2001)] 
   autonumber stop
   return error code
   autonumber resume
-  GSM <<- Charger: Notify **Generic Status**(0x20//nn//--)
+  GSM <<- Status: Notify (0x20//nn//--)
 end
 == Finish ==
-GSM ->  Charger: Disable notifications for **Generic Status**
+GSM ->  Status: Disable notifications
 @enduml

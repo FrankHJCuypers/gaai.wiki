@@ -1,25 +1,29 @@
 @startuml
 skinparam defaultTextAlignment center
-
+skinparam sequenceMessageAlign left
 
 !include <tupadr3/common>
 !include <tupadr3/font-awesome/mobile>
 !include <tupadr3/font-awesome-5/charging_station>
 
 participant "<$mobile>\nClient" as GSM
-participant "<$charging_station>\nServer" as Charger
+box "<$charging_station>\nGeneric Service Server" 
+participant "Command (0xDD)" as Command
+participant "Status (0xDE)" as Status
+participant "Data (0xDF)" as Data
+end box
 autonumber
-GSM -> Charger: Write **Generic Command**[Config:Config CBOR Set(0x5003)]
+GSM -> Command: Write [Config:Config CBOR Set(0x5003)]
 autonumber stop
 return error code
 ...Wait until the charger is ready to accept data...
 autonumber resume
-GSM <<- Charger: Notify **Generic Status**(READY(0x5004))
-GSM -> Charger: Write Config_CBOR data to **Generic Data**
+GSM <<- Status: Notify (READY(0x5004))
+GSM -> Data: Write Config_CBOR data
 autonumber stop
 return error code
 ...Wait for data to be written...
 autonumber resume
-GSM <<- Charger: Notify **Generic Status**[Config:SUCCESS(0x5005)]
+GSM <<- Status: Notify[Config:SUCCESS(0x5005)]
 
 @enduml

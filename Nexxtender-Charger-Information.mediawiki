@@ -2827,7 +2827,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 |-
 | 0x0036
 | fd47416a-95fb-4206-88b5-b4a8045f75'''d0'''
-| '''Charging Grid Data''''
+| '''Charging Grid Data'''
 | √
 |
 |
