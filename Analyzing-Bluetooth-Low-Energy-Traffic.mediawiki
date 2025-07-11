@@ -51,7 +51,7 @@ Wireshark can analyze all kinds of protocols.
 Configuration settings can be grouped in ''Profiles''.
 In order to analyze BLE, choose the existing ''Bluetooth'' profile in ''Edit -> Configuration Profiles -> Protocols''.
 Each profile points to a directory where profile specific information is stored.
-The profile directories are stored in %APPDATA%\Roaming\Wireshark\profiles.
+The profile directories are stored in <code>%APPDATA%\Roaming\Wireshark\profiles</code>.
 
 There is an alternative ''Profile_nRF_Sniffer_Bluetooth_LE'' profile.
 
