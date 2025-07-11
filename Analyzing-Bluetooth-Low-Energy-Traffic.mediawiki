@@ -47,6 +47,14 @@ Proceed as follows:
 
 == Wireshark ==
 
+Wireshark can analyze all kinds of protocols.
+Configuration settings can be grouped in ''Profiles''.
+In order to analyze BLE, choose the existing ''Bluetooth'' profile in ''Edit -> Configuration Profiles -> Protocols''.
+Each profile points to a directory where profile specific information is stored.
+The profile directories are stored in %APPDATA%\Roaming\Wireshark\profiles.
+
+There is an alternative ''Profile_nRF_Sniffer_Bluetooth_LE'' profile.
+
 === Add Nexxtender Home BLE UUIDs ===
 
 Wireshark does not know which BLE services and characteristics are addressed by the UUIDs exchanged by the Nexxtender Home.
