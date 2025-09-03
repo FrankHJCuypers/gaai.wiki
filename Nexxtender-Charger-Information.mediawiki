@@ -512,9 +512,9 @@ Some operations require a pairing with the PIN.
 Other operations work without pairing.
 The tables in the following section indicate which are available:
 * An empty cell means the operation is not available.
-* A ''P'' means the operation is available and requires a PIN verification
-* A ''N'' means the operation is available without PIN verification
-* A ''P?'' means the operation is available and probably requires a PIN verification (not tested)
+* A ''P'' means the operation is available and requires a PIN verification.
+* A ''N'' means the operation is available without PIN verification.
+* A ''P?'' means the operation is available and probably requires a PIN verification (not tested).
 
 === Generic Access characteristics ===
 
