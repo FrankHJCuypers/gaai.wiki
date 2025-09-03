@@ -508,7 +508,13 @@ The following operations can be performed by a client on a server characteristic
 * '''Notify''' (R): server sends the new characteristic value to the client as soon as it changes. Also supports '''Indicate''' which requires an acknowledgment by the client of the reception of the indication. Notifications must be enabled explicitly per characteristic. That is done by writing the '''Client characteristic configuration descriptor (CCCD)''' for each characteristic for which the client wants to receive a notification. That is normally hidden/performed by the BLE library used on the client.
 
 Not all operations can be performed on each characteristic.
-The tables in the following section indicate which are allowed.
+Some operations require a pairing with the PIN.
+Other operations work without pairing.
+The tables in the following section indicate which are available:
+* An empty cell means the operation is not available.
+* A ''P'' means the operation is available and requires a PIN verification
+* A ''N'' means the operation is available without PIN verification
+* A ''P?'' means the operation is available and probably requires a PIN verification (not tested)
 
 === Generic Access characteristics ===
 
@@ -524,31 +530,32 @@ The following Characteristics of the ''Generic Access'' service are used.
 | 0x0007
 | 0000'''2a00-'''0000-1000-8000-00805f9b34fb
 | '''Device Name'''
-| √
-| √
-| √
+| N
+| P?
+| P?
 |
 | ASCII
 |-
 | 0x0009
 | 0000'''2a01-'''0000-1000-8000-00805f9b34fb
 | '''Appearance'''
-|
-| √
-| √
+| N
+| P?
+| P?
 |
 | HEX
 |-
 | 0x000c
 | 0000'''2a04-'''0000-1000-8000-00805f9b34fb
 | '''Peripheral Preferred Connection'''
-| √
+| N?
 |
 |
 |
 | HEX
 |}
 
+Note that the app must be [https://developer.android.com/reference/android/Manifest.permission.html#BLUETOOTH_PRIVILEGED BLUETOOTH_PRIVILEGED].
 
 ==== Device Name characteristic ====
 
@@ -579,7 +586,7 @@ The following Characteristics of the ''Generic Attribute'' service are used.
 |
 |
 |
-|
+| N
 |
 |}
 
@@ -601,8 +608,8 @@ The following Characteristics of the ''Device Information ''service are used.
 | 0x000e
 | 0000'''2a24-'''0000-1000-8000-00805f9b34fb
 | '''Model Number String'''
-| √
-| √
+| N
+| P
 |
 |
 | ASCII
@@ -610,8 +617,8 @@ The following Characteristics of the ''Device Information ''service are used.
 | 0x0010
 | 0000'''2a25-'''0000-1000-8000-00805f9b34fb
 | '''Serial Number String'''
-| √
-| √
+| N
+| P
 |
 |
 | ASCII
@@ -619,8 +626,8 @@ The following Characteristics of the ''Device Information ''service are used.
 | 0x0012
 | 0000'''2a26-'''0000-1000-8000-00805f9b34fb
 | '''Firmware Revision String'''
-| √
-| √
+| N
+| P
 |
 |
 | ASCII
@@ -628,8 +635,8 @@ The following Characteristics of the ''Device Information ''service are used.
 | 0x0014
 | 0000'''2a27-'''0000-1000-8000-00805f9b34fb
 | '''Hardware Revision String'''
-| √
-| √
+| N
+| P
 |
 |
 | ASCII
@@ -680,7 +687,7 @@ The following Characteristics of the ''Generic'' service are used by the ''Nexxt
 | fd47416a-95fb-4206-88b5-b4a8045f75'''dd'''
 | '''Generic Command'''
 |
-| √
+| P
 |
 |
 |
@@ -688,19 +695,19 @@ The following Characteristics of the ''Generic'' service are used by the ''Nexxt
 | 0x0041
 | fd47416a-95fb-4206-88b5-b4a8045f75'''de'''
 | '''Generic Status'''
-| √
+| P
 |
 |
-| √
+| N
 |
 |-
 | 0x0044
 | fd47416a-95fb-4206-88b5-b4a8045f75'''df'''
 | '''Generic Data'''
-| √
+| N
 |
 |
-| √
+| P
 |
 |}
 
@@ -2134,24 +2141,24 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c2'''
 | '''CDR Command'''
 |
-| √
-| √
+| P?
+| P?
 |
 | HEX
 |-
 | 0x001c
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c3'''
 | '''CDR Status'''
-| √
+| P
 |
 |
-| √
+| N
 | HEX
 |-
 | 0x0020
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c4'''
 | '''CDR Record'''
-| √
+| P
 |
 |
 |
@@ -2320,7 +2327,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c6'''
 | '''CCDT Command'''
 |
-| √
+| P
 |
 |
 | HEX
@@ -2328,16 +2335,16 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | 0x0024
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c7'''
 | '''CCDT Status'''
-| √
+| P
 |
 |
-| √
+| N
 | HEX
 |-
 | 0x0027
 | fd47416a-95fb-4206-88b5-b4a8045f75'''c8'''
 | '''CCDT Record'''
-| √
+| P
 |
 |
 |
@@ -2544,7 +2551,7 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | fd47416a-95fb-4206-88b5-b4a8045f75'''ca'''
 | '''Firmware Command'''
 |
-| √
+| P?
 |
 |
 |
@@ -2552,26 +2559,26 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | 0x002b
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cb'''
 | '''Firmware Status'''
-| √
+| P
 |
 |
-| √
+| N
 | HEX
 |-
 | 0x002e
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cc'''
 | '''Firmware Wanted Chunk'''
-| √
+| P
 |
 |
-| √
+| N
 | HEX
 |-
 | 0x0031
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cd'''
 | '''Firmware Data Chunk'''
 |
-| √
+| P?
 |
 |
 | HEX
@@ -2819,37 +2826,37 @@ If the charger is an ''Nexxtender Mobile'', these characteristics are send under
 | 0x0033
 | fd47416a-95fb-4206-88b5-b4a8045f75'''cf'''
 | '''Charging Basic Data'''
-| √
+| P
 |
 |
-| √
+| N
 | HEX
 |-
 | 0x0036
 | fd47416a-95fb-4206-88b5-b4a8045f75'''d0'''
 | '''Charging Grid Data'''
-| √
+| P
 |
 |
-| √
+| N
 | HEX
 |-
 | 0x0039
 | fd47416a-95fb-4206-88b5-b4a8045f75'''da'''
 | '''Charging Car Data'''
-| √
+| P
 |
 |
-| √
+| N
 | HEX
 |-
 | 0x003f
 | fd47416a-95fb-4206-88b5-b4a8045f75'''db'''
 | '''Charging Advanced Data'''
-| √
+| P
 |
 |
-| √
+| N
 | HEX
 |}
 
