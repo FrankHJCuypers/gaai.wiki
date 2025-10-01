@@ -168,7 +168,7 @@ The ''Nexxtender Home'' and Mobile have a sticker on the bottom, mentioning its 
 The product number has the format ''AAAAA-RR ''with 
 
 * ''AAAAA'': a 5 digit decimal model number. This is the same number as returned by the “Model Number String” from table [[Nexxtender Charger Information#table-9|GATT Device Information service characteristics Example values]].
-* ''RR'': a 2 digit hexadecimal hardware revision. This is the same number as returned by the “Model Number String” from table [[Nexxtender Charger Information#table-9|GATT Device Information service characteristics Example values]].
+* ''RR'': a 2 digit hexadecimal hardware revision. This is the same number as returned by the “Hardware Revision String” from table [[Nexxtender Charger Information#table-9|GATT Device Information service characteristics Example values]].
 
 The serial number has the format ''YYWW-NNNNN-UU ''with 
 
