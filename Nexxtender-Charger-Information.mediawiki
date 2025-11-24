@@ -428,7 +428,7 @@ These services and characteristics are explained in the next sections.
 
 The Nexxtender chargers that I have seen support a variant of this "Nexxtender Profile".
 
-The ''Nexxtender Home'' charger ("HOME2_") groups all Nexxtender specific characteristics under 1 '''Generic''' service.
+The ''Nexxtender Home'' charger ("HOME_" or "HOME2_") groups all Nexxtender specific characteristics under 1 '''Generic''' service.
 
 <a name="illustration-26"></a>
 {| class="wikitable" style="margin:auto" align="center"
