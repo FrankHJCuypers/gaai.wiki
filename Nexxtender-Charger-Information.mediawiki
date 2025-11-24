@@ -559,8 +559,8 @@ Note that the app must be [https://developer.android.com/reference/android/Manif
 
 ==== Device Name characteristic ====
 
-The ''Nexxtender Home'' returns the ASCII string “HOME2_”
-The ''Nexxtender Mobile'' returns the ASCII string “MOBILE_”
+The ''Nexxtender Home'' returns the ASCII string “HOME_” or “HOME2_”.
+The ''Nexxtender Mobile'' returns the ASCII string “MOBILE_”.
 
 ==== Appearance characteristic ====
 
