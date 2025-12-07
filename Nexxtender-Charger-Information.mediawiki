@@ -163,7 +163,7 @@ In case of the ''Nexxtender Mobile'' charger, there is no CT to measure P<sub>Gr
 
 == Product Number, Serial number, PIN and pairing ==
 
-The ''Nexxtender Home'' and Mobile have a sticker on the bottom, mentioning its product number (PN) and serial number (SN). This is the sole information needed by Nexxtmove app to pair with the correct device.
+The ''Nexxtender Home'' and ''Mobile'' have a sticker on the bottom, mentioning its product number (PN) and serial number (SN). This is the sole information needed by Nexxtmove app to pair with the correct device.
 
 The product number has the format ''AAAAA-RR ''with 
 
@@ -438,7 +438,7 @@ The ''Nexxtender Home'' charger ("HOME_" or "HOME2_") groups all Nexxtender spec
 | [[images/NexxtenderHomeProfile.svg]]
 |}
 
-The ''Nexxtender MOBILE'' chargers (Red and Black) use specific Nexxtender services.
+The ''Nexxtender Mobile'' chargers (Red and Black) use specific Nexxtender services.
 
 <a name="illustration-27"></a>
 {| class="wikitable" style="margin:auto" align="center"
