@@ -1758,7 +1758,7 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 | 1
 | networkType
 | uint8
-| Codes the network type according to table [[Nexxtender Charger Information#table-33|networkType coding]]
+| Codes the network type according to tables [[Nexxtender Charger Information#table-33|networkType coding in Config Get]] and [[Nexxtender Charger Information#table-75|networkType coding in Config Set]]
 |-
 | 5
 | 2
@@ -1792,13 +1792,13 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 |}
 
 
-The following table shows the coding for the ''networkType'' field. b0 codes the connection type.
+The following table shows the coding for the ''networkType'' field. 
 
 
 <a name="table-33"></a>
 {| class="wikitable" style="margin:auto" align="center"
 |-
-|+ align="bottom" | '''networkType coding'''
+|+ align="bottom" | '''networkType coding in Config Get'''
 |-
 ! b7 !! b6 !! b5 !! b4 !! b3 !! b2 !! b1 !! b0 !! Value !! Name !! Description
 |-
@@ -1809,8 +1809,8 @@ The following table shows the coding for the ''networkType'' field. b0 codes the
 | 0
 | 0
 | 0
-| 0
-| 0
+| x
+| 0 or 1
 | Mono/Tri+N
 | Single-phase or Three-phase with neutral
 |-
@@ -1821,8 +1821,8 @@ The following table shows the coding for the ''networkType'' field. b0 codes the
 | 0
 | 0
 | 1
-| 0
-| 2
+| x
+| 2 or 3
 | Tri
 | Three-phase without neutral
 |-
@@ -1839,6 +1839,50 @@ The following table shows the coding for the ''networkType'' field. b0 codes the
 | Any other value: RFU
 |}
 
+
+<a name="table-75"></a>
+{| class="wikitable" style="margin:auto" align="center"
+|-
+|+ align="bottom" | '''networkType coding in Config Set'''
+|-
+! b7 !! b6 !! b5 !! b4 !! b3 !! b2 !! b1 !! b0 !! Value !! Name !! Description
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0 
+| Mono/Tri+N
+| Single-phase or Three-phase with neutral
+|-
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 1
+| 3
+| Tri
+| Three-phase without neutral
+|-
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| x
+| RFU
+| Any other value: RFU
+|}
 
 ===== Config_CBOR format =====
 
