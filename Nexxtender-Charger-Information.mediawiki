@@ -1764,7 +1764,7 @@ In Config_1_1, 15 configuration bytes are exchanged. The fields maxDevice and ne
 | 2
 | touWeekStart
 | int16
-| See 
+| See [[Nexxtender Charger Information#config_1_0-format|Config_1_0 format]]
 |-
 | 7
 | 2
