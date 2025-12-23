@@ -1980,7 +1980,7 @@ The keys ''iEvseMin'' and ''iCapacity'' are new compared to the [[Nexxtender Cha
 |
 | 9
 | phaseSeq
-| Only b1 is used as b0 in ''networkType'', see [[Nexxtender Charger Information#config_1_1-format|Config_1_1 format]]
+| See ''networkType'' in [[Nexxtender Charger Information#config_1_1-format|Config_1_1 format]]
 |-
 |
 | 10
