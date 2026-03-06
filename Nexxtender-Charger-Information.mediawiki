@@ -21,7 +21,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 | Dedicated class of BLE devices
 |-
 | [https://saascharge.com/glossary/. CDR]
-| Charging detail records
+| Charging Data Record or Charging Detail Record
 |-
 | CT
 | Nexxtender Current Transformer attached to the grid
