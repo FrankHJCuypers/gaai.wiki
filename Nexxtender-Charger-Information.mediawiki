@@ -65,7 +65,7 @@ This document is an effort to describe the Nexxtender ecosystem.
 | Lsn
 | Least significant nibble
 |-
-| [MOBILE]
+| MOBILE
 | Nexxtender Mobile charger. Also called ''Nexxtender Mobile''. Either a MOBILE BLACK or a MOBILE RED
 |-
 | [https://www.cebeo.be/catalog/nl-be/products/powerdale-mobile-red-type-2-t2-3f-4kw-11kw-incl-rcm-adapter-to-schuko-plug-6486564 MOBILE RED]
