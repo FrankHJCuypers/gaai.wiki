@@ -29,6 +29,9 @@ This document is an effort to describe the Nexxtender ecosystem.
 | [https://en.wikipedia.org/wiki/CBOR CBOR]
 | Concise Binary Object Representation. See also https://cbor.me/ for computations
 |-
+| [https://www.cebeo.be/catalog/nl-be/products/powerdale-nexxtender-cluster-power-module-t2-plug-32a-voor-1-laadpunt--6486546 CLUSTER]
+| Nexxtender Cluster power module
+|- 
 | CRC/MODBUS
 | 16 bit CRC, also known as [https://en.wikipedia.org/wiki/Cyclic_redundancy_check CRC-16-IBM] or [https://en.wikipedia.org/wiki/Modbus CRC-16-MODBUS]. See also [https://crccalc.com/?crc=123456789&method=CRC-16/MODBUS&datatype=ascii&outtype=hex CRC/MODBUS computations] 
 |-
