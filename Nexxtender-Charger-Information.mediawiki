@@ -168,7 +168,7 @@ The following elements play a role.
 *** The badges that I have seen are simple MIFARE Classic badges. The outdated security of MIFARE Classic is not even used; only the ISO/IEC 14443-3 Unique ID of the badge is used to determine who pays.
 ** The CT measures P<sub>Grid </sub>and provides the information to the ''Nexxtender Home'' charger.
 
-In case of the ''Nexxtender Mobile'' charger (red or Black), there is no CT to measure P<sub>Grid </sub> and no possibility to use Badges.
+In case of the ''Nexxtender Mobile'' charger (Red or Black), there is no CT to measure P<sub>Grid </sub> and no possibility to use Badges.
 
 == Product Number, Serial number, PIN and pairing ==
 
