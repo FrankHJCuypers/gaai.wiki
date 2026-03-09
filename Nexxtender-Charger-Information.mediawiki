@@ -168,7 +168,7 @@ The following elements play a role.
 *** The badges that I have seen are simple MIFARE Classic badges. The outdated security of MIFARE Classic is not even used; only the ISO/IEC 14443-3 Unique ID of the badge is used to determine who pays.
 ** The CT measures P<sub>Grid </sub>and provides the information to the ''Nexxtender Home'' charger.
 
-In case of the ''Nexxtender Mobile'' charger, there is no CT to measure P<sub>Grid </sub> and no possibility to use Badges.
+In case of the ''Nexxtender Mobile'' charger (red or Black), there is no CT to measure P<sub>Grid </sub> and no possibility to use Badges.
 
 == Product Number, Serial number, PIN and pairing ==
 
@@ -374,7 +374,10 @@ Splitting the advertisement packet in its components according to these document
 |}
 
 The Advertisement package has the same structure on a ''Nexxtender Mobile''.
-The only difference is that the value for the ''Complete Local Name'' is "Mobile" or 0x4D6F62696C65.
+The only difference is that the value for the ''Complete Local Name'' is 
+
+* "Mobile" or 0x4D6F62696C65 on a Mobile Black
+* "MobRED" or 0x4D6F62524544 on a Mobile Red
 
 The following UUID's are used in the advertisement packet.
 
@@ -569,7 +572,8 @@ Note that the app must be [https://developer.android.com/reference/android/Manif
 ==== Device Name characteristic ====
 
 The ''Nexxtender Home'' returns the ASCII string “HOME_” or “HOME2_”.
-The ''Nexxtender Mobile'' returns the ASCII string “MOBILE_”.
+The ''Nexxtender Mobile Black'' returns the ASCII string “MOBILE_”.
+The ''Nexxtender Mobile Red'' returns the ASCII string “??”.
 
 ==== Appearance characteristic ====
 
