@@ -1,3 +1,8 @@
+== This wiki page is obsolete ==
+
+Since April 2026, the contents of this wiki page is moved to a LaTeX document, 
+maintained in https://github.com/FrankHJCuypers/nexxtender-charger-info.git.
+
 == Introduction ==
 
 This document is an effort to describe the Nexxtender ecosystem. 
